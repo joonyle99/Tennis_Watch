@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { RULE_FACILITIES, WATCHED_PLACES } from "../watch.config";
-import { bookingWindows, buildOpenings, mergeNotices, type Facility, type Schedule, type WatchedNotice } from "../lib/schedule";
+import { bookingWindows, buildOpenings, mergeNotices, nthWeekDay, type Facility, type Schedule, type WatchedNotice } from "../lib/schedule";
 import type { Notice, NoticeDetail } from "../lib/seoul";
 import { fmtDateTime, kstToMs } from "../lib/time";
 
@@ -166,5 +166,31 @@ describe("목록과 상세 합치기", () => {
     const merged = mergeNotices(list, new Map([["M1", detail]]), WATCHED_PLACES);
     expect(merged).toHaveLength(1);
     expect(merged[0]).toMatchObject({ facility: "마루공원", rolling: { daysBefore: 14, hour: 14 }, receptionStart: 1, rawStatus: "접수중" });
+  });
+});
+
+describe("N째 주 요일 계산 (대치유수지 \"셋째 주 월요일\")", () => {
+  it.each([
+    // [연, 월, 기대값, 설명]
+    [2026, 9, "2026-09-14", "사이트 예시: 10월 예약은 9월 셋째 주 월요일 (1일 화요일)"],
+    [2026, 12, "2026-12-14", "1일 화요일 → 1월 예약"],
+    [2027, 1, "2027-01-11", "1일 금요일: 1일이 든 주가 첫째 주라 '셋째 월요일'(18일)보다 이르다"],
+    [2026, 6, "2026-06-15", "1일 월요일"],
+    [2026, 11, "2026-11-16", "1일 일요일: 일요일 시작 주 기준"],
+    [2026, 10, "2026-10-12", "1일 목요일: '셋째 월요일'(19일)보다 한 주 이르다"],
+  ])("%i년 %i월 → %s (%s)", (year, month, expected) => {
+    expect(nthWeekDay(year, month, 3, 0)).toBe(expected);
+  });
+
+  it("대치유수지는 셋째 주 월요일 09:00에 다음 달 전체가 열린다", () => {
+    const openings = schedule().openings.filter((o) => o.facility === "대치유수지").map((o) => [fmtDateTime(o.opensAt), o.kind, o.useStart, o.useEnd]);
+    // 10월은 1일이 목요일이라 셋째 주 월요일이 12일이다. 시험 기간(10월 15일부터) 밖이라 나오지 않는다.
+    expect(openings).toEqual([
+      ["11월 16일 (월) 09:00", "rule", "2026-12-01", "2026-12-31"],
+      ["12월 14일 (월) 09:00", "rule", "2027-01-01", "2027-01-31"],
+    ]);
+    const window = bookingWindows(schedule(), "2027-02-10").find((w) => w.facility === "대치유수지")!;
+    expect(fmtDateTime(window.opensAt!)).toBe("1월 11일 (월) 09:00");
+    expect(window.targets.map((t) => t.title)).toEqual(["대치유수지 테니스장"]);
   });
 });

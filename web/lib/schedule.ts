@@ -110,10 +110,26 @@ function ruleRange(rule: MonthlyRule, year: number, month: number): [string, str
   return [day(rule.covers.startDay), day(rule.covers.endDay)];
 }
 
+/** 그달의 "N째 주 X요일" 날짜. 1일이 든 주가 첫째 주이고 주는 일요일에 시작한다. 그달을 벗어나면 null. */
+export function nthWeekDay(year: number, month: number, week: number, weekday: number): string | null {
+  const first = `${monthKey(year, month)}-01`;
+  // 1일이 든 주의 일요일. weekdayOf는 월요일 0 ~ 일요일 6이다.
+  const sunday = addDays(first, -((weekdayOf(first) + 1) % 7));
+  const day = addDays(sunday, 7 * (week - 1) + ((weekday + 1) % 7));
+  return day.slice(0, 7) === monthKey(year, month) ? day : null;
+}
+
+export function ruleDay(rule: MonthlyRule, year: number, month: number): string | null {
+  if (rule.weekOfMonth !== undefined && rule.weekday !== undefined) return nthWeekDay(year, month, rule.weekOfMonth, rule.weekday);
+  if (rule.dayOfMonth === undefined || rule.dayOfMonth > daysInMonth(year, month)) return null;
+  return `${monthKey(year, month)}-${String(rule.dayOfMonth).padStart(2, "0")}`;
+}
+
 function ruleOpensAt(rule: MonthlyRule, year: number, month: number): number | null {
-  if (rule.dayOfMonth > daysInMonth(year, month)) return null;
+  const day = ruleDay(rule, year, month);
+  if (day === null) return null;
   const [h, m] = rule.time.split(":").map(Number);
-  return kstToMs(`${monthKey(year, month)}-${String(rule.dayOfMonth).padStart(2, "0")}`, h, m);
+  return kstToMs(day, h, m);
 }
 
 /** from ~ to 사이의 예약 오픈. 같은 시설·같은 시각의 오픈은 하나로 묶는다. */

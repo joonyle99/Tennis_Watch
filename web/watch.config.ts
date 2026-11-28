@@ -2,8 +2,15 @@
 // 바꾼 뒤 GitHub에 올리면 Vercel이 다시 배포한다.
 
 export interface MonthlyRule {
-  /** 매월 며칠에 열리는지 (한국시간) */
-  dayOfMonth: number;
+  /** 매월 며칠에 열리는지 (한국시간). weekOfMonth와 둘 중 하나를 쓴다. */
+  dayOfMonth?: number;
+  /**
+   * 매월 몇째 주에 열리는지. 1일이 든 주가 첫째 주이고, 주는 일요일에 시작한다(사이트 달력과 같다).
+   * 예: weekOfMonth 3, weekday 0은 "셋째 주 월요일".
+   */
+  weekOfMonth?: number;
+  /** weekOfMonth와 함께 쓰는 요일. 월요일 0 ~ 일요일 6 */
+  weekday?: number;
   /** 열리는 시각 "HH:MM" (한국시간) */
   time: string;
   /** 이 오픈으로 열리는 이용일 범위. monthOffset 1은 다음 달이다. endDay 31은 그달 말일까지를 뜻한다. */
@@ -61,6 +68,7 @@ export interface RuleFacility {
 }
 
 const SONGPA = "https://spc.esongpa.or.kr";
+const DAECHI = "https://www.xn--vk1b79znxd34c61h.kr"; // 대치유수지.kr
 
 /**
  * 사이트에 오픈 규칙이 적혀 있어 계산만으로 보여 주는 시설.
@@ -78,5 +86,15 @@ export const RULE_FACILITIES: RuleFacility[] = [
     ],
     sourceUrl: `${SONGPA}/page/rent/s04.info.php`,
     note: "송파구민 전용 · 당월 남은 코트는 언제든 예약 가능",
+  },
+  {
+    label: "대치유수지",
+    // 대관안내(2026-11-29 확인): "월 예약의 기준일은 매월 셋째 주 월요일 09:00입니다. 매달의 첫째주는 1일이
+    // 목,금,토에 해당하더라도 첫째주로 봅니다. 예: 10월 예약은 9월 셋째 주 월요일입니다."
+    // 사이트가 매크로 등 빈번한 자동 접속을 금지하므로(공지 2026-04-02) 이 시설은 규칙으로만 계산하고 접속하지 않는다.
+    rules: [{ weekOfMonth: 3, weekday: 0, time: "09:00", covers: { monthOffset: 1, startDay: 1, endDay: 31 }, description: "다음 달 전체 이용분 (선착순)" }],
+    links: [{ title: "대치유수지 테니스장", url: `${DAECHI}/?act=reservation.reservation_list&type=8` }],
+    sourceUrl: `${DAECHI}/?act=info.page&pcode=service_2`,
+    note: "A·B·C 3면 · 강남구 주민 우선 추첨(둘째 주 월~수) 뒤 남은 코트를 선착순 · 하루 전까지 예약",
   },
 ];
