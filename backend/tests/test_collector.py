@@ -717,3 +717,17 @@ def test_crawl_log_records_how_long_the_run_took(session, site, monkeypatch):
 
     log = session.query(CrawlLog).one()
     assert (log.started_at, log.finished_at) == (T0, T0 + timedelta(seconds=24))
+
+
+def test_detail_without_status_does_not_overwrite_the_listed_status(session, site):
+    adapter = FakeAdapter()
+    adapter.listing = [notice("S1", "예약마감", title="마루공원 테니스장 3면", place="마루공원")]
+    collector.run_list_sync(session, adapter, site, T0)
+    adapter.details["S1"] = detail("S1", raw_status=None)
+
+    result = collector.run_detail_sync(session, adapter, site, T0)
+
+    assert result.changed == 0
+    current = the_notice(session)
+    assert (current.status, current.raw_status) == (SlotStatus.UNAVAILABLE, "예약마감")
+    assert current.open_days_before == 14

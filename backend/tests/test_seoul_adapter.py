@@ -112,9 +112,11 @@ def test_html_list_is_used_without_a_key_and_walks_pages(fixture_text):
     notices = adapter.fetch_notices(area="강남구")
 
     # fixture는 마지막 페이지가 3이라고 답한다.
-    assert [r.url.params["currentPage"] for r in requests] == ["1", "2", "3"]
+    # 첫 페이지에 currentPage=1을 붙이면 사이트가 0건을 준다.
+    assert [r.url.params.get("currentPage") for r in requests] == [None, "2", "3"]
     assert all(r.url.params["sch_pl"] == "SE01" for r in requests)
     assert all(r.url.params["dCode"] == "T108" for r in requests)
+    assert all(r.url.params["sch_order"] == "1" for r in requests)
     assert len(notices) == 18
     assert fake.sleeps == [2.0, 2.0]
 

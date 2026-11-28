@@ -2,6 +2,13 @@
 
 테니스 코트 예약 오픈 일정과 접수 상태를 모니터링해 Telegram으로 알려 주는 개인용 서비스.
 
+## 두 가지 버전
+
+| 버전 | 폴더 | 내용 |
+|---|---|---|
+| 달력 (Vercel) | `web/` | 휴대폰에서 어디서든 예약 오픈 일정을 본다. 알림 없음. [docs/VERCEL.md](docs/VERCEL.md) |
+| 전체 (Mac, Docker) | `backend/`, `frontend/` | 5분마다 수집, Telegram 알림, 접수 재개 감지, 설정 화면. 아래 참고 |
+
 ## 빠른 실행 (Docker)
 
 ```bash
@@ -71,6 +78,7 @@ npm run e2e
 
 - [요구사항](docs/PRD.md)
 - [사이트 조사](docs/SITE_RESEARCH.md)
+- [Vercel 버전](docs/VERCEL.md)
 - [배포와 운영](docs/DEPLOY.md)
 - [Telegram 설정](docs/TELEGRAM_SETUP.md)
 - [아키텍처](docs/ARCHITECTURE.md)

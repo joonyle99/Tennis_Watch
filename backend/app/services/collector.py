@@ -620,7 +620,10 @@ def _apply_detail(
         setattr(notice, attr, value)
     notice.detail_checked_at = now
     notice.last_checked_at = now
-    change = _apply_status(session, notice, detail.status, detail.raw_status, now, after_failure)
+    # 상세 페이지에서 상태를 읽지 못했으면 목록에서 받은 상태를 그대로 둔다.
+    change = None
+    if detail.raw_status is not None:
+        change = _apply_status(session, notice, detail.status, detail.raw_status, now, after_failure)
     _sync_rolling_rule(session, notice, now)
     _sync_notice_rule(session, notice, now)
     return change

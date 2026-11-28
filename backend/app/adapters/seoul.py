@@ -37,7 +37,7 @@ OPENAPI_PAGE_SIZE = 1000  # 한 번에 요청할 수 있는 최대 건수
 LIST_PATH = "/web/search/selectPageListDetailSearchImg.do"
 DETAIL_PATH = "/web/reservation/selectReservView.do"
 BLOCK_PATH = "/management/ipRedirect.do"
-TENNIS_PARAMS = {"code": "T100", "dCode": "T108"}
+TENNIS_PARAMS = {"code": "T100", "dCode": "T108", "sch_order": "1"}
 
 # 목록 HTML의 자치구 필터 코드(sch_pl)
 AREA_CODES = {
@@ -329,13 +329,15 @@ def parse_list_html(html: str) -> tuple[list[NoticeData], int, int]:
 
 def parse_detail_html(html: str, external_id: str) -> NoticeDetail:
     soup = BeautifulSoup(html, "html.parser")
-    top = soup.select_one(".dt_top_box")
-    title_el = top.select_one(".tit") if top else None
-    if top is None or title_el is None:
+    # 2026년 11월 개편 전에는 .dt_top_box 안에 제목(.tit)과 상태가 있었고, 개편 후에는 .reserve_title로 옮겨졌다.
+    # 정보 목록(.dt_top_list)과 숨은 입력값(#aform)은 두 구조에 모두 있다.
+    info = soup.select_one(".dt_top_list")
+    title_el = soup.select_one(".reserve_title h3") or soup.select_one(".dt_top_box .tit")
+    if info is None or title_el is None:
         raise ParseError("상세 페이지 구조가 예상과 다릅니다")
 
     rows = {}
-    for li in top.select(".dt_top_list li"):
+    for li in info.select("li"):
         if (label := li.select_one("b.tit1")) is None:
             continue
         key = _clean(label.get_text())
@@ -358,7 +360,7 @@ def parse_detail_html(html: str, external_id: str) -> NoticeDetail:
     def kst(text: str) -> datetime:
         return kst_to_utc(datetime.strptime(text, "%Y.%m.%d %H:%M"))
 
-    status_el = top.select_one(".bd_label[class*=status]")
+    status_el = soup.select_one(".reserve_title .common-badge") or soup.select_one(".dt_top_box .bd_label[class*=status]")
     raw_status = _clean(status_el.get_text()) if status_el else None
     place = rows.get("장소")
     if place:
@@ -456,7 +458,9 @@ class SeoulAdapter(SiteAdapter):
         notices: list[NoticeData] = []
         page = 1
         while True:
-            html = self._get(f"{SITE_BASE}{LIST_PATH}", params={**params, "currentPage": page})
+            # 지역 필터와 함께 currentPage=1을 보내면 0건이 온다. 첫 페이지에는 붙이지 않는다(2026-11-29 확인).
+            page_params = params if page == 1 else {**params, "currentPage": page}
+            html = self._get(f"{SITE_BASE}{LIST_PATH}", params=page_params)
             items, _total, last_page = parse_list_html(html)
             notices.extend(items)
             if page >= last_page or not items:

@@ -1,0 +1,200 @@
+// 예약 오픈 일정 계산. 서버(데이터 만들기)와 브라우저(날짜 조회) 양쪽에서 쓴다.
+import type { InferredRule, WatchedPlace } from "../watch.config";
+import type { DayType, Notice, NoticeDetail, Status } from "./seoul";
+import { dayTypeOf } from "./seoul";
+import { addDays, daysInMonth, kstDateKey, kstToMs, weekdayOf } from "./time";
+
+export interface WatchedNotice {
+  id: string;
+  facility: string;
+  title: string;
+  url: string;
+  rawStatus: string | null;
+  status: Status;
+  dayType: DayType;
+  receptionStart: number | null;
+  receptionEnd: number | null;
+  useStart: string | null;
+  useEnd: string | null;
+  rolling: { daysBefore: number; hour: number } | null;
+}
+
+export type OpeningKind = "notice" | "rolling" | "inferred";
+
+export interface Opening {
+  key: string;
+  facility: string;
+  opensAt: number;
+  kind: OpeningKind;
+  useStart: string | null;
+  useEnd: string | null;
+  targets: { title: string; url: string }[];
+  description?: string;
+}
+
+export interface Schedule {
+  generatedAt: number;
+  source: "openapi" | "html";
+  facilities: { label: string; place: string; rules: InferredRule[] }[];
+  notices: WatchedNotice[];
+  openings: Opening[];
+  warnings: string[];
+}
+
+/** 목록과 상세를 합쳐 관심 시설의 공고만 남긴다. 상세 값이 있으면 상세가 우선한다. */
+export function mergeNotices(list: Notice[], details: Map<string, NoticeDetail>, places: WatchedPlace[]): WatchedNotice[] {
+  const labelOf = new Map(places.map((p) => [p.place, p.label]));
+  return list
+    .filter((n) => n.place && labelOf.has(n.place))
+    .map((n) => {
+      const d = details.get(n.id);
+      const rolling = d?.openDaysBefore != null && d.openHour != null ? { daysBefore: d.openDaysBefore, hour: d.openHour } : null;
+      return {
+        id: n.id,
+        facility: labelOf.get(n.place!)!,
+        title: n.title,
+        url: n.url,
+        // 목록이 더 자주 갱신되므로 상태는 목록 값을 쓴다.
+        rawStatus: n.rawStatus,
+        status: n.status,
+        dayType: dayTypeOf(n.title),
+        receptionStart: d?.receptionStart ?? n.receptionStart,
+        receptionEnd: d?.receptionEnd ?? n.receptionEnd,
+        useStart: d?.useStart ?? n.useStart,
+        useEnd: d?.useEnd ?? n.useEnd,
+        rolling,
+      };
+    })
+    .sort((a, b) => a.title.localeCompare(b.title, "ko"));
+}
+
+/** 이 공고로 그 날짜를 이용할 수 있는지(이용 기간과 평일/주말 구분). 공휴일은 구분하지 못한다. */
+export function covers(notice: WatchedNotice, dateKey: string): boolean {
+  if (!notice.useStart || !notice.useEnd || dateKey < notice.useStart || dateKey > notice.useEnd) return false;
+  const weekday = weekdayOf(dateKey);
+  if (notice.dayType === "WEEKDAY") return weekday < 5;
+  if (notice.dayType === "WEEKEND") return weekday >= 5;
+  return true;
+}
+
+export function rollingOpensAt(dateKey: string, rolling: { daysBefore: number; hour: number }): number {
+  return kstToMs(addDays(dateKey, -rolling.daysBefore), rolling.hour);
+}
+
+function monthKey(year: number, month: number): string {
+  return `${year}-${String(month).padStart(2, "0")}`;
+}
+
+function shiftMonth(year: number, month: number, delta: number): [number, number] {
+  const index = year * 12 + (month - 1) + delta;
+  return [Math.floor(index / 12), (index % 12) + 1];
+}
+
+/** 추정 규칙의 오픈 하나가 여는 이용일 범위 */
+function ruleRange(rule: InferredRule, year: number, month: number): [string, string] {
+  const [uy, um] = shiftMonth(year, month, rule.covers.monthOffset);
+  const last = daysInMonth(uy, um);
+  const day = (d: number) => `${monthKey(uy, um)}-${String(Math.min(d, last)).padStart(2, "0")}`;
+  return [day(rule.covers.startDay), day(rule.covers.endDay)];
+}
+
+function ruleOpensAt(rule: InferredRule, year: number, month: number): number | null {
+  if (rule.dayOfMonth > daysInMonth(year, month)) return null;
+  const [h, m] = rule.time.split(":").map(Number);
+  return kstToMs(`${monthKey(year, month)}-${String(rule.dayOfMonth).padStart(2, "0")}`, h, m);
+}
+
+/** from ~ to 사이의 예약 오픈. 같은 시설·같은 시각의 오픈은 하나로 묶는다. */
+export function buildOpenings(
+  notices: WatchedNotice[],
+  facilities: Schedule["facilities"],
+  now: number,
+  from: number,
+  to: number,
+): Opening[] {
+  const groups = new Map<string, Opening>();
+  const add = (facility: string, opensAt: number, kind: OpeningKind, useStart: string | null, useEnd: string | null, target?: WatchedNotice, description?: string) => {
+    const key = `${facility}|${opensAt}|${kind}`;
+    const group = groups.get(key) ?? { key, facility, opensAt, kind, useStart, useEnd, targets: [], description };
+    if (target && !group.targets.some((t) => t.url === target.url)) group.targets.push({ title: target.title, url: target.url });
+    groups.set(key, group);
+  };
+
+  for (const notice of notices) {
+    if (notice.rolling) {
+      // 매일 열리는 공고: 이용일마다 N일 전 H시에 열린다.
+      const first = addDays(kstDateKey(from), notice.rolling.daysBefore);
+      const last = addDays(kstDateKey(to), notice.rolling.daysBefore);
+      for (let day = first; day <= last; day = addDays(day, 1)) {
+        if (!covers(notice, day)) continue;
+        const at = rollingOpensAt(day, notice.rolling);
+        if (at < from || at > to) continue;
+        if (notice.receptionStart !== null && at < notice.receptionStart) continue;
+        if (notice.receptionEnd !== null && at > notice.receptionEnd) continue;
+        add(notice.facility, at, "rolling", day, day, notice);
+      }
+    } else if (notice.receptionStart !== null && notice.receptionStart >= from && notice.receptionStart <= to) {
+      add(notice.facility, notice.receptionStart, "notice", notice.useStart, notice.useEnd, notice);
+    }
+  }
+
+  // 추정 규칙: 아직 공고가 없는 앞으로의 회차만 보여 준다.
+  for (const facility of facilities) {
+    for (const rule of facility.rules) {
+      const start = kstDateKey(from);
+      let [y, m] = [Number(start.slice(0, 4)), Number(start.slice(5, 7))];
+      const endMonth = kstDateKey(to).slice(0, 7);
+      for (; monthKey(y, m) <= endMonth; [y, m] = shiftMonth(y, m, 1)) {
+        const at = ruleOpensAt(rule, y, m);
+        if (at === null || at < now || at < from || at > to) continue;
+        const [useStart, useEnd] = ruleRange(rule, y, m);
+        const posted = notices.some(
+          (n) => n.facility === facility.label && !n.rolling && n.useStart && n.useEnd && n.useStart <= useEnd && n.useEnd >= useStart,
+        );
+        if (!posted) add(facility.label, at, "inferred", useStart, useEnd, undefined, rule.description);
+      }
+    }
+  }
+
+  return [...groups.values()].sort((a, b) => a.opensAt - b.opensAt || a.facility.localeCompare(b.facility, "ko"));
+}
+
+export interface BookingWindow {
+  facility: string;
+  kind: OpeningKind | "none";
+  opensAt: number | null;
+  targets: { title: string; url: string; rawStatus: string | null; status: Status }[];
+  description?: string;
+}
+
+/** 그 날짜에 치려면 언제 예약이 열리는지, 시설별로. */
+export function bookingWindows(schedule: Schedule, dateKey: string): BookingWindow[] {
+  const result: BookingWindow[] = [];
+  for (const facility of schedule.facilities) {
+    const matching = schedule.notices.filter((n) => n.facility === facility.label && covers(n, dateKey));
+    const byTime = new Map<string, BookingWindow>();
+    for (const notice of matching) {
+      const opensAt = notice.rolling ? rollingOpensAt(dateKey, notice.rolling) : notice.receptionStart;
+      const kind: OpeningKind = notice.rolling ? "rolling" : "notice";
+      const key = `${opensAt}|${kind}`;
+      const entry = byTime.get(key) ?? { facility: facility.label, kind, opensAt, targets: [] };
+      entry.targets.push({ title: notice.title, url: notice.url, rawStatus: notice.rawStatus, status: notice.status });
+      byTime.set(key, entry);
+    }
+    if (byTime.size > 0) {
+      result.push(...byTime.values());
+      continue;
+    }
+    // 공고가 아직 없으면 추정 규칙으로 계산한다.
+    const [y, m, d] = dateKey.split("-").map(Number);
+    let inferred: BookingWindow | null = null;
+    for (const rule of facility.rules) {
+      if (d < rule.covers.startDay || d > rule.covers.endDay) continue;
+      const [oy, om] = shiftMonth(y, m, -rule.covers.monthOffset);
+      const at = ruleOpensAt(rule, oy, om);
+      if (at !== null) inferred = { facility: facility.label, kind: "inferred", opensAt: at, targets: [], description: rule.description };
+    }
+    result.push(inferred ?? { facility: facility.label, kind: "none", opensAt: null, targets: [] });
+  }
+  return result;
+}

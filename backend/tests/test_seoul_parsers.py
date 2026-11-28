@@ -180,3 +180,33 @@ def test_title_parsing(title, court, day_type, time_band):
 def test_title_lighting_flag():
     assert parse_title("마루공원 테니스장 1면 (조명)").lighting is True
     assert parse_title("마루공원 테니스장 1면").lighting is False
+
+
+# ---------------------------------------------------------------- 2026년 11월 개편 후 상세 페이지
+
+
+def test_redesigned_detail_with_rolling_rule(fixture_text):
+    detail = parse_detail_html(fixture_text("seoul_detail_rolling_v2.html"), "S250509123306071137")
+
+    assert detail.title == "마루공원 테니스장 1면 (조명)"
+    assert (detail.raw_status, detail.status) == ("접수중", SlotStatus.AVAILABLE)
+    assert detail.place_name == "마루공원"
+    assert (detail.open_days_before, detail.open_hour) == (14, 14)
+    assert detail.reception_start_at == datetime(2026, 10, 8, 5, 0, tzinfo=UTC)  # 14:00 KST
+    assert (detail.use_start_date, detail.use_end_date) == (date(2025, 6, 4), date(2026, 12, 31))
+
+
+def test_redesigned_detail_of_per_period_notice(fixture_text):
+    detail = parse_detail_html(fixture_text("seoul_detail_notice_v2.html"), "S261124183756506864")
+
+    assert detail.title == "동부 도로사업소 테니스장 A코트 주말 및 공휴일 12월1일~15일"
+    assert detail.open_days_before is None
+    assert (detail.use_start_date, detail.use_end_date) == (date(2026, 12, 1), date(2026, 12, 15))
+    assert detail.reception_start_at is not None
+
+
+def test_detail_without_a_status_badge_keeps_status_unknown_instead_of_failing(fixture_text):
+    html = fixture_text("seoul_detail_rolling_v2.html").replace("common-badge--open", "x").replace("common-badge", "x")
+    detail = parse_detail_html(html, "S250509123306071137")
+    assert (detail.raw_status, detail.status) == (None, SlotStatus.UNKNOWN)
+    assert detail.open_days_before == 14

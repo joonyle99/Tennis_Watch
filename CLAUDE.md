@@ -24,6 +24,15 @@ npm run e2e        # 화면 테스트. 가짜 수집기 서버를 스스로 띄�
 docker compose up -d --build
 ```
 
+```bash
+cd web            # Vercel 달력 버전
+npm install
+npm test
+npm run build
+```
+
+`backend/`과 `web/`은 같은 서울시 데이터를 각자 해석한다. 사이트 구조가 바뀌면 `backend/app/adapters/seoul.py`와 `web/lib/seoul.ts`를 함께 고치고, 테스트 자료는 `backend/tests/fixtures/`에 둔다.
+
 `frontend/AGENTS.md`의 안내대로, Next.js 코드를 쓰기 전에 `frontend/node_modules/next/dist/docs/`의 해당 문서를 확인한다.
 
 ## 규칙
