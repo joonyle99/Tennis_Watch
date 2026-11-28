@@ -2,10 +2,10 @@
 //
 // 요청은 Next.js fetch 캐시에 저장되어(목록 1시간, 상세 12시간) 화면을 여러 번 열어도 사이트에는
 // 그 주기로만 요청이 간다. 200 응답만 저장되므로 실패한 응답은 다음 요청 때 다시 시도한다.
-import { FALLBACK_AREAS, WATCHED_PLACES } from "../watch.config";
+import { WATCHED_PLACES } from "../watch.config";
 import { buildOpenings, mergeNotices, type Schedule } from "./schedule";
 import {
-  AREA_CODES, DETAIL_PATH, LIST_PATH, OPENAPI_BASE, OPENAPI_SERVICE, SITE_BASE,
+  DETAIL_PATH, LIST_PATH, OPENAPI_BASE, OPENAPI_SERVICE, SITE_BASE,
   parseDetailHtml, parseListHtml, parseOpenApi, SiteError, type Notice, type NoticeDetail,
 } from "./seoul"; // prettier-ignore
 
@@ -41,19 +41,31 @@ async function listFromOpenApi(key: string): Promise<Notice[]> {
   return parseOpenApi(await get(url, LIST_TTL));
 }
 
-async function listFromHtml(area: string): Promise<Notice[]> {
-  const code = AREA_CODES[area];
-  if (!code) throw new SiteError(`알 수 없는 지역입니다: ${area}`);
-  const notices: Notice[] = [];
-  for (let page = 1; page <= MAX_LIST_PAGES; page++) {
-    // 지역 필터와 함께 currentPage=1을 보내면 0건이 온다. 첫 페이지에는 페이지 번호를 붙이지 않는다(2026-11-29 확인).
-    const query = new URLSearchParams({ code: "T100", dCode: "T108", sch_pl: code, sch_order: "1" });
-    if (page > 1) query.set("currentPage", String(page));
-    const { notices: items, lastPage } = parseListHtml(await get(`${SITE_BASE}${LIST_PATH}?${query}`, LIST_TTL));
-    notices.push(...items);
-    if (page >= lastPage || items.length === 0) break;
+/**
+ * 예약 사이트에서 장소명으로 검색한다(Open API를 쓸 수 없을 때).
+ *
+ * 사이트의 정렬은 같은 값끼리 순서가 요청마다 바뀌어, 페이지를 나눠 받으면 겹치거나 빠진다(2026-11-29 확인).
+ * 그래서 시설 하나로 좁혀 한 페이지에 들어오게 하고, 여러 페이지면 겹친 것을 걸러 내며 한 번 더 받는다.
+ */
+async function searchFromHtml(text: string, warnings: string[]): Promise<Notice[]> {
+  const found = new Map<string, Notice>();
+  let total = 0;
+  for (let pass = 0; pass < 2; pass++) {
+    let lastPage = 1;
+    for (let page = 1; page <= Math.min(lastPage, MAX_LIST_PAGES); page++) {
+      // currentPage=1을 붙이면 결과가 0건이 오므로 첫 페이지에는 붙이지 않는다(2026-11-29 확인).
+      const query = new URLSearchParams({ code: "T100", dCode: "T108", sch_text: text, sch_order: "1" });
+      if (page > 1) query.set("currentPage", String(page));
+      // 다시 받는 차례에는 캐시를 쓰지 않는다. 같은 주소의 같은 응답이 다시 오면 소용이 없다.
+      const parsed = parseListHtml(await get(`${SITE_BASE}${LIST_PATH}?${query}`, pass === 0 ? LIST_TTL : 0));
+      total = parsed.total;
+      lastPage = parsed.lastPage;
+      for (const notice of parsed.notices) found.set(notice.id, notice);
+    }
+    if (found.size >= total) break;
   }
-  return notices;
+  if (found.size < total) warnings.push(`"${text}" 검색 결과 ${total}건 중 ${found.size}건만 받았습니다. 일부 공고가 빠졌을 수 있습니다.`);
+  return [...found.values()];
 }
 
 export async function fetchSchedule(now: number): Promise<Schedule> {
@@ -73,7 +85,7 @@ export async function fetchSchedule(now: number): Promise<Schedule> {
   if (list === null) {
     source = "html";
     list = [];
-    for (const area of FALLBACK_AREAS) list.push(...(await listFromHtml(area)));
+    for (const place of WATCHED_PLACES) list.push(...(await searchFromHtml(place.searchText ?? place.place, warnings)));
   }
 
   const targets = list.filter((n) => n.place && watched.has(n.place));

@@ -455,21 +455,30 @@ class SeoulAdapter(SiteAdapter):
                 raise AdapterError(f"알 수 없는 지역입니다: {area}")
             params["sch_pl"] = AREA_CODES[area]
 
-        notices: list[NoticeData] = []
-        page = 1
-        while True:
-            # 지역 필터와 함께 currentPage=1을 보내면 0건이 온다. 첫 페이지에는 붙이지 않는다(2026-11-29 확인).
-            page_params = params if page == 1 else {**params, "currentPage": page}
-            html = self._get(f"{SITE_BASE}{LIST_PATH}", params=page_params)
-            items, _total, last_page = parse_list_html(html)
-            notices.extend(items)
-            if page >= last_page or not items:
-                return notices
-            if page >= self.max_list_pages:
-                raise AdapterError(
-                    f"목록이 {last_page}페이지로 한도({self.max_list_pages})를 넘습니다. 지역을 좁히세요."
-                )
-            page += 1
+        # 사이트의 정렬은 같은 값끼리 순서가 요청마다 바뀌어, 페이지를 나눠 받으면 겹치거나 빠진다
+        # (2026-11-29 확인). 겹친 것은 걸러 내고, 모자라면 한 번 더 받는다. 그래도 모자라면 실패로 처리한다.
+        # 빠진 공고를 "목록에서 사라졌다(이용 종료)"로 잘못 처리하지 않기 위해서다.
+        found: dict[str, NoticeData] = {}
+        total = 0
+        for _ in range(2):
+            page, last_page = 1, 1
+            while page <= last_page:
+                if page > self.max_list_pages:
+                    raise AdapterError(
+                        f"목록이 {last_page}페이지로 한도({self.max_list_pages})를 넘습니다. 지역을 좁히세요."
+                    )
+                # 지역 필터와 함께 currentPage=1을 보내면 0건이 온다. 첫 페이지에는 붙이지 않는다(2026-11-29 확인).
+                page_params = params if page == 1 else {**params, "currentPage": page}
+                html = self._get(f"{SITE_BASE}{LIST_PATH}", params=page_params)
+                items, total, last_page = parse_list_html(html)
+                for item in items:
+                    found.setdefault(item.external_id, item)
+                if not items:
+                    break
+                page += 1
+            if len(found) >= total:
+                return list(found.values())
+        raise AdapterError(f"목록 {total}건 중 {len(found)}건만 받았습니다. 사이트의 페이지 순서가 바뀌었을 수 있습니다.")
 
     def fetch_notice_detail(self, external_id: str) -> NoticeDetail:
         html = self._get(f"{SITE_BASE}{DETAIL_PATH}", params={"rsv_svc_id": external_id})

@@ -101,24 +101,61 @@ def test_http_and_network_errors_do_not_leak_the_key():
     assert exc.value.__cause__ is None  # 원래 예외 메시지에 주소(키 포함)가 들어 있다
 
 
-def test_html_list_is_used_without_a_key_and_walks_pages(fixture_text):
+def test_html_list_is_used_without_a_key_and_walks_pages():
     requests = []
+    pages = {None: ["A", "B"], "2": ["C", "D"], "3": ["E"]}
 
     def handler(request):
         requests.append(request)
-        return httpx.Response(200, text=fixture_text("seoul_list_gangnam.html"))
+        return httpx.Response(200, text=_list_page(pages[request.url.params.get("currentPage")], 5, 3))
 
     adapter, fake = make_adapter(handler)
     notices = adapter.fetch_notices(area="강남구")
 
-    # fixture는 마지막 페이지가 3이라고 답한다.
     # 첫 페이지에 currentPage=1을 붙이면 사이트가 0건을 준다.
     assert [r.url.params.get("currentPage") for r in requests] == [None, "2", "3"]
     assert all(r.url.params["sch_pl"] == "SE01" for r in requests)
     assert all(r.url.params["dCode"] == "T108" for r in requests)
     assert all(r.url.params["sch_order"] == "1" for r in requests)
-    assert len(notices) == 18
+    assert sorted(n.external_id for n in notices) == ["A", "B", "C", "D", "E"]
     assert fake.sleeps == [2.0, 2.0]
+
+
+def _list_page(ids, total, last_page):
+    items = "".join(
+        f'''<li><a href="#" onclick="fnDetailPage('{i}', '', ''); return false;">
+        <span class="bd_label status1">접수중</span><h4 class="tit1 sch-rslt">공고 {i}</h4>
+        <ul class="ib_attr"><li><b class="place">장소명</b><div class="sch-rslt txt2 card-line">마루공원(강남구)</div></li></ul>
+        </a></li>'''
+        for i in ids
+    )
+    pages = "".join(f"<a onclick=\"fnGoPage('{p}'); return false;\">{p}</a>" for p in range(1, last_page + 1))
+    return (
+        f'<div class="title_dep1">총 <span class="text_red">{total}</span> 건</div>'
+        f'<ul class="img_board">{items}</ul><div class="paging">{pages}</div>'
+    )
+
+
+def test_html_list_recovers_when_pages_overlap():
+    """사이트가 2쪽에 1쪽과 겹치는 내용을 주면, 겹친 것을 걸러 내고 다시 받아 채운다."""
+    responses = iter([
+        _list_page(["A", "B", "C"], 5, 2),
+        _list_page(["A", "B", "C"], 5, 2),  # 2쪽인데 1쪽과 같다
+        _list_page(["C", "D", "E"], 5, 2),  # 다시 받은 1쪽은 순서가 바뀌어 있다
+        _list_page(["A", "B", "C"], 5, 2),
+    ])
+    adapter, _ = make_adapter(lambda r: httpx.Response(200, text=next(responses)))
+
+    notices = adapter.fetch_notices_html("강남구")
+
+    assert sorted(n.external_id for n in notices) == ["A", "B", "C", "D", "E"]
+
+
+def test_html_list_fails_instead_of_returning_a_partial_list():
+    """끝까지 모자라면 실패로 처리한다. 빠진 공고가 이용 종료로 처리되지 않게 하기 위해서다."""
+    adapter, _ = make_adapter(lambda r: httpx.Response(200, text=_list_page(["A", "B"], 4, 2)))
+    with pytest.raises(AdapterError, match="4건 중 2건"):
+        adapter.fetch_notices_html("강남구")
 
 
 def test_html_list_refuses_to_crawl_too_many_pages(fixture_text):

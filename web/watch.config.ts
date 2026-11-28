@@ -16,6 +16,8 @@ export interface WatchedPlace {
   place: string;
   /** 달력에 표시할 이름 */
   label: string;
+  /** Open API를 쓸 수 없을 때 예약 사이트에서 검색할 말. 없으면 place로 검색한다. */
+  searchText?: string;
   /**
    * 관측으로 추정한 반복 규칙. 공고가 올라오기 전에 예정일을 보여 주는 데만 쓴다.
    * 실제 공고가 올라오면 공고의 접수 시작 일시가 우선한다.
@@ -28,6 +30,7 @@ export const WATCHED_PLACES: WatchedPlace[] = [
   {
     place: "동부도로사업소 테니스장",
     label: "동부도로사업소",
+    searchText: "동부도로사업소",
     // 관측: 10월 25일 00:00(11월 1~15일분), 11월 10일 00:00(11월 16~30일분), 11월 25일 00:00(12월 1~15일분).
     // 사이트가 정한 규칙이 아니라 관측에서 추정한 것이므로 이후 공고와 다를 수 있다.
     inferredRules: [
@@ -37,5 +40,3 @@ export const WATCHED_PLACES: WatchedPlace[] = [
   },
 ];
 
-/** Open API를 쓸 수 없을 때 HTML 목록으로 수집할 지역 */
-export const FALLBACK_AREAS = ["강남구"];
