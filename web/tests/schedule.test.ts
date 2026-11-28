@@ -7,7 +7,7 @@ import { fmtDateTime, kstToMs } from "../lib/time";
 
 const FACILITIES: Facility[] = [
   ...WATCHED_PLACES.map((p) => ({ label: p.label, place: p.place, rules: p.inferredRules ?? [], ruleKind: "inferred" as const, links: [] })),
-  ...RULE_FACILITIES.map((f) => ({ label: f.label, place: null, rules: f.rules, ruleKind: "rule" as const, links: f.links })),
+  ...RULE_FACILITIES.map((f) => ({ label: f.label, place: null, rules: f.rules, rolling: f.rolling, ruleKind: "rule" as const, links: f.links })),
 ];
 const NOW = kstToMs("2026-11-14", 12); // 11월 14일(토) 12:00 KST
 const DAY = 86400000;
@@ -192,5 +192,24 @@ describe("N째 주 요일 계산 (대치유수지 \"셋째 주 월요일\")", ()
     const window = bookingWindows(schedule(), "2027-02-10").find((w) => w.facility === "대치유수지")!;
     expect(fmtDateTime(window.opensAt!)).toBe("1월 11일 (월) 09:00");
     expect(window.targets.map((t) => t.title)).toEqual(["대치유수지 테니스장"]);
+  });
+});
+
+describe("올림픽테니스장 (이용일 6일 전 09:00)", () => {
+  it("사이트 예시: 9월 7일 코트는 9월 1일 09:00에 열린다", () => {
+    const window = bookingWindows(schedule(), "2026-09-07").find((w) => w.facility === "올림픽테니스장")!;
+    expect(window.kind).toBe("rule");
+    expect(fmtDateTime(window.opensAt!)).toBe("9월 1일 (화) 09:00");
+    expect(window.targets.map((t) => t.url)).toEqual(["https://www.ksponco.or.kr/online/tennis/resrvtn_aplictn.do"]);
+  });
+
+  it("매일 09:00에 6일 뒤 하루치가 열린다", () => {
+    const openings = schedule().openings.filter((o) => o.facility === "올림픽테니스장" && o.opensAt >= NOW);
+    expect(openings.slice(0, 3).map((o) => [fmtDateTime(o.opensAt), o.kind, o.useStart])).toEqual([
+      ["11월 15일 (일) 09:00", "rule", "2026-11-21"], // 오늘(14일) 09:00은 이미 지났다
+      ["11월 16일 (월) 09:00", "rule", "2026-11-22"],
+      ["11월 17일 (화) 09:00", "rule", "2026-11-23"],
+    ]);
+    expect(openings[0].targets).toHaveLength(1);
   });
 });

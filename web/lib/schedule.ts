@@ -1,5 +1,5 @@
 // 예약 오픈 일정 계산. 서버(데이터 만들기)와 브라우저(날짜 조회) 양쪽에서 쓴다.
-import type { MonthlyRule, WatchedPlace } from "../watch.config";
+import type { MonthlyRule, RollingRule, WatchedPlace } from "../watch.config";
 import type { DayType, Notice, NoticeDetail, Status } from "./seoul";
 import { dayTypeOf } from "./seoul";
 import { addDays, daysInMonth, kstDateKey, kstToMs, weekdayOf } from "./time";
@@ -27,6 +27,8 @@ export interface Facility {
   /** 서울시 공고를 찾을 장소명. 규칙만으로 계산하는 시설은 null */
   place: string | null;
   rules: MonthlyRule[];
+  /** "이용일 N일 전" 규칙. 공고 없이 규칙만으로 매일 열리는 시설에 쓴다. */
+  rolling?: RollingRule;
   /** 규칙의 종류. rule이면 사이트 안내, inferred면 관측 추정 */
   ruleKind: "rule" | "inferred";
   links: { title: string; url: string }[];
@@ -171,6 +173,17 @@ export function buildOpenings(
     }
   }
 
+  // 규칙만으로 매일 열리는 시설(올림픽테니스장 등)
+  for (const facility of facilities) {
+    if (!facility.rolling) continue;
+    const rolling = { daysBefore: facility.rolling.daysBefore, hour: facility.rolling.hour };
+    const last = addDays(kstDateKey(to), rolling.daysBefore);
+    for (let day = addDays(kstDateKey(from), rolling.daysBefore); day <= last; day = addDays(day, 1)) {
+      const at = rollingOpensAt(day, rolling);
+      if (at >= from && at <= to) add(facility.label, at, facility.ruleKind, day, day, facility.links, facility.rolling.description);
+    }
+  }
+
   // 반복 규칙. 추정 규칙은 아직 공고가 없는 앞으로의 회차만, 사이트에 안내된 규칙은 지난 회차도 보여 준다.
   for (const facility of facilities) {
     const inferred = facility.ruleKind === "inferred";
@@ -217,6 +230,12 @@ export function bookingWindows(schedule: Schedule, dateKey: string): BookingWind
     }
     if (byTime.size > 0) {
       result.push(...byTime.values());
+      continue;
+    }
+    const links = facility.links.map((l) => ({ ...l, rawStatus: null, status: "UNKNOWN" as Status }));
+    if (facility.rolling) {
+      const opensAt = rollingOpensAt(dateKey, facility.rolling);
+      result.push({ facility: facility.label, kind: facility.ruleKind, opensAt, targets: links, description: facility.rolling.description });
       continue;
     }
     // 공고가 없으면 반복 규칙으로 계산한다.

@@ -107,7 +107,7 @@ export async function fetchSchedule(now: number): Promise<Schedule> {
 
   const facilities: Facility[] = [
     ...WATCHED_PLACES.map((p) => ({ label: p.label, place: p.place, rules: p.inferredRules ?? [], ruleKind: "inferred" as const, links: [] })),
-    ...RULE_FACILITIES.map((f) => ({ label: f.label, place: null, rules: f.rules, ruleKind: "rule" as const, links: f.links, note: f.note })),
+    ...RULE_FACILITIES.map((f) => ({ label: f.label, place: null, rules: f.rules, rolling: f.rolling, ruleKind: "rule" as const, links: f.links, note: f.note })),
   ];
   const notices = mergeNotices(list, details, WATCHED_PLACES);
   const day = 86400 * 1000;

@@ -55,11 +55,21 @@ export const WATCHED_PLACES: WatchedPlace[] = [
 ];
 
 
+export interface RollingRule {
+  /** 이용일 며칠 전에 열리는지 */
+  daysBefore: number;
+  /** 열리는 시각(시, 한국시간) */
+  hour: number;
+  description: string;
+}
+
 export interface RuleFacility {
   /** 달력에 표시할 이름. 같은 규칙으로 함께 열리는 시설은 한 묶음으로 둔다. */
   label: string;
-  /** 사이트에 안내된 규칙. 사이트에 요청하지 않고 이 규칙으로 계산한다. */
+  /** 사이트에 안내된 매월 규칙. 사이트에 요청하지 않고 이 규칙으로 계산한다. */
   rules: MonthlyRule[];
+  /** 사이트에 안내된 "이용일 N일 전" 규칙. 매일 하루치씩 열린다. */
+  rolling?: RollingRule;
   /** 예약 바로가기 */
   links: { title: string; url: string }[];
   /** 규칙의 근거 */
@@ -96,5 +106,15 @@ export const RULE_FACILITIES: RuleFacility[] = [
     links: [{ title: "대치유수지 테니스장", url: `${DAECHI}/?act=reservation.reservation_list&type=8` }],
     sourceUrl: `${DAECHI}/?act=info.page&pcode=service_2`,
     note: "A·B·C 3면 · 강남구 주민 우선 추첨(둘째 주 월~수) 뒤 남은 코트를 선착순 · 하루 전까지 예약",
+  },
+  {
+    label: "올림픽테니스장",
+    // 시설이용안내(2026-11-29 확인): "이용일 6일 전 오전 9시부터 선착순 예약.
+    // 예시 : 9월 7일 코트 예약은 9월 1일 오전 9시부터 신청 가능"
+    rules: [],
+    rolling: { daysBefore: 6, hour: 9, description: "6일 뒤 하루치 (선착순)" },
+    links: [{ title: "올림픽테니스장", url: "https://www.ksponco.or.kr/online/tennis/resrvtn_aplictn.do" }],
+    sourceUrl: "https://www.ksponco.or.kr/online/tennis/usage_guide.do",
+    note: "실외 14면·실내 4면·센터 1면 · 1인 2시간까지 · 남은 코트는 당일 현장 접수",
   },
 ];
