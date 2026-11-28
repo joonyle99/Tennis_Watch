@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import { WATCHED_PLACES } from "../watch.config";
-import { bookingWindows, buildOpenings, mergeNotices, type Schedule, type WatchedNotice } from "../lib/schedule";
+import { RULE_FACILITIES, WATCHED_PLACES } from "../watch.config";
+import { bookingWindows, buildOpenings, mergeNotices, type Facility, type Schedule, type WatchedNotice } from "../lib/schedule";
 import type { Notice, NoticeDetail } from "../lib/seoul";
 import { fmtDateTime, kstToMs } from "../lib/time";
 
-const FACILITIES = WATCHED_PLACES.map((p) => ({ label: p.label, place: p.place, rules: p.inferredRules ?? [] }));
+const FACILITIES: Facility[] = [
+  ...WATCHED_PLACES.map((p) => ({ label: p.label, place: p.place, rules: p.inferredRules ?? [], ruleKind: "inferred" as const, links: [] })),
+  ...RULE_FACILITIES.map((f) => ({ label: f.label, place: null, rules: f.rules, ruleKind: "rule" as const, links: f.links })),
+];
 const NOW = kstToMs("2026-11-14", 12); // 11월 14일(토) 12:00 KST
 const DAY = 86400000;
 
@@ -83,6 +86,24 @@ describe("오픈 일정", () => {
     expect(openings.some((o) => o.kind === "notice" && o.opensAt === kstToMs("2026-11-24", 9))).toBe(true);
   });
 
+  it("송파구는 매월 20일 10:00에 다음 달 전체가 열리고, 사이트 안내라 지난 회차도 보여 준다", () => {
+    const songpa = openings.filter((o) => o.facility === "송파구 테니스장").map((o) => [fmtDateTime(o.opensAt), o.kind, o.useStart, o.useEnd]);
+    expect(songpa).toEqual([
+      ["10월 20일 (화) 10:00", "rule", "2026-11-01", "2026-11-30"],
+      ["11월 20일 (금) 10:00", "rule", "2026-12-01", "2026-12-31"],
+      ["12월 20일 (일) 10:00", "rule", "2027-01-01", "2027-01-31"],
+    ]);
+    const dec20 = openings.find((o) => o.facility === "송파구 테니스장" && o.useStart === "2027-01-01")!;
+    expect(dec20.targets).toHaveLength(4);
+    expect(dec20.description).toBe("다음 달 전체 이용분");
+  });
+
+  it("2월처럼 짧은 달도 말일까지 덮는다", () => {
+    const later = buildOpenings([], FACILITIES, kstToMs("2027-01-01"), kstToMs("2027-01-01"), kstToMs("2027-02-28"));
+    const jan20 = later.find((o) => o.facility === "송파구 테니스장" && o.opensAt === kstToMs("2027-01-20", 10))!;
+    expect([jan20.useStart, jan20.useEnd]).toEqual(["2027-02-01", "2027-02-28"]);
+  });
+
   it("시각 순으로 정렬한다", () => {
     const times = openings.map((o) => o.opensAt);
     expect(times).toEqual([...times].sort((a, b) => a - b));
@@ -111,6 +132,20 @@ describe("이 날 치려면 언제 열리나", () => {
     expect(fmtDateTime(early.opensAt!)).toBe("11월 25일 (수) 00:00");
     const late = bookingWindows(schedule(), "2027-02-20").find((w) => w.facility === "동부도로사업소")!;
     expect(fmtDateTime(late.opensAt!)).toBe("2월 10일 (수) 00:00");
+  });
+
+  it("송파구는 전달 20일 10:00, 4곳 예약 바로가기와 함께", () => {
+    const songpa = bookingWindows(schedule(), "2027-01-15").find((w) => w.facility === "송파구 테니스장")!;
+    expect(songpa.kind).toBe("rule");
+    expect(fmtDateTime(songpa.opensAt!)).toBe("12월 20일 (일) 10:00");
+    expect(songpa.targets.map((t) => t.title)).toEqual(["오륜테니스장", "성내천테니스장", "송파테니스장", "오금공원테니스장"]);
+    expect(songpa.targets[0].url).toBe("https://spc.esongpa.or.kr/page/rent/s04.od.list.php");
+
+    // 이번 달 날짜는 지난달 20일에 이미 열렸다(남은 코트는 언제든 예약 가능).
+    const thisMonth = bookingWindows(schedule(), "2026-11-28").find((w) => w.facility === "송파구 테니스장")!;
+    expect(fmtDateTime(thisMonth.opensAt!)).toBe("10월 20일 (화) 10:00");
+    // 말일(31일)까지 덮는다.
+    expect(fmtDateTime(bookingWindows(schedule(), "2027-01-31").find((w) => w.facility === "송파구 테니스장")!.opensAt!)).toBe("12월 20일 (일) 10:00");
   });
 
   it("마루공원의 접수 기간이 끝난 날짜는 정보 없음", () => {

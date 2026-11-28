@@ -2,8 +2,8 @@
 //
 // 요청은 Next.js fetch 캐시에 저장되어(목록 1시간, 상세 12시간) 화면을 여러 번 열어도 사이트에는
 // 그 주기로만 요청이 간다. 200 응답만 저장되므로 실패한 응답은 다음 요청 때 다시 시도한다.
-import { WATCHED_PLACES } from "../watch.config";
-import { buildOpenings, mergeNotices, type Schedule } from "./schedule";
+import { RULE_FACILITIES, WATCHED_PLACES } from "../watch.config";
+import { buildOpenings, mergeNotices, type Facility, type Schedule } from "./schedule";
 import {
   DETAIL_PATH, LIST_PATH, OPENAPI_BASE, OPENAPI_SERVICE, SITE_BASE,
   parseDetailHtml, parseListHtml, parseOpenApi, SiteError, type Notice, type NoticeDetail,
@@ -105,7 +105,10 @@ export async function fetchSchedule(now: number): Promise<Schedule> {
     }
   }
 
-  const facilities = WATCHED_PLACES.map((p) => ({ label: p.label, place: p.place, rules: p.inferredRules ?? [] }));
+  const facilities: Facility[] = [
+    ...WATCHED_PLACES.map((p) => ({ label: p.label, place: p.place, rules: p.inferredRules ?? [], ruleKind: "inferred" as const, links: [] })),
+    ...RULE_FACILITIES.map((f) => ({ label: f.label, place: null, rules: f.rules, ruleKind: "rule" as const, links: f.links, note: f.note })),
+  ];
   const notices = mergeNotices(list, details, WATCHED_PLACES);
   const day = 86400 * 1000;
   return {

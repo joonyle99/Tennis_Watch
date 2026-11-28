@@ -112,7 +112,8 @@ function Calendar({ schedule }: { schedule: Schedule }) {
             <Button onClick={() => moveMonth(1)} label="다음 달">›</Button>
           </div>
           <Button onClick={() => { setMonth(today.slice(0, 7)); setSelected(today); }}>오늘</Button>
-          <div className="ml-auto flex gap-1" role="group" aria-label="시설">
+          {/* 시설이 늘어나도 좁은 화면에서 가려지지 않게 줄을 바꿔 놓는다. */}
+          <div className="flex w-full flex-wrap gap-1 sm:ml-auto sm:w-auto sm:justify-end" role="group" aria-label="시설">
             {["all", ...schedule.facilities.map((f) => f.label)].map((name) => (
               <button
                 key={name}
@@ -158,6 +159,7 @@ function Calendar({ schedule }: { schedule: Schedule }) {
                 <span className="mt-auto flex flex-wrap gap-1">
                   {kinds.has("notice") && <Dot className="bg-sky-500" />}
                   {kinds.has("rolling") && <Dot className="bg-emerald-500" />}
+                  {kinds.has("rule") && <Dot className="bg-violet-500" />}
                   {kinds.has("inferred") && <Dot className="border border-sky-500 bg-transparent" />}
                 </span>
               </button>
@@ -167,6 +169,7 @@ function Calendar({ schedule }: { schedule: Schedule }) {
         <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-stone-500 dark:text-stone-400">
           <li className="flex items-center gap-1.5"><Dot className="bg-emerald-500" />매일 열림 (마루공원)</li>
           <li className="flex items-center gap-1.5"><Dot className="bg-sky-500" />공고 오픈</li>
+          <li className="flex items-center gap-1.5"><Dot className="bg-violet-500" />매월 정해진 날 (송파구)</li>
           <li className="flex items-center gap-1.5"><Dot className="border border-sky-500 bg-transparent" />추정 (공고 전)</li>
         </ul>
       </Card>
@@ -198,6 +201,12 @@ function Calendar({ schedule }: { schedule: Schedule }) {
                 )}
               </div>
               {w.kind === "inferred" && <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">{w.description} · 아직 공고가 없어 지난 회차로 추정한 시각입니다.</p>}
+              {w.kind === "rule" && (
+                <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
+                  {w.description} · 사이트 안내 규칙
+                  {schedule.facilities.find((f) => f.label === w.facility)?.note && ` · ${schedule.facilities.find((f) => f.label === w.facility)!.note}`}
+                </p>
+              )}
               {w.targets.length > 0 && (
                 <ul className="mt-1 space-y-0.5">
                   {w.targets.map((t) => (
@@ -214,8 +223,8 @@ function Calendar({ schedule }: { schedule: Schedule }) {
       </Card>
 
       <p className="text-xs leading-relaxed text-stone-500 dark:text-stone-400">
-        서울시 공공서비스예약 데이터로 만든 일정입니다(출처: 서울특별시, 서울 열린데이터광장). 날짜·시간대별 빈자리는 예약
-        사이트에서 확인하세요. 데이터 기준 {fmtDateTime(schedule.generatedAt)}
+        서울시 공공서비스예약 데이터(출처: 서울특별시, 서울 열린데이터광장)와 송파구공공체육시설 통합사이트의 이용안내로 만든
+        일정입니다. 날짜·시간대별 빈자리는 예약 사이트에서 확인하세요. 데이터 기준 {fmtDateTime(schedule.generatedAt)}
         {schedule.source === "html" && " · 예약 사이트 목록 사용"}
       </p>
     </div>
@@ -224,8 +233,13 @@ function Calendar({ schedule }: { schedule: Schedule }) {
 
 function OpeningItem({ opening: o, now, showDate, onPick }: { opening: Opening; now: number; showDate?: boolean; onPick?: () => void }) {
   const range = o.useStart && (o.useStart === o.useEnd ? `이용일 ${fmtDate(o.useStart)}` : `이용 ${fmtDate(o.useStart)} ~ ${fmtDate(o.useEnd!)}`);
-  const label = o.kind === "rolling" ? `${o.targets.length}개 코트` : o.kind === "inferred" ? o.description : o.targets.map((t) => t.title).join(", ");
-  const link = o.targets.length > 0 ? o.targets[0].url : null;
+  const label =
+    o.kind === "rolling" ? `${o.targets.length}개 코트`
+    : o.kind === "inferred" || o.kind === "rule" ? o.description
+    : o.targets.map((t) => t.title).join(", "); // prettier-ignore
+  // 한 곳으로 가는 바로가기는 버튼으로, 여러 곳(송파구 4곳)은 이름마다 링크로 보여 준다.
+  const multiSite = o.kind === "rule" && o.targets.length > 1;
+  const link = !multiSite && o.targets.length > 0 ? o.targets[0].url : null;
   const past = o.opensAt < now;
   return (
     <li className="flex items-start justify-between gap-3 py-2.5 first:pt-0 last:pb-0">
@@ -242,6 +256,15 @@ function OpeningItem({ opening: o, now, showDate, onPick }: { opening: Opening; 
           {label}
         </span>
       </button>
+      {multiSite && (
+        <span className="flex max-w-[45%] shrink-0 flex-wrap justify-end gap-x-2 gap-y-1 text-sm">
+          {o.targets.map((t) => (
+            <a key={t.url} href={t.url} target="_blank" rel="noreferrer" className="whitespace-nowrap text-emerald-700 underline underline-offset-2 dark:text-emerald-400">
+              {t.title.replace("테니스장", "")}
+            </a>
+          ))}
+        </span>
+      )}
       {link && (
         <a href={link} target="_blank" rel="noreferrer" className="inline-flex min-h-9 shrink-0 items-center rounded-lg bg-emerald-700 px-3 text-sm font-medium whitespace-nowrap text-white hover:bg-emerald-800">
           예약

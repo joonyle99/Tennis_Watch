@@ -1,5 +1,5 @@
 // 예약 오픈 일정 계산. 서버(데이터 만들기)와 브라우저(날짜 조회) 양쪽에서 쓴다.
-import type { InferredRule, WatchedPlace } from "../watch.config";
+import type { MonthlyRule, WatchedPlace } from "../watch.config";
 import type { DayType, Notice, NoticeDetail, Status } from "./seoul";
 import { dayTypeOf } from "./seoul";
 import { addDays, daysInMonth, kstDateKey, kstToMs, weekdayOf } from "./time";
@@ -19,7 +19,19 @@ export interface WatchedNotice {
   rolling: { daysBefore: number; hour: number } | null;
 }
 
-export type OpeningKind = "notice" | "rolling" | "inferred";
+/** notice: 공고의 접수 시작 / rolling: 매일 열림 / rule: 사이트에 안내된 규칙 / inferred: 관측으로 추정 */
+export type OpeningKind = "notice" | "rolling" | "rule" | "inferred";
+
+export interface Facility {
+  label: string;
+  /** 서울시 공고를 찾을 장소명. 규칙만으로 계산하는 시설은 null */
+  place: string | null;
+  rules: MonthlyRule[];
+  /** 규칙의 종류. rule이면 사이트 안내, inferred면 관측 추정 */
+  ruleKind: "rule" | "inferred";
+  links: { title: string; url: string }[];
+  note?: string;
+}
 
 export interface Opening {
   key: string;
@@ -35,7 +47,7 @@ export interface Opening {
 export interface Schedule {
   generatedAt: number;
   source: "openapi" | "html";
-  facilities: { label: string; place: string; rules: InferredRule[] }[];
+  facilities: Facility[];
   notices: WatchedNotice[];
   openings: Opening[];
   warnings: string[];
@@ -91,14 +103,14 @@ function shiftMonth(year: number, month: number, delta: number): [number, number
 }
 
 /** 추정 규칙의 오픈 하나가 여는 이용일 범위 */
-function ruleRange(rule: InferredRule, year: number, month: number): [string, string] {
+function ruleRange(rule: MonthlyRule, year: number, month: number): [string, string] {
   const [uy, um] = shiftMonth(year, month, rule.covers.monthOffset);
   const last = daysInMonth(uy, um);
   const day = (d: number) => `${monthKey(uy, um)}-${String(Math.min(d, last)).padStart(2, "0")}`;
   return [day(rule.covers.startDay), day(rule.covers.endDay)];
 }
 
-function ruleOpensAt(rule: InferredRule, year: number, month: number): number | null {
+function ruleOpensAt(rule: MonthlyRule, year: number, month: number): number | null {
   if (rule.dayOfMonth > daysInMonth(year, month)) return null;
   const [h, m] = rule.time.split(":").map(Number);
   return kstToMs(`${monthKey(year, month)}-${String(rule.dayOfMonth).padStart(2, "0")}`, h, m);
@@ -113,10 +125,15 @@ export function buildOpenings(
   to: number,
 ): Opening[] {
   const groups = new Map<string, Opening>();
-  const add = (facility: string, opensAt: number, kind: OpeningKind, useStart: string | null, useEnd: string | null, target?: WatchedNotice, description?: string) => {
+  const add = (
+    facility: string, opensAt: number, kind: OpeningKind, useStart: string | null, useEnd: string | null,
+    targets: { title: string; url: string }[] = [], description?: string,
+  ) => {
     const key = `${facility}|${opensAt}|${kind}`;
     const group = groups.get(key) ?? { key, facility, opensAt, kind, useStart, useEnd, targets: [], description };
-    if (target && !group.targets.some((t) => t.url === target.url)) group.targets.push({ title: target.title, url: target.url });
+    for (const target of targets) {
+      if (!group.targets.some((t) => t.url === target.url)) group.targets.push({ title: target.title, url: target.url });
+    }
     groups.set(key, group);
   };
 
@@ -131,27 +148,28 @@ export function buildOpenings(
         if (at < from || at > to) continue;
         if (notice.receptionStart !== null && at < notice.receptionStart) continue;
         if (notice.receptionEnd !== null && at > notice.receptionEnd) continue;
-        add(notice.facility, at, "rolling", day, day, notice);
+        add(notice.facility, at, "rolling", day, day, [notice]);
       }
     } else if (notice.receptionStart !== null && notice.receptionStart >= from && notice.receptionStart <= to) {
-      add(notice.facility, notice.receptionStart, "notice", notice.useStart, notice.useEnd, notice);
+      add(notice.facility, notice.receptionStart, "notice", notice.useStart, notice.useEnd, [notice]);
     }
   }
 
-  // 추정 규칙: 아직 공고가 없는 앞으로의 회차만 보여 준다.
+  // 반복 규칙. 추정 규칙은 아직 공고가 없는 앞으로의 회차만, 사이트에 안내된 규칙은 지난 회차도 보여 준다.
   for (const facility of facilities) {
+    const inferred = facility.ruleKind === "inferred";
     for (const rule of facility.rules) {
       const start = kstDateKey(from);
       let [y, m] = [Number(start.slice(0, 4)), Number(start.slice(5, 7))];
       const endMonth = kstDateKey(to).slice(0, 7);
       for (; monthKey(y, m) <= endMonth; [y, m] = shiftMonth(y, m, 1)) {
         const at = ruleOpensAt(rule, y, m);
-        if (at === null || at < now || at < from || at > to) continue;
+        if (at === null || at < from || at > to || (inferred && at < now)) continue;
         const [useStart, useEnd] = ruleRange(rule, y, m);
         const posted = notices.some(
           (n) => n.facility === facility.label && !n.rolling && n.useStart && n.useEnd && n.useStart <= useEnd && n.useEnd >= useStart,
         );
-        if (!posted) add(facility.label, at, "inferred", useStart, useEnd, undefined, rule.description);
+        if (!posted) add(facility.label, at, facility.ruleKind, useStart, useEnd, facility.links, rule.description);
       }
     }
   }
@@ -185,16 +203,19 @@ export function bookingWindows(schedule: Schedule, dateKey: string): BookingWind
       result.push(...byTime.values());
       continue;
     }
-    // 공고가 아직 없으면 추정 규칙으로 계산한다.
+    // 공고가 없으면 반복 규칙으로 계산한다.
     const [y, m, d] = dateKey.split("-").map(Number);
-    let inferred: BookingWindow | null = null;
+    let fromRule: BookingWindow | null = null;
     for (const rule of facility.rules) {
       if (d < rule.covers.startDay || d > rule.covers.endDay) continue;
       const [oy, om] = shiftMonth(y, m, -rule.covers.monthOffset);
       const at = ruleOpensAt(rule, oy, om);
-      if (at !== null) inferred = { facility: facility.label, kind: "inferred", opensAt: at, targets: [], description: rule.description };
+      if (at !== null) {
+        const targets = facility.links.map((l) => ({ ...l, rawStatus: null, status: "UNKNOWN" as Status }));
+        fromRule = { facility: facility.label, kind: facility.ruleKind, opensAt: at, targets, description: rule.description };
+      }
     }
-    result.push(inferred ?? { facility: facility.label, kind: "none", opensAt: null, targets: [] });
+    result.push(fromRule ?? { facility: facility.label, kind: "none", opensAt: null, targets: [] });
   }
   return result;
 }

@@ -1,7 +1,7 @@
-// 달력에 보여 줄 테니스장과, 사이트에 없는 반복 오픈 규칙.
+// 달력에 보여 줄 테니스장과 반복 오픈 규칙.
 // 바꾼 뒤 GitHub에 올리면 Vercel이 다시 배포한다.
 
-export interface InferredRule {
+export interface MonthlyRule {
   /** 매월 며칠에 열리는지 (한국시간) */
   dayOfMonth: number;
   /** 열리는 시각 "HH:MM" (한국시간) */
@@ -10,6 +10,9 @@ export interface InferredRule {
   covers: { monthOffset: 0 | 1; startDay: number; endDay: number };
   description: string;
 }
+
+/** 관측으로 추정한 규칙 */
+export type InferredRule = MonthlyRule;
 
 export interface WatchedPlace {
   /** 서울시 공공서비스예약의 장소명(Open API의 PLACENM)과 같아야 한다. */
@@ -44,3 +47,36 @@ export const WATCHED_PLACES: WatchedPlace[] = [
   },
 ];
 
+
+export interface RuleFacility {
+  /** 달력에 표시할 이름. 같은 규칙으로 함께 열리는 시설은 한 묶음으로 둔다. */
+  label: string;
+  /** 사이트에 안내된 규칙. 사이트에 요청하지 않고 이 규칙으로 계산한다. */
+  rules: MonthlyRule[];
+  /** 예약 바로가기 */
+  links: { title: string; url: string }[];
+  /** 규칙의 근거 */
+  sourceUrl: string;
+  note?: string;
+}
+
+const SONGPA = "https://spc.esongpa.or.kr";
+
+/**
+ * 사이트에 오픈 규칙이 적혀 있어 계산만으로 보여 주는 시설.
+ * 송파구 4곳 이용안내(2026-11-29 확인): "매월 20일 오전 10시부터 익월 코트 이용에 대한 선착순 예약 접수가 시작됩니다."
+ */
+export const RULE_FACILITIES: RuleFacility[] = [
+  {
+    label: "송파구 테니스장",
+    rules: [{ dayOfMonth: 20, time: "10:00", covers: { monthOffset: 1, startDay: 1, endDay: 31 }, description: "다음 달 전체 이용분" }],
+    links: [
+      { title: "오륜테니스장", url: `${SONGPA}/page/rent/s04.od.list.php` },
+      { title: "성내천테니스장", url: `${SONGPA}/page/rent/s06.od.list.php` },
+      { title: "송파테니스장", url: `${SONGPA}/page/rent/s05.od.list.php` },
+      { title: "오금공원테니스장", url: `${SONGPA}/page/rent/s03.od.list.php` },
+    ],
+    sourceUrl: `${SONGPA}/page/rent/s04.info.php`,
+    note: "송파구민 전용 · 당월 남은 코트는 언제든 예약 가능",
+  },
+];
