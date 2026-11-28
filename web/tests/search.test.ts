@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("../watch.config", () => ({
-  WATCHED_PLACES: [{ place: "마루공원", label: "마루공원" }],
+  WATCHED_PLACES: [{ place: "마루공원", label: "마루공원", short: "마루", color: "green" }],
   RULE_FACILITIES: [],
 }));
 
@@ -43,7 +43,7 @@ describe("예약 사이트 검색 경로", () => {
     expect(schedule.notices.map((n) => n.id).sort()).toEqual(["M1", "M2"]);
     const list = new URL(calls[0]);
     expect(list.searchParams.get("sch_text")).toBe("마루공원");
-    expect(list.searchParams.get("sch_order")).toBe("1");
+    expect(list.searchParams.has("sch_order")).toBe(false); // 정렬 없이 먼저 찾는다
     expect(list.searchParams.has("currentPage")).toBe(false);
   });
 
@@ -60,8 +60,19 @@ describe("예약 사이트 검색 경로", () => {
     expect(schedule.warnings.some((w) => w.includes("검색 결과"))).toBe(false);
   });
 
+  it("정렬 없이 0건이면 정렬을 붙여 다시 찾는다", async () => {
+    const calls = stubSite([listPage([], 0, 1), listPage([], 0, 1), listPage(["M1"], 1, 1)]);
+    const schedule = await fetchSchedule(Date.UTC(2026, 10, 29));
+
+    expect(schedule.notices.map((n) => n.id)).toEqual(["M1"]);
+    const lists = calls.filter((u) => u.includes("selectPageListDetailSearchImg")).map((u) => new URL(u).searchParams.get("sch_order"));
+    expect(lists).toEqual([null, null, "1"]); // 정렬 없이(캐시) → 정렬 없이(새로) → 정렬 붙여서
+    // 상세 페이지는 이 시험에서 일부러 실패시키므로 그 경고만 남는다. 검색 관련 경고는 없어야 한다.
+    expect(schedule.warnings.filter((w) => w.includes("검색"))).toEqual([]);
+  });
+
   it("검색 결과가 없으면 조용히 넘어가지 않고 알린다", async () => {
-    stubSite([listPage([], 0, 1)]);
+    stubSite([listPage([], 0, 1), listPage([], 0, 1), listPage([], 0, 1), listPage([], 0, 1)]);
     const schedule = await fetchSchedule(Date.UTC(2026, 10, 29));
 
     expect(schedule.warnings).toContain('"마루공원" 검색 결과가 없습니다. watch.config.ts의 searchText를 확인하세요.');

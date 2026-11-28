@@ -458,6 +458,15 @@ class SeoulAdapter(SiteAdapter):
         # 사이트의 정렬은 같은 값끼리 순서가 요청마다 바뀌어, 페이지를 나눠 받으면 겹치거나 빠진다
         # (2026-11-29 확인). 겹친 것은 걸러 내고, 모자라면 한 번 더 받는다. 그래도 모자라면 실패로 처리한다.
         # 빠진 공고를 "목록에서 사라졌다(이용 종료)"로 잘못 처리하지 않기 위해서다.
+        # 정렬 값(sch_order)이 있어야 결과가 나올 때와 없어야 나올 때가 있다(2026-11-29 같은 날 둘 다 관측).
+        # 정렬을 붙여 먼저 받고, 0건이면 빼고 다시 받는다.
+        result = self._fetch_list_pages(params)
+        if result is None:
+            result = self._fetch_list_pages({k: v for k, v in params.items() if k != "sch_order"})
+        return result or []
+
+    def _fetch_list_pages(self, params: dict) -> list[NoticeData] | None:
+        """목록을 페이지마다 받는다. 결과가 0건이면 None."""
         found: dict[str, NoticeData] = {}
         total = 0
         for _ in range(2):
@@ -476,6 +485,8 @@ class SeoulAdapter(SiteAdapter):
                 if not items:
                     break
                 page += 1
+            if total == 0:
+                return None
             if len(found) >= total:
                 return list(found.values())
         raise AdapterError(f"목록 {total}건 중 {len(found)}건만 받았습니다. 사이트의 페이지 순서가 바뀌었을 수 있습니다.")

@@ -48,23 +48,38 @@ async function listFromOpenApi(key: string): Promise<Notice[]> {
  * 그래서 시설 하나로 좁혀 한 페이지에 들어오게 하고, 여러 페이지면 겹친 것을 걸러 내며 한 번 더 받는다.
  */
 async function searchFromHtml(text: string, warnings: string[]): Promise<Notice[]> {
+  // 같은 요청에도 사이트가 때때로 0건을 준다(2026-11-29: 정렬 값 유무에 따라, 또는 같은 주소에서도 시점에 따라).
+  // 0건 응답이 캐시에 남아 한 시간 동안 재사용되지 않도록, 0건이면 캐시 없이 다시 받고 정렬 값도 바꿔 본다.
+  for (const order of [null, "1"]) {
+    for (const fresh of [false, true]) {
+      const notices = await searchPages(text, order, warnings, fresh);
+      if (notices !== null) return notices;
+    }
+  }
+  warnings.push(`"${text}" 검색 결과가 없습니다. watch.config.ts의 searchText를 확인하세요.`);
+  return [];
+}
+
+/** 검색 결과가 0건이면 null */
+async function searchPages(text: string, order: string | null, warnings: string[], fresh: boolean): Promise<Notice[] | null> {
   const found = new Map<string, Notice>();
   let total = 0;
   for (let pass = 0; pass < 2; pass++) {
     let lastPage = 1;
     for (let page = 1; page <= Math.min(lastPage, MAX_LIST_PAGES); page++) {
       // currentPage=1을 붙이면 결과가 0건이 오므로 첫 페이지에는 붙이지 않는다(2026-11-29 확인).
-      const query = new URLSearchParams({ code: "T100", dCode: "T108", sch_text: text, sch_order: "1" });
+      const query = new URLSearchParams({ code: "T100", dCode: "T108", sch_text: text });
+      if (order) query.set("sch_order", order);
       if (page > 1) query.set("currentPage", String(page));
       // 다시 받는 차례에는 캐시를 쓰지 않는다. 같은 주소의 같은 응답이 다시 오면 소용이 없다.
-      const parsed = parseListHtml(await get(`${SITE_BASE}${LIST_PATH}?${query}`, pass === 0 ? LIST_TTL : 0));
+      const parsed = parseListHtml(await get(`${SITE_BASE}${LIST_PATH}?${query}`, pass === 0 && !fresh ? LIST_TTL : 0));
       total = parsed.total;
       lastPage = parsed.lastPage;
       for (const notice of parsed.notices) found.set(notice.id, notice);
     }
+    if (total === 0) return null;
     if (found.size >= total) break;
   }
-  if (total === 0) warnings.push(`"${text}" 검색 결과가 없습니다. watch.config.ts의 searchText를 확인하세요.`);
   if (found.size < total) warnings.push(`"${text}" 검색 결과 ${total}건 중 ${found.size}건만 받았습니다. 일부 공고가 빠졌을 수 있습니다.`);
   return [...found.values()];
 }
@@ -106,8 +121,8 @@ export async function fetchSchedule(now: number): Promise<Schedule> {
   }
 
   const facilities: Facility[] = [
-    ...WATCHED_PLACES.map((p) => ({ label: p.label, place: p.place, rules: p.inferredRules ?? [], ruleKind: "inferred" as const, links: [] })),
-    ...RULE_FACILITIES.map((f) => ({ label: f.label, place: null, rules: f.rules, rolling: f.rolling, ruleKind: "rule" as const, links: f.links, note: f.note })),
+    ...WATCHED_PLACES.map((p) => ({ label: p.label, short: p.short, color: p.color, place: p.place, rules: p.inferredRules ?? [], ruleKind: "inferred" as const, links: [] })),
+    ...RULE_FACILITIES.map((f) => ({ label: f.label, short: f.short, color: f.color, place: null, rules: f.rules, rolling: f.rolling, ruleKind: "rule" as const, links: f.links, note: f.note })),
   ];
   const notices = mergeNotices(list, details, WATCHED_PLACES);
   const day = 86400 * 1000;

@@ -2,16 +2,55 @@
 
 body {
   font-family:
-    "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, "Segoe UI", sans-serif;
+    "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+  /* 한글은 어절 단위로 줄을 바꾼다 */
   word-break: keep-all;
   overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
 }
 
-button {
+button,
+input {
   font: inherit;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-emerald-600);
+  outline: 2px solid var(--color-lime-500);
   outline-offset: 2px;
+}
+
+/* 가로로 넘기는 칩 목록에서 스크롤 막대를 숨긴다 */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+.skeleton {
+  position: relative;
+  overflow: hidden;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+  animation: shimmer 1.4s infinite;
+}
+@media (prefers-color-scheme: dark) {
+  .skeleton::after {
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.06), transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+  }
 }

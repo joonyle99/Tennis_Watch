@@ -1,5 +1,5 @@
 // 예약 오픈 일정 계산. 서버(데이터 만들기)와 브라우저(날짜 조회) 양쪽에서 쓴다.
-import type { MonthlyRule, RollingRule, WatchedPlace } from "../watch.config";
+import type { FacilityColor, MonthlyRule, RollingRule, WatchedPlace } from "../watch.config";
 import type { DayType, Notice, NoticeDetail, Status } from "./seoul";
 import { dayTypeOf } from "./seoul";
 import { addDays, daysInMonth, kstDateKey, kstToMs, weekdayOf } from "./time";
@@ -24,6 +24,8 @@ export type OpeningKind = "notice" | "rolling" | "rule" | "inferred";
 
 export interface Facility {
   label: string;
+  short?: string;
+  color?: FacilityColor;
   /** 서울시 공고를 찾을 장소명. 규칙만으로 계산하는 시설은 null */
   place: string | null;
   rules: MonthlyRule[];

@@ -218,3 +218,19 @@ def test_registry_builds_seoul_adapter_from_settings():
     assert isinstance(adapter, SeoulAdapter) and adapter.api_key == "k"
     with pytest.raises(ValueError):
         build_adapter("songpa", Settings(_env_file=None))
+
+
+def test_html_list_retries_without_sort_order_when_empty():
+    """정렬 값을 붙여 0건이면 정렬을 빼고 다시 받는다."""
+    orders = []
+
+    def handler(request):
+        orders.append(request.url.params.get("sch_order"))
+        empty = request.url.params.get("sch_order") == "1"
+        return httpx.Response(200, text=_list_page([] if empty else ["A"], 0 if empty else 1, 1))
+
+    adapter, _ = make_adapter(handler)
+    notices = adapter.fetch_notices_html("강남구")
+
+    assert [n.external_id for n in notices] == ["A"]
+    assert orders == ["1", None]

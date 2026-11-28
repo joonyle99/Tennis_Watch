@@ -64,3 +64,21 @@ export function fmtRelative(ms: number, now: number): string {
   if (minutes < 1440) return `${Math.floor(minutes / 60)}시간 ${suffix}`;
   return `${Math.floor(minutes / 1440)}일 ${suffix}`;
 }
+
+/** "12/5(토)" */
+export function fmtShortDate(dateKey: string): string {
+  const [, m, d] = dateKey.split("-").map(Number);
+  return `${m}/${d}(${WEEKDAYS[weekdayOf(dateKey)]})`;
+}
+
+/** "2일 13시간" / "2시간 13분" / "13분 42초" */
+export function fmtCountdown(ms: number): string {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const days = Math.floor(total / 86400);
+  const hours = Math.floor((total % 86400) / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const seconds = total % 60;
+  if (days > 0) return `${days}일 ${hours}시간`;
+  if (hours > 0) return `${hours}시간 ${minutes}분`;
+  return `${minutes}분 ${String(seconds).padStart(2, "0")}초`;
+}
