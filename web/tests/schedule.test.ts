@@ -213,3 +213,18 @@ describe("올림픽테니스장 (이용일 6일 전 09:00)", () => {
     expect(openings[0].targets).toHaveLength(1);
   });
 });
+
+describe("성남 시립테니스장 (관외 주민: 이용일 2일 전 07:00)", () => {
+  it("12월 5일(토)에 치려면 12월 3일(목) 07:00", () => {
+    const window = bookingWindows(schedule(), "2026-12-05").find((w) => w.facility === "성남 시립테니스장")!;
+    expect(window.kind).toBe("rule");
+    expect(fmtDateTime(window.opensAt!)).toBe("12월 3일 (목) 07:00");
+    expect(window.targets[0].url).toBe("https://res.isdc.co.kr/facilityList.do?facType=29");
+  });
+
+  it("매일 07:00에 2일 뒤 하루치가 열린다", () => {
+    const next = schedule().openings.filter((o) => o.facility === "성남 시립테니스장" && o.opensAt >= NOW)[0];
+    // 지금은 14일 12:00이라 오늘 07:00은 지났다.
+    expect([fmtDateTime(next.opensAt), next.useStart]).toEqual(["11월 15일 (일) 07:00", "2026-11-17"]);
+  });
+});

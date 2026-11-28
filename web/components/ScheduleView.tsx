@@ -169,7 +169,7 @@ function Calendar({ schedule }: { schedule: Schedule }) {
         <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-stone-500 dark:text-stone-400">
           <li className="flex items-center gap-1.5"><Dot className="bg-emerald-500" />매일 열림 (마루공원)</li>
           <li className="flex items-center gap-1.5"><Dot className="bg-sky-500" />공고 오픈</li>
-          <li className="flex items-center gap-1.5"><Dot className="bg-violet-500" />사이트 안내 규칙 (송파구·대치유수지·올림픽)</li>
+          <li className="flex items-center gap-1.5"><Dot className="bg-violet-500" />사이트 안내 규칙 (송파구·대치유수지·올림픽·성남)</li>
           <li className="flex items-center gap-1.5"><Dot className="border border-sky-500 bg-transparent" />추정 (공고 전)</li>
         </ul>
       </Card>
@@ -224,7 +224,7 @@ function Calendar({ schedule }: { schedule: Schedule }) {
 
       <p className="text-xs leading-relaxed text-stone-500 dark:text-stone-400">
         서울시 공공서비스예약 데이터(출처: 서울특별시, 서울 열린데이터광장)와 송파구공공체육시설 통합사이트·대치유수지체육공원·
-        올림픽테니스장의 예약 안내로 만든 일정입니다. 날짜·시간대별 빈자리는 예약 사이트에서 확인하세요. 데이터 기준 {fmtDateTime(schedule.generatedAt)}
+        올림픽테니스장·성남도시개발공사의 예약 안내로 만든 일정입니다. 날짜·시간대별 빈자리는 예약 사이트에서 확인하세요. 데이터 기준 {fmtDateTime(schedule.generatedAt)}
         {schedule.source === "html" && " · 예약 사이트 목록 사용"}
       </p>
     </div>

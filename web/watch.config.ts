@@ -117,4 +117,16 @@ export const RULE_FACILITIES: RuleFacility[] = [
     sourceUrl: "https://www.ksponco.or.kr/online/tennis/usage_guide.do",
     note: "실외 14면·실내 4면·센터 1면 · 1인 2시간까지 · 남은 코트는 당일 현장 접수",
   },
+  {
+    label: "성남 시립테니스장",
+    // 2025년도 테니스장 운영 방식 안내(공지 idx 249, 이미지): "예약일 - 관내 주민: 이용일 3일 전 07:00부터,
+    // 관외 주민: 이용일 2일 전 07:00부터". 2026년 공지(페널티 제도, 매크로 차단 시스템)는 예약일을 바꾸지 않았다.
+    // 사용자는 송파구민이라 관외 기준으로 계산한다. 매크로 차단 시스템이 있어 사이트에는 접속하지 않는다.
+    // 탄천테니스장은 운영 주체(탄천종합운동장)가 달라 같은 규칙인지 확인하지 못해 넣지 않았다.
+    rules: [],
+    rolling: { daysBefore: 2, hour: 7, description: "2일 뒤 하루치 (관외 주민 기준)" },
+    links: [{ title: "성남 테니스장 예약", url: "https://res.isdc.co.kr/facilityList.do?facType=29" }],
+    sourceUrl: "https://res.isdc.co.kr/noticeDetail.do?idx=249",
+    note: "양지·수내·대원·황송·희망대·야탑·태평·구미·정자동 9곳 · 성남시민·성남 직장인은 3일 전 07:00 · 2시간 1회, 2~8명, 당일 현장 결제",
+  },
 ];
