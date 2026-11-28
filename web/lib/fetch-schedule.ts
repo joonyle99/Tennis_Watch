@@ -64,6 +64,7 @@ async function searchFromHtml(text: string, warnings: string[]): Promise<Notice[
     }
     if (found.size >= total) break;
   }
+  if (total === 0) warnings.push(`"${text}" 검색 결과가 없습니다. watch.config.ts의 searchText를 확인하세요.`);
   if (found.size < total) warnings.push(`"${text}" 검색 결과 ${total}건 중 ${found.size}건만 받았습니다. 일부 공고가 빠졌을 수 있습니다.`);
   return [...found.values()];
 }
@@ -89,7 +90,9 @@ export async function fetchSchedule(now: number): Promise<Schedule> {
   }
 
   const targets = list.filter((n) => n.place && watched.has(n.place));
-  if (targets.length === 0) warnings.push("관심 시설의 공고를 찾지 못했습니다. watch.config.ts의 장소명을 확인하세요.");
+  for (const place of WATCHED_PLACES) {
+    if (!targets.some((n) => n.place === place.place)) warnings.push(`${place.label}의 공고를 찾지 못했습니다. watch.config.ts의 장소명을 확인하세요.`);
+  }
 
   // 상세는 한 건씩 차례로 가져온다. 캐시가 비어 있을 때 사이트에 요청이 한꺼번에 몰리지 않게 한다.
   const details = new Map<string, NoticeDetail>();

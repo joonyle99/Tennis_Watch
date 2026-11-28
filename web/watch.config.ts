@@ -16,7 +16,10 @@ export interface WatchedPlace {
   place: string;
   /** 달력에 표시할 이름 */
   label: string;
-  /** Open API를 쓸 수 없을 때 예약 사이트에서 검색할 말. 없으면 place로 검색한다. */
+  /**
+   * Open API를 쓸 수 없을 때 예약 사이트에서 검색할 말. 없으면 place로 검색한다.
+   * 사이트 검색은 장소명 전체로는 결과가 안 나올 때가 있어 짧은 말을 쓴다. 결과는 place와 정확히 같은 것만 남긴다.
+   */
   searchText?: string;
   /**
    * 관측으로 추정한 반복 규칙. 공고가 올라오기 전에 예정일을 보여 주는 데만 쓴다.
@@ -26,7 +29,8 @@ export interface WatchedPlace {
 }
 
 export const WATCHED_PLACES: WatchedPlace[] = [
-  { place: "마루공원", label: "마루공원" },
+  // 사이트 검색에서 "마루공원"은 0건, "마루"는 6건이 나온다(2026-11-29 확인).
+  { place: "마루공원", label: "마루공원", searchText: "마루" },
   {
     place: "동부도로사업소 테니스장",
     label: "동부도로사업소",

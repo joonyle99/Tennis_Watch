@@ -59,6 +59,14 @@ describe("예약 사이트 검색 경로", () => {
     expect(schedule.warnings.some((w) => w.includes("검색 결과"))).toBe(false);
   });
 
+  it("검색 결과가 없으면 조용히 넘어가지 않고 알린다", async () => {
+    stubSite([listPage([], 0, 1)]);
+    const schedule = await fetchSchedule(Date.UTC(2026, 10, 29));
+
+    expect(schedule.warnings).toContain('"마루공원" 검색 결과가 없습니다. watch.config.ts의 searchText를 확인하세요.');
+    expect(schedule.warnings).toContain("마루공원의 공고를 찾지 못했습니다. watch.config.ts의 장소명을 확인하세요.");
+  });
+
   it("끝까지 모자라면 경고를 남긴다", async () => {
     stubSite([listPage(["M1"], 2, 2), listPage(["M1"], 2, 2), listPage(["M1"], 2, 2), listPage(["M1"], 2, 2)]);
     const schedule = await fetchSchedule(Date.UTC(2026, 10, 29));
