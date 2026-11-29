@@ -35,6 +35,9 @@ export interface Facility {
   ruleKind: "rule" | "inferred";
   links: { title: string; url: string }[];
   note?: string;
+  /** 오픈 규칙의 근거 페이지(이용안내) */
+  infoUrl?: string;
+  site?: { name: string; url: string };
 }
 
 export interface Opening {

@@ -45,13 +45,14 @@ export function ScheduleView() {
   return <Dashboard schedule={state.schedule} />;
 }
 
-function Shell({ header, children }: { header?: ReactNode; children: ReactNode }) {
+function Shell({ header, actions, children }: { header?: ReactNode; actions?: ReactNode; children: ReactNode }) {
   return (
     <div className="min-h-dvh">
       <header className="sticky top-0 z-30 border-b border-stone-200/70 bg-stone-100/85 pt-[env(safe-area-inset-top)] backdrop-blur-xl dark:border-stone-800/70 dark:bg-stone-950/85">
         <div className="mx-auto flex max-w-5xl items-center gap-2.5 px-4 pt-3 pb-2">
           <Logo />
           <span className="text-[17px] font-bold tracking-tight">Tennis Watch</span>
+          {actions && <div className="ml-auto">{actions}</div>}
         </div>
         {header}
       </header>
@@ -139,9 +140,21 @@ function Dashboard({ schedule }: { schedule: Schedule }) {
   const simultaneous = next ? future.filter((o) => o.opensAt === next.opensAt && o.key !== next.key) : [];
 
   const [sheetDay, setSheetDay] = useState<string | null>(null);
+  const [sitesOpen, setSitesOpen] = useState(false);
 
   return (
-    <Shell header={<FilterBar facilities={schedule.facilities} picked={picked} onChange={updatePicked} />}>
+    <Shell
+      header={<FilterBar facilities={schedule.facilities} picked={picked} onChange={updatePicked} />}
+      actions={
+        <button
+          type="button"
+          onClick={() => setSitesOpen(true)}
+          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-sm font-semibold ring-1 ring-stone-200 hover:bg-stone-50 dark:bg-stone-900 dark:ring-stone-800 dark:hover:bg-stone-800"
+        >
+          <GlobeIcon /> 예약 사이트
+        </button>
+      }
+    >
       {schedule.warnings.length > 0 && (
         <div className="mb-4 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
           {schedule.warnings.map((w) => (
@@ -168,6 +181,8 @@ function Dashboard({ schedule }: { schedule: Schedule }) {
           <Footer schedule={schedule} />
         </div>
       </div>
+
+      {sitesOpen && <SitesSheet schedule={schedule} onClose={() => setSitesOpen(false)} />}
 
       {sheetDay && (
         <DaySheet
@@ -546,32 +561,10 @@ function MonthCalendar({ openings, facilities, today, onPickDay }: {
 function DaySheet({ day, onClose, openings, windows, facilities, now }: {
   day: string; onClose: () => void; openings: Opening[]; windows: BookingWindow[]; facilities: Map<string, Facility>; now: number;
 }) { // prettier-ignore
-  const closeRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    document.addEventListener("keydown", onKey);
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = overflow;
-    };
-  }, [onClose]);
   const sorted = [...windows].sort((a, b) => (a.opensAt ?? Infinity) - (b.opensAt ?? Infinity));
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-label={`${fmtDate(day)} 자세히`}>
-      <button type="button" aria-label="닫기" tabIndex={-1} onClick={onClose} className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" />
-      <div className="relative max-h-[88dvh] w-full overflow-y-auto rounded-t-3xl bg-white px-4 pt-2 pb-[calc(1.5rem+env(safe-area-inset-bottom))] shadow-2xl sm:max-w-lg sm:rounded-3xl sm:pt-4 dark:bg-stone-900">
-        <div aria-hidden className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-stone-300 sm:hidden dark:bg-stone-700" />
-        <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold tracking-tight">{fmtDate(day)}</h2>
-          <button ref={closeRef} type="button" onClick={onClose} className="h-9 rounded-full bg-stone-100 px-3.5 text-sm font-medium dark:bg-stone-800">
-            닫기
-          </button>
-        </div>
-
+    <Sheet title={fmtDate(day)} onClose={onClose}>
         <h3 className="mt-5 mb-2 text-sm font-semibold text-stone-500 dark:text-stone-400">이 날 열리는 예약</h3>
         {openings.length === 0 ? (
           <p className="text-sm text-stone-500">없습니다.</p>
@@ -615,9 +608,108 @@ function DaySheet({ day, onClose, openings, windows, facilities, now }: {
             <WindowRow key={`${w.facility}-${i}`} window={w} facility={facilities.get(w.facility)} now={now} />
           ))}
         </ul>
+    </Sheet>
+  );
+}
+
+/** 휴대폰은 아래에서 올라오는 시트, 넓은 화면은 가운데 창 */
+function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+    };
+  }, [onClose]);
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-label={title}>
+      <button type="button" aria-label="닫기" tabIndex={-1} onClick={onClose} className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" />
+      <div className="relative max-h-[88dvh] w-full overflow-y-auto rounded-t-3xl bg-white px-4 pt-2 pb-[calc(1.5rem+env(safe-area-inset-bottom))] shadow-2xl sm:max-w-lg sm:rounded-3xl sm:pt-4 dark:bg-stone-900">
+        <div aria-hidden className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-stone-300 sm:hidden dark:bg-stone-700" />
+        <div className="flex items-center justify-between">
+          <h2 className="text-xl font-bold tracking-tight">{title}</h2>
+          <button ref={closeRef} type="button" onClick={onClose} className="h-9 rounded-full bg-stone-100 px-3.5 text-sm font-medium dark:bg-stone-800">
+            닫기
+          </button>
+        </div>
+        {children}
       </div>
     </div>
   );
+}
+
+/* ------------------------------------------------------------------ 예약 사이트 바로가기 */
+
+const WEEK_NAMES = ["첫째", "둘째", "셋째", "넷째", "다섯째"];
+
+/** "매일 14:00 · 14일 뒤 하루치" 같은 오픈 규칙 한 줄 요약 */
+function ruleSummary(facility: Facility, notices: Schedule["notices"]): string {
+  const rolling = facility.rolling ?? notices.find((n) => n.facility === facility.label && n.rolling)?.rolling;
+  if (rolling) return `매일 ${String(rolling.hour).padStart(2, "0")}:00 · ${rolling.daysBefore}일 뒤 하루치`;
+  if (facility.rules.length === 0) return "공고마다 다름";
+  const days = facility.rules.map((r) =>
+    r.weekOfMonth !== undefined && r.weekday !== undefined ? `${WEEK_NAMES[r.weekOfMonth - 1]} 주 ${WEEKDAYS[r.weekday]}요일 ${r.time}` : `${r.dayOfMonth}일 ${r.time}`,
+  );
+  const covers = facility.rules.length === 1 && facility.rules[0].covers.monthOffset === 1 && facility.rules[0].covers.startDay === 1 ? " · 다음 달 전체" : "";
+  return `매월 ${days.join(", ")}${covers}${facility.ruleKind === "inferred" ? " (추정)" : ""}`;
+}
+
+function SitesSheet({ schedule, onClose }: { schedule: Schedule; onClose: () => void }) {
+  return (
+    <Sheet title="예약 사이트" onClose={onClose}>
+      <ul className="mt-4 space-y-2">
+        {schedule.facilities.map((f) => {
+          // 서울시 시설은 공고마다 예약 페이지가 따로 있다. 지금 목록에 있는 공고를 바로가기로 쓴다.
+          const pages = f.links.length > 0 ? f.links : schedule.notices.filter((n) => n.facility === f.label).map((n) => ({ title: n.title, url: n.url }));
+          const chips = (f.note ?? "").split(" · ").filter(Boolean);
+          return (
+            <li key={f.label} className="rounded-2xl bg-stone-50 p-3.5 dark:bg-stone-800/50">
+              <div className="flex items-center gap-2">
+                <Dot facility={f} />
+                <span className="font-semibold">{f.label}</span>
+              </div>
+              <p className="mt-1 text-sm font-medium text-stone-700 tabular-nums dark:text-stone-200">{ruleSummary(f, schedule.notices)}</p>
+              {chips.length > 0 && <p className="mt-1 text-xs leading-relaxed text-stone-500 dark:text-stone-400">{chips.join(" · ")}</p>}
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
+                {pages.map((t) => (
+                  <a key={t.url} href={t.url} target="_blank" rel="noreferrer" className="inline-flex h-9 max-w-full items-center gap-1 rounded-full bg-stone-900 px-3.5 text-sm font-medium text-white hover:bg-stone-700 dark:bg-stone-100 dark:text-stone-900">
+                    <span className="truncate">{shortTitle(t.title, f.label)}</span> <ArrowIcon />
+                  </a>
+                ))}
+                {f.infoUrl && (
+                  <a href={f.infoUrl} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center gap-1 rounded-full bg-white px-3.5 text-sm font-medium ring-1 ring-stone-200 hover:bg-stone-100 dark:bg-stone-900 dark:ring-stone-700">
+                    이용안내 <ArrowIcon />
+                  </a>
+                )}
+                {f.site && (
+                  <a href={f.site.url} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center gap-1 rounded-full bg-white px-3.5 text-sm font-medium ring-1 ring-stone-200 hover:bg-stone-100 dark:bg-stone-900 dark:ring-stone-700">
+                    사이트 첫 화면 <ArrowIcon />
+                  </a>
+                )}
+              </div>
+              {f.site && <p className="mt-2 text-xs text-stone-500 dark:text-stone-400">{f.site.name}</p>}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-4 text-xs text-stone-500 dark:text-stone-400">예약 페이지는 대부분 로그인이 필요합니다. 오픈 직전에 미리 로그인해 두세요.</p>
+    </Sheet>
+  );
+}
+
+/** 공고명에서 시설 이름을 빼 바로가기 버튼을 짧게 만든다. 예: "동부 도로사업소 테니스장 A코트 평일주간 12월1일~15일" → "A코트 평일주간 12월1일~15일" */
+function shortTitle(title: string, facility: string): string {
+  const cleaned = title
+    .replace(/^.*?테니스장\s*/, "")
+    .replace(facility, "")
+    .trim();
+  return cleaned || title;
 }
 
 /* ------------------------------------------------------------------ 바닥글 */
@@ -678,6 +770,15 @@ function Pill({ tone, children }: { tone: "good" | "info" | "muted" | "dark"; ch
     dark: "bg-white/10 text-stone-200",
   }[tone];
   return <span className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ${styles}`}>{children}</span>;
+}
+
+function GlobeIcon() {
+  return (
+    <svg aria-hidden viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <circle cx="8" cy="8" r="6.2" />
+      <path d="M1.8 8h12.4M8 1.8c1.8 1.9 2.6 4 2.6 6.2S9.8 12.3 8 14.2M8 1.8C6.2 3.7 5.4 5.8 5.4 8s.8 4.3 2.6 6.2" />
+    </svg>
+  );
 }
 
 function ArrowIcon() {

@@ -80,8 +80,10 @@ export interface RuleFacility {
   rolling?: RollingRule;
   /** 예약 바로가기 */
   links: { title: string; url: string }[];
-  /** 규칙의 근거 */
+  /** 규칙의 근거(이용안내) */
   sourceUrl: string;
+  /** 예약 사이트 이름과 첫 화면 */
+  site: { name: string; url: string };
   note?: string;
 }
 
@@ -103,6 +105,7 @@ export const RULE_FACILITIES: RuleFacility[] = [
       { title: "오금공원테니스장", url: `${SONGPA}/page/rent/s03.od.list.php` },
     ],
     sourceUrl: `${SONGPA}/page/rent/s04.info.php`,
+    site: { name: "송파구공공체육시설 통합사이트", url: SONGPA },
     note: "송파구민 전용 · 당월 남은 코트는 언제든 예약 가능",
   },
   {
@@ -113,6 +116,7 @@ export const RULE_FACILITIES: RuleFacility[] = [
     rules: [{ weekOfMonth: 3, weekday: 0, time: "09:00", covers: { monthOffset: 1, startDay: 1, endDay: 31 }, description: "다음 달 전체 이용분 (선착순)" }],
     links: [{ title: "대치유수지 테니스장", url: `${DAECHI}/?act=reservation.reservation_list&type=8` }],
     sourceUrl: `${DAECHI}/?act=info.page&pcode=service_2`,
+    site: { name: "대치유수지체육공원", url: DAECHI },
     note: "A·B·C 3면 · 강남구 주민 우선 추첨(둘째 주 월~수) 뒤 남은 코트를 선착순 · 하루 전까지 예약",
   },
   {
@@ -123,6 +127,7 @@ export const RULE_FACILITIES: RuleFacility[] = [
     rolling: { daysBefore: 6, hour: 9, description: "6일 뒤 하루치 (선착순)" },
     links: [{ title: "올림픽테니스장", url: "https://www.ksponco.or.kr/online/tennis/resrvtn_aplictn.do" }],
     sourceUrl: "https://www.ksponco.or.kr/online/tennis/usage_guide.do",
+    site: { name: "올림픽테니스장 온라인 예약", url: "https://www.ksponco.or.kr/online/tennis/index.do" },
     note: "실외 14면·실내 4면·센터 1면 · 1인 2시간까지 · 남은 코트는 당일 현장 접수",
   },
   {
@@ -135,6 +140,7 @@ export const RULE_FACILITIES: RuleFacility[] = [
     rolling: { daysBefore: 2, hour: 7, description: "2일 뒤 하루치 (관외 주민 기준)" },
     links: [{ title: "성남 테니스장 예약", url: "https://res.isdc.co.kr/facilityList.do?facType=29" }],
     sourceUrl: "https://res.isdc.co.kr/noticeDetail.do?idx=249",
+    site: { name: "성남도시개발공사 공공시설예약", url: "https://res.isdc.co.kr/index.do" },
     note: "양지·수내·대원·황송·희망대·야탑·태평·구미·정자동 9곳 · 성남시민·성남 직장인은 3일 전 07:00 · 2시간 1회, 2~8명, 당일 현장 결제",
   },
 ];
