@@ -43,7 +43,7 @@
 
 매일 20:00 KST 무렵(Vercel 무료 요금제는 그 시각부터 1시간 안 어느 때) Vercel Cron이 `/api/notify`를 부른다. 내일(KST) 열리는 예약을 모아 텔레그램으로 한 번 보낸다. 내일 열리는 게 없으면 보내지 않는다. 일정은 화면과 같은 `buildOpenings` 결과를 쓴다.
 
-Vercel 프로젝트 Settings → Environment Variables (Production)에 셋을 넣고 다시 배포한다.
+따라 하기용 단계별 안내는 `docs/VERCEL_ALERT_SETUP.md`. Vercel 프로젝트 Settings → Environments → Production → Environment Variables에 셋을 넣고 다시 배포한다.
 
 | 이름 | 값 |
 |---|---|
