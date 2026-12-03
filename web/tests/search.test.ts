@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("../watch.config", () => ({
   WATCHED_PLACES: [{ place: "마루공원", label: "마루공원", short: "마루", color: "green" }],
   RULE_FACILITIES: [],
+  EXTRA_HOLIDAYS: {},
 }));
 
 import { fetchSchedule } from "../lib/fetch-schedule";

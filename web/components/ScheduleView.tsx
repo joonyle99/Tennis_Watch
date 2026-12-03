@@ -9,6 +9,7 @@ import {
 } from "@/lib/time"; // prettier-ignore
 
 import { paletteOf } from "./palette";
+import { holidayDataCovers, holidayNames, HOLIDAY_DATA_UNTIL } from "@/lib/holidays";
 
 type State = { schedule: Schedule } | { error: string } | null;
 
@@ -340,7 +341,7 @@ function Finder({ schedule, facilities, shown, now, today }: {
         </label>
       </div>
 
-      <p className="mt-4 text-lg font-bold tracking-tight">{fmtDate(day)}</p>
+      <p className="mt-4 text-lg font-bold tracking-tight">{dateTitle(day)}</p>
       <ul className="mt-2 space-y-2">
         {windows.map((w, i) => (
           <WindowRow key={`${w.facility}-${i}`} window={w} facility={facilities.get(w.facility)} now={now} />
@@ -428,7 +429,7 @@ function Upcoming({ openings, facilities, now, today, onPickDay }: {
   }, [openings, now]);
   const visible = expanded ? groups : groups.slice(0, 3);
 
-  const dayLabel = (day: string) => (day === today ? "오늘" : day === addDays(today, 1) ? "내일" : fmtDate(day));
+  const dayLabel = (day: string) => (day === today ? "오늘" : day === addDays(today, 1) ? "내일" : dateTitle(day));
 
   return (
     <Card title="다가오는 오픈" hint="앞으로 7일">
@@ -526,17 +527,18 @@ function MonthCalendar({ openings, facilities, today, onPickDay }: {
           const bars = [...new Map(list.map((o) => [o.facility, o])).values()];
           const isToday = day === today;
           const weekday = weekdayOf(day);
+          const holiday = holidayNames(day);
           return (
             <button
               key={day}
               type="button"
               onClick={() => onPickDay(day)}
-              aria-label={`${fmtDate(day)}${list.length ? `, ${bars.map((b) => b.facility).join(", ")} 오픈` : ""}`}
+              aria-label={`${dateTitle(day)}${list.length ? `, ${bars.map((b) => b.facility).join(", ")} 오픈` : ""}`}
               className={`flex aspect-[1/1.15] flex-col items-center rounded-xl pt-1.5 transition-colors lg:aspect-auto lg:h-16 hover:bg-stone-100 dark:hover:bg-stone-800 ${day < today ? "opacity-40" : ""}`}
             >
               <span
                 className={`flex h-7 w-7 items-center justify-center rounded-full text-sm tabular-nums ${
-                  isToday ? "bg-lime-300 font-bold text-stone-900" : weekday === 6 ? "text-rose-600 dark:text-rose-400" : weekday === 5 ? "text-sky-600 dark:text-sky-400" : ""
+                  isToday ? "bg-lime-300 font-bold text-stone-900" : weekday === 6 || holiday ? "text-rose-600 dark:text-rose-400" : weekday === 5 ? "text-sky-600 dark:text-sky-400" : ""
                 }`}
               >
                 {Number(day.slice(8))}
@@ -551,7 +553,10 @@ function MonthCalendar({ openings, facilities, today, onPickDay }: {
           );
         })}
       </div>
-      <p className="mt-3 text-xs text-stone-500 dark:text-stone-400">막대 색은 시설, 테두리만 있는 막대는 추정입니다. 날짜를 누르면 자세히 봅니다.</p>
+      <p className="mt-3 text-xs text-stone-500 dark:text-stone-400">막대 색은 시설, 테두리만 있는 막대는 추정입니다. 빨간 날짜는 일요일·공휴일입니다. 날짜를 누르면 자세히 봅니다.</p>
+      {!holidayDataCovers(`${month}-01`) && (
+        <p className="mt-1 text-xs text-amber-700 dark:text-amber-400">{HOLIDAY_DATA_UNTIL + 1}년 공휴일 정보가 아직 없어 공휴일을 표시하지 않습니다.</p>
+      )}
     </Card>
   );
 }
@@ -564,7 +569,7 @@ function DaySheet({ day, onClose, openings, windows, facilities, now }: {
   const sorted = [...windows].sort((a, b) => (a.opensAt ?? Infinity) - (b.opensAt ?? Infinity));
 
   return (
-    <Sheet title={fmtDate(day)} onClose={onClose}>
+    <Sheet title={dateTitle(day)} onClose={onClose}>
         <h3 className="mt-5 mb-2 text-sm font-semibold text-stone-500 dark:text-stone-400">이 날 열리는 예약</h3>
         {openings.length === 0 ? (
           <p className="text-sm text-stone-500">없습니다.</p>
@@ -811,4 +816,10 @@ function IconButton({ label, onClick, children }: { label: string; onClick: () =
       {children}
     </button>
   );
+}
+
+/** "12월 25일 (금) · 기독탄신일" */
+function dateTitle(day: string): string {
+  const names = holidayNames(day);
+  return names ? `${fmtDate(day)} · ${names.join(", ")}` : fmtDate(day);
 }

@@ -15,8 +15,8 @@ export interface MonthlyRule {
   time: string;
   /** 이 오픈으로 열리는 이용일 범위. monthOffset 1은 다음 달이다. endDay 31은 그달 말일까지를 뜻한다. */
   covers: { monthOffset: 0 | 1; startDay: number; endDay: number };
-  /** 그날이 토·일이면 다음 월요일에 연다. 공휴일은 계산하지 않는다. */
-  weekendToNextWeekday?: boolean;
+  /** 그날이 토·일·공휴일이면 다음 평일에 연다. 사이트가 그렇게 안내한 시설에만 쓴다. */
+  offDayToNextWeekday?: boolean;
   description: string;
 }
 
@@ -116,7 +116,7 @@ export const RULE_FACILITIES: RuleFacility[] = [
     // 송파구체육회 이용안내(2026-12-03 확인): "송파구민(재직자) 우선 접수: 매월 20일 10:00~18:00 선착순",
     // "서울시민 누구나 접수: 매월 21일부터", "20일이 주말, 공휴일인 경우 다음 평일에 접수".
     // 서울시 공공서비스예약의 잠실유수지 공고는 2026년 2월분이 마지막이라 이 사이트 기준으로 계산한다. 사이트에 접속하지 않는다.
-    rules: [{ dayOfMonth: 20, time: "10:00", covers: { monthOffset: 1, startDay: 1, endDay: 31 }, weekendToNextWeekday: true, description: "다음 달 이용분 (송파구민·재직자 우선, 다음 날부터 서울시민)" }],
+    rules: [{ dayOfMonth: 20, time: "10:00", covers: { monthOffset: 1, startDay: 1, endDay: 31 }, offDayToNextWeekday: true, description: "다음 달 이용분 (송파구민·재직자 우선, 다음 날부터 서울시민)" }],
     links: [{ title: "잠실유수지 테니스장", url: `${SONGPA_CLUB}/page/rent/s07.od.list.php` }],
     sourceUrl: `${SONGPA_CLUB}/page/rent/s07.info.php`,
     site: { name: "송파구체육회", url: SONGPA_CLUB },
@@ -165,3 +165,9 @@ export const RULE_FACILITIES: RuleFacility[] = [
  * Vercel 환경변수 NOTIFY_FACILITIES(쉼표로 구분, 예: "동부,송파")가 있으면 그 값을 쓴다.
  */
 export const NOTIFY_FACILITIES = ["동부", "송파", "대치", "잠실"];
+
+/**
+ * 공휴일 데이터(@hyunbinseo/holidays-kr, 월력요항 기준)에 아직 없는 임시공휴일을 여기에 더한다.
+ * 예: { "2027-03-03": ["임시공휴일"] }. 패키지가 새 연도·임시공휴일을 반영하면 지운다.
+ */
+export const EXTRA_HOLIDAYS: Record<string, string[]> = {};

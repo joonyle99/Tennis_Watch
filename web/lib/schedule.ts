@@ -2,6 +2,7 @@
 import type { FacilityColor, MonthlyRule, RollingRule, WatchedPlace } from "../watch.config";
 import type { DayType, Notice, NoticeDetail, Status } from "./seoul";
 import { dayTypeOf } from "./seoul";
+import { isHoliday, isOffDay } from "./holidays";
 import { addDays, daysInMonth, kstDateKey, kstToMs, weekdayOf } from "./time";
 
 export interface WatchedNotice {
@@ -87,12 +88,14 @@ export function mergeNotices(list: Notice[], details: Map<string, NoticeDetail>,
     .sort((a, b) => a.title.localeCompare(b.title, "ko"));
 }
 
-/** 이 공고로 그 날짜를 이용할 수 있는지(이용 기간과 평일/주말 구분). 공휴일은 구분하지 못한다. */
+/**
+ * 이 공고로 그 날짜를 이용할 수 있는지(이용 기간과 평일/주말 구분).
+ * 서울시 공고는 "평일"과 "주말 및 공휴일"로 나뉘므로, 평일에 든 공휴일은 주말 공고로 본다.
+ */
 export function covers(notice: WatchedNotice, dateKey: string): boolean {
   if (!notice.useStart || !notice.useEnd || dateKey < notice.useStart || dateKey > notice.useEnd) return false;
-  const weekday = weekdayOf(dateKey);
-  if (notice.dayType === "WEEKDAY") return weekday < 5;
-  if (notice.dayType === "WEEKEND") return weekday >= 5;
+  if (notice.dayType === "WEEKDAY") return !isOffDay(dateKey);
+  if (notice.dayType === "WEEKEND") return isOffDay(dateKey);
   return true;
 }
 
@@ -130,9 +133,18 @@ export function ruleDay(rule: MonthlyRule, year: number, month: number): string 
   if (rule.weekOfMonth !== undefined && rule.weekday !== undefined) return nthWeekDay(year, month, rule.weekOfMonth, rule.weekday);
   if (rule.dayOfMonth === undefined || rule.dayOfMonth > daysInMonth(year, month)) return null;
   const day = `${monthKey(year, month)}-${String(rule.dayOfMonth).padStart(2, "0")}`;
-  if (!rule.weekendToNextWeekday) return day;
-  const weekday = weekdayOf(day); // 월 0 ~ 일 6
-  return weekday >= 5 ? addDays(day, 7 - weekday) : day;
+  if (!rule.offDayToNextWeekday) return day;
+  let next = day;
+  while (isOffDay(next)) next = addDays(next, 1);
+  return next;
+}
+
+export const HOLIDAY_CAUTION = "공휴일이라 실제 오픈일이 다를 수 있음";
+
+/** 사이트가 공휴일 처리를 안내하지 않은 규칙이 공휴일에 걸리면 설명에 주의 문구를 붙인다. */
+function withHolidayCaution(rule: MonthlyRule, at: number): string {
+  if (rule.offDayToNextWeekday || !isHoliday(kstDateKey(at))) return rule.description;
+  return `${rule.description} · ${HOLIDAY_CAUTION}`;
 }
 
 function ruleOpensAt(rule: MonthlyRule, year: number, month: number): number | null {
@@ -206,7 +218,7 @@ export function buildOpenings(
         const posted = notices.some(
           (n) => n.facility === facility.label && !n.rolling && n.useStart && n.useEnd && n.useStart <= useEnd && n.useEnd >= useStart,
         );
-        if (!posted) add(facility.label, at, facility.ruleKind, useStart, useEnd, facility.links, rule.description);
+        if (!posted) add(facility.label, at, facility.ruleKind, useStart, useEnd, facility.links, withHolidayCaution(rule, at));
       }
     }
   }
@@ -255,7 +267,7 @@ export function bookingWindows(schedule: Schedule, dateKey: string): BookingWind
       const at = ruleOpensAt(rule, oy, om);
       if (at !== null) {
         const targets = facility.links.map((l) => ({ ...l, rawStatus: null, status: "UNKNOWN" as Status }));
-        fromRule = { facility: facility.label, kind: facility.ruleKind, opensAt: at, targets, description: rule.description };
+        fromRule = { facility: facility.label, kind: facility.ruleKind, opensAt: at, targets, description: withHolidayCaution(rule, at) };
       }
     }
     result.push(fromRule ?? { facility: facility.label, kind: "none", opensAt: null, targets: [] });
