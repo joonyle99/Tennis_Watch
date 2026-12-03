@@ -56,8 +56,8 @@ export const WATCHED_PLACES: WatchedPlace[] = [
     // 관측: 10월 25일 00:00(11월 1~15일분), 11월 10일 00:00(11월 16~30일분), 11월 25일 00:00(12월 1~15일분).
     // 사이트가 정한 규칙이 아니라 관측에서 추정한 것이므로 이후 공고와 다를 수 있다.
     inferredRules: [
-      { dayOfMonth: 10, time: "00:00", covers: { monthOffset: 0, startDay: 16, endDay: 31 }, description: "그달 16일~말일 이용분" },
-      { dayOfMonth: 25, time: "00:00", covers: { monthOffset: 1, startDay: 1, endDay: 15 }, description: "다음 달 1~15일 이용분" },
+      { dayOfMonth: 10, time: "00:00", covers: { monthOffset: 0, startDay: 16, endDay: 31 }, description: "16일~말일" },
+      { dayOfMonth: 25, time: "00:00", covers: { monthOffset: 1, startDay: 1, endDay: 15 }, description: "다음 달 1~15일" },
     ],
   },
 ];
@@ -100,7 +100,7 @@ const DAECHI = "https://www.xn--vk1b79znxd34c61h.kr"; // 대치유수지.kr
 export const RULE_FACILITIES: RuleFacility[] = [
   {
     label: "송파구 테니스장", short: "송파", color: "violet",
-    rules: [{ dayOfMonth: 20, time: "10:00", covers: { monthOffset: 1, startDay: 1, endDay: 31 }, description: "다음 달 전체 이용분" }],
+    rules: [{ dayOfMonth: 20, time: "10:00", covers: { monthOffset: 1, startDay: 1, endDay: 31 }, description: "다음 달 전체" }],
     links: [
       { title: "오륜테니스장", url: `${SONGPA}/page/rent/s04.od.list.php` },
       { title: "성내천테니스장", url: `${SONGPA}/page/rent/s06.od.list.php` },
@@ -116,7 +116,7 @@ export const RULE_FACILITIES: RuleFacility[] = [
     // 송파구체육회 이용안내(2026-12-03 확인): "송파구민(재직자) 우선 접수: 매월 20일 10:00~18:00 선착순",
     // "서울시민 누구나 접수: 매월 21일부터", "20일이 주말, 공휴일인 경우 다음 평일에 접수".
     // 서울시 공공서비스예약의 잠실유수지 공고는 2026년 2월분이 마지막이라 이 사이트 기준으로 계산한다. 사이트에 접속하지 않는다.
-    rules: [{ dayOfMonth: 20, time: "10:00", covers: { monthOffset: 1, startDay: 1, endDay: 31 }, offDayToNextWeekday: true, description: "다음 달 이용분 (송파구민·재직자 우선, 다음 날부터 서울시민)" }],
+    rules: [{ dayOfMonth: 20, time: "10:00", covers: { monthOffset: 1, startDay: 1, endDay: 31 }, offDayToNextWeekday: true, description: "다음 달 전체 · 송파구민·재직자 먼저, 다음 날부터 서울시민" }],
     links: [{ title: "잠실유수지 테니스장", url: `${SONGPA_CLUB}/page/rent/s07.od.list.php` }],
     sourceUrl: `${SONGPA_CLUB}/page/rent/s07.info.php`,
     site: { name: "송파구체육회", url: SONGPA_CLUB },
@@ -127,7 +127,7 @@ export const RULE_FACILITIES: RuleFacility[] = [
     // 대관안내(2026-11-29 확인): "월 예약의 기준일은 매월 셋째 주 월요일 09:00입니다. 매달의 첫째주는 1일이
     // 목,금,토에 해당하더라도 첫째주로 봅니다. 예: 10월 예약은 9월 셋째 주 월요일입니다."
     // 사이트가 매크로 등 빈번한 자동 접속을 금지하므로(공지 2026-04-02) 이 시설은 규칙으로만 계산하고 접속하지 않는다.
-    rules: [{ weekOfMonth: 3, weekday: 0, time: "09:00", covers: { monthOffset: 1, startDay: 1, endDay: 31 }, description: "다음 달 전체 이용분 (선착순)" }],
+    rules: [{ weekOfMonth: 3, weekday: 0, time: "09:00", covers: { monthOffset: 1, startDay: 1, endDay: 31 }, description: "다음 달 전체 · 선착순" }],
     links: [{ title: "대치유수지 테니스장", url: `${DAECHI}/?act=reservation.reservation_list&type=8` }],
     sourceUrl: `${DAECHI}/?act=info.page&pcode=service_2`,
     site: { name: "대치유수지체육공원", url: DAECHI },
@@ -138,7 +138,7 @@ export const RULE_FACILITIES: RuleFacility[] = [
     // 시설이용안내(2026-11-29 확인): "이용일 6일 전 오전 9시부터 선착순 예약.
     // 예시 : 9월 7일 코트 예약은 9월 1일 오전 9시부터 신청 가능"
     rules: [],
-    rolling: { daysBefore: 6, hour: 9, description: "6일 뒤 하루치 (선착순)" },
+    rolling: { daysBefore: 6, hour: 9, description: "6일 뒤 날짜 · 선착순" },
     links: [{ title: "올림픽테니스장", url: "https://www.ksponco.or.kr/online/tennis/resrvtn_aplictn.do" }],
     sourceUrl: "https://www.ksponco.or.kr/online/tennis/usage_guide.do",
     site: { name: "올림픽테니스장 온라인 예약", url: "https://www.ksponco.or.kr/online/tennis/index.do" },
@@ -151,7 +151,7 @@ export const RULE_FACILITIES: RuleFacility[] = [
     // 사용자는 송파구민이라 관외 기준으로 계산한다. 매크로 차단 시스템이 있어 사이트에는 접속하지 않는다.
     // 탄천테니스장은 운영 주체(탄천종합운동장)가 달라 같은 규칙인지 확인하지 못해 넣지 않았다.
     rules: [],
-    rolling: { daysBefore: 2, hour: 7, description: "2일 뒤 하루치 (관외 주민 기준)" },
+    rolling: { daysBefore: 2, hour: 7, description: "2일 뒤 날짜 · 관외 주민 기준" },
     links: [{ title: "성남 테니스장 예약", url: "https://res.isdc.co.kr/facilityList.do?facType=29" }],
     sourceUrl: "https://res.isdc.co.kr/noticeDetail.do?idx=249",
     site: { name: "성남도시개발공사 공공시설예약", url: "https://res.isdc.co.kr/index.do" },

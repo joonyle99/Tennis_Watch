@@ -95,7 +95,7 @@ describe("오픈 일정", () => {
     ]);
     const dec20 = openings.find((o) => o.facility === "송파구 테니스장" && o.useStart === "2027-01-01")!;
     expect(dec20.targets).toHaveLength(4);
-    expect(dec20.description).toBe("다음 달 전체 이용분");
+    expect(dec20.description).toBe("다음 달 전체");
   });
 
   it("2월처럼 짧은 달도 말일까지 덮는다", () => {

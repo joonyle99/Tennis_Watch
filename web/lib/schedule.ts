@@ -139,7 +139,7 @@ export function ruleDay(rule: MonthlyRule, year: number, month: number): string 
   return next;
 }
 
-export const HOLIDAY_CAUTION = "공휴일이라 실제 오픈일이 다를 수 있음";
+export const HOLIDAY_CAUTION = "공휴일이라 달라질 수 있음";
 
 /** 사이트가 공휴일 처리를 안내하지 않은 규칙이 공휴일에 걸리면 설명에 주의 문구를 붙인다. */
 function withHolidayCaution(rule: MonthlyRule, at: number): string {

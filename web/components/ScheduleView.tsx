@@ -38,7 +38,8 @@ export function ScheduleView() {
     return (
       <Shell>
         <div className="rounded-2xl bg-rose-50 p-4 text-sm text-rose-900 dark:bg-rose-500/10 dark:text-rose-200">
-          일정을 불러오지 못했습니다: {state.error}. 잠시 뒤 새로고침해 보세요.
+          일정을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.
+          <span className="mt-1 block text-xs opacity-70">{state.error}</span>
         </div>
       </Shell>
     );
@@ -168,7 +169,7 @@ function Dashboard({ schedule }: { schedule: Schedule }) {
             <NextOpening opening={next} also={simultaneous} facility={facilityByLabel.get(next.facility)} facilities={facilityByLabel} today={today} />
           ) : (
             <Card>
-              <p className="text-sm text-stone-500">앞으로 예정된 오픈이 없습니다.</p>
+              <p className="text-sm text-stone-500">예정된 오픈이 없어요</p>
             </Card>
           )}
           {daily.length > 0 && <DailyStrip items={daily} />}
@@ -247,7 +248,7 @@ function NextOpening({ opening, also, facility, facilities, today }: { opening: 
       <div className="flex items-center justify-between gap-3">
         <span className="text-xs font-semibold tracking-wider text-lime-300 uppercase">다음 오픈</span>
         <span className="flex items-center gap-1.5">
-          {opening.kind === "inferred" && <Pill tone="dark">추정</Pill>}
+          {opening.kind === "inferred" && <Estimate onDark />}
           <DDay opensAt={opening.opensAt} today={today} onDark />
         </span>
       </div>
@@ -262,7 +263,7 @@ function NextOpening({ opening, also, facility, facilities, today }: { opening: 
       <p className={`mt-1 text-sm font-medium tabular-nums ${urgent ? "text-lime-300" : "text-stone-300"}`} aria-live="off">
         {fmtCountdown(left)} 남음
       </p>
-      <p className="mt-3 text-sm text-stone-400">{rangeText(opening)}</p>
+      <p className="mt-3 text-sm text-stone-400">{rangeText(opening)} 예약이 열려요</p>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {single ? (
@@ -322,7 +323,7 @@ function Finder({ schedule, facilities, shown, now, today }: {
     .sort((a, b) => (a.opensAt ?? Infinity) - (b.opensAt ?? Infinity));
 
   return (
-    <Card title="치고 싶은 날" hint="그 날짜를 예약할 수 있게 되는 시각">
+    <Card title="치고 싶은 날">
       <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
         {presets.map((p) => (
           <button
@@ -339,10 +340,10 @@ function Finder({ schedule, facilities, shown, now, today }: {
           </button>
         ))}
         <label className="relative flex h-11 shrink-0 items-center rounded-2xl bg-stone-100 px-3.5 text-[13px] font-semibold text-stone-700 dark:bg-stone-800 dark:text-stone-300">
-          <span>{presets.some((p) => p.day === day) ? "날짜 선택" : fmtShortDate(day)}</span>
+          <span>{presets.some((p) => p.day === day) ? "다른 날" : fmtShortDate(day)}</span>
           <input
             type="date"
-            aria-label="날짜 직접 선택"
+            aria-label="다른 날짜 고르기"
             min={today}
             value={day}
             onChange={(e) => e.target.value && setDay(e.target.value)}
@@ -357,7 +358,7 @@ function Finder({ schedule, facilities, shown, now, today }: {
           <WindowRow key={`${w.facility}-${i}`} window={w} facility={facilities.get(w.facility)} now={now} today={today} />
         ))}
       </ul>
-      <p className="mt-3 text-xs text-stone-500 dark:text-stone-400">빈자리는 예약 사이트에서 확인하세요.</p>
+      <p className="mt-3 text-xs text-stone-500 dark:text-stone-400">빈자리는 각 예약 사이트에서 확인해 주세요</p>
     </Card>
   );
 }
@@ -377,7 +378,7 @@ function WindowRow({ window: w, facility, now, today }: { window: BookingWindow;
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span className="font-semibold">{facility?.short ?? w.facility}</span>
             {w.opensAt === null ? (
-              <span className="text-sm text-stone-500">공고 없음</span>
+              <span className="text-sm text-stone-500">일정 없음</span>
             ) : opened ? (
               <Pill tone="good">
                 <span aria-hidden className="mr-1 h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -386,16 +387,13 @@ function WindowRow({ window: w, facility, now, today }: { window: BookingWindow;
             ) : (
               <DDay opensAt={w.opensAt} today={today} />
             )}
-            {w.kind === "inferred" && <Pill tone="muted">추정</Pill>}
+            {w.kind === "inferred" && <Estimate />}
           </div>
-          {w.opensAt !== null &&
-            (opened ? (
-              <p className="mt-0.5 text-xs text-stone-500 tabular-nums dark:text-stone-400">{fmtShortDate(kstDateKey(w.opensAt))} {kstHourMinute(w.opensAt)}에 열림</p>
-            ) : (
-              <p className="mt-0.5 text-sm font-medium text-stone-800 tabular-nums dark:text-stone-100">
-                {fmtShortDate(kstDateKey(w.opensAt))} {kstHourMinute(w.opensAt)} 오픈
-              </p>
-            ))}
+          {w.opensAt !== null && !opened && (
+            <p className="mt-0.5 text-sm font-medium text-stone-800 tabular-nums dark:text-stone-100">
+              {fmtShortDate(kstDateKey(w.opensAt))} {kstHourMinute(w.opensAt)} 오픈
+            </p>
+          )}
         </div>
         {hasDetail && (
           <button
@@ -412,7 +410,7 @@ function WindowRow({ window: w, facility, now, today }: { window: BookingWindow;
       </div>
       {open && (
         <div className="mt-2 space-y-2 pl-[1.375rem]">
-          {w.description && <p className="text-xs text-stone-500 dark:text-stone-400">{w.description}{w.kind === "inferred" && " · 아직 공고가 없어 지난 회차로 추정"}</p>}
+          {w.description && <p className="text-xs text-stone-500 dark:text-stone-400">{w.description}{w.kind === "inferred" && " · 지난 공고 기준 예상"}</p>}
           {chips.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {chips.map((c) => (
@@ -447,9 +445,9 @@ function Upcoming({ openings, facilities, today, onPickDay }: {
   const visible = expanded ? openings : openings.slice(0, LIMIT);
 
   return (
-    <Card title="다가오는 오픈" hint="매일 열리는 곳 제외">
+    <Card title="다가오는 오픈">
       {openings.length === 0 ? (
-        <p className="text-sm text-stone-500">예정된 오픈이 없습니다.</p>
+        <p className="text-sm text-stone-500">예정된 오픈이 없어요</p>
       ) : (
         <>
           <ul className="divide-y divide-stone-100 dark:divide-stone-800">
@@ -469,10 +467,10 @@ function Upcoming({ openings, facilities, today, onPickDay }: {
                       <div className="flex items-center gap-1.5">
                         <Dot facility={facility} kind={o.kind} small />
                         <span className="truncate font-semibold">{facility?.short ?? o.facility}</span>
-                        {o.kind === "inferred" && <Pill tone="muted">추정</Pill>}
+                        {o.kind === "inferred" && <Estimate />}
                       </div>
                       <p className="truncate text-xs text-stone-500 tabular-nums dark:text-stone-400">
-                        {fmtShortDate(day)} {kstHourMinute(o.opensAt)} · {rangeText(o)}
+                        {fmtShortDate(day)} {kstHourMinute(o.opensAt)} → {rangeText(o)}
                       </p>
                     </div>
                   </button>
@@ -567,7 +565,10 @@ function MonthCalendar({ openings, facilities, today, onPickDay }: {
           );
         })}
       </div>
-      <p className="mt-3 text-xs text-stone-500 dark:text-stone-400">막대는 그날 열리는 예약(매일 열리는 곳 제외), 테두리만 있는 막대는 추정입니다. 빨간 날짜는 일요일·공휴일입니다. 날짜를 누르면 자세히 봅니다.</p>
+      <div aria-hidden className="mt-3 flex items-center gap-4 text-xs text-stone-500 dark:text-stone-400">
+        <span className="flex items-center gap-1.5"><span className="h-[3px] w-4 rounded-full bg-stone-400" />오픈</span>
+        <span className="flex items-center gap-1.5"><span className="h-[5px] w-4 rounded-full border border-stone-400" />예상</span>
+      </div>
       {!holidayDataCovers(`${month}-01`) && (
         <p className="mt-1 text-xs text-amber-700 dark:text-amber-400">{HOLIDAY_DATA_UNTIL + 1}년 공휴일 정보가 아직 없어 공휴일을 표시하지 않습니다.</p>
       )}
@@ -584,9 +585,9 @@ function DaySheet({ day, onClose, openings, windows, facilities, now }: {
 
   return (
     <Sheet title={dateTitle(day)} onClose={onClose}>
-        <h3 className="mt-5 mb-2 text-sm font-semibold text-stone-500 dark:text-stone-400">이 날 열리는 예약</h3>
+        <h3 className="mt-5 mb-2 text-sm font-semibold text-stone-500 dark:text-stone-400">이날 오픈</h3>
         {openings.length === 0 ? (
-          <p className="text-sm text-stone-500">없습니다.</p>
+          <p className="text-sm text-stone-500">없어요</p>
         ) : (
           <ul className="space-y-2">
             {openings.map((o) => {
@@ -599,10 +600,10 @@ function DaySheet({ day, onClose, openings, windows, facilities, now }: {
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-semibold">{o.facility}</span>
-                        {o.kind === "inferred" && <Pill tone="muted">추정</Pill>}
+                        {o.kind === "inferred" && <Estimate />}
                         {o.opensAt > now && <Pill tone="info">{fmtRelative(o.opensAt, now)}</Pill>}
                       </div>
-                      <p className="text-sm text-stone-500 dark:text-stone-400">{rangeText(o)}</p>
+                      <p className="text-sm text-stone-500 dark:text-stone-400">→ {rangeText(o)}</p>
                     </div>
                     {o.targets.length === 1 && <LinkButton href={o.targets[0].url} label={`${o.facility} 예약 사이트`} />}
                   </div>
@@ -621,7 +622,7 @@ function DaySheet({ day, onClose, openings, windows, facilities, now }: {
           </ul>
         )}
 
-        <h3 className="mt-6 mb-2 text-sm font-semibold text-stone-500 dark:text-stone-400">이 날 치려면</h3>
+        <h3 className="mt-6 mb-2 text-sm font-semibold text-stone-500 dark:text-stone-400">이날 치려면</h3>
         <ul className="space-y-2">
           {sorted.map((w, i) => (
             <WindowRow key={`${w.facility}-${i}`} window={w} facility={facilities.get(w.facility)} now={now} today={kstDateKey(now)} />
@@ -667,16 +668,16 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
 
 const WEEK_NAMES = ["첫째", "둘째", "셋째", "넷째", "다섯째"];
 
-/** "매일 14:00 · 14일 뒤 하루치" 같은 오픈 규칙 한 줄 요약 */
+/** "매일 14:00 · 14일 뒤 날짜" 같은 오픈 규칙 한 줄 요약 */
 function ruleSummary(facility: Facility, notices: Schedule["notices"]): string {
   const rolling = facility.rolling ?? notices.find((n) => n.facility === facility.label && n.rolling)?.rolling;
-  if (rolling) return `매일 ${String(rolling.hour).padStart(2, "0")}:00 · ${rolling.daysBefore}일 뒤 하루치`;
+  if (rolling) return `매일 ${String(rolling.hour).padStart(2, "0")}:00 · ${rolling.daysBefore}일 뒤 날짜`;
   if (facility.rules.length === 0) return "공고마다 다름";
   const days = facility.rules.map((r) =>
     r.weekOfMonth !== undefined && r.weekday !== undefined ? `${WEEK_NAMES[r.weekOfMonth - 1]} 주 ${WEEKDAYS[r.weekday]}요일 ${r.time}` : `${r.dayOfMonth}일 ${r.time}`,
   );
   const covers = facility.rules.length === 1 && facility.rules[0].covers.monthOffset === 1 && facility.rules[0].covers.startDay === 1 ? " · 다음 달 전체" : "";
-  return `매월 ${days.join(", ")}${covers}${facility.ruleKind === "inferred" ? " (추정)" : ""}`;
+  return `매월 ${days.join(", ")}${covers}${facility.ruleKind === "inferred" ? " (예상)" : ""}`;
 }
 
 function SitesSheet({ schedule, onClose }: { schedule: Schedule; onClose: () => void }) {
@@ -708,7 +709,7 @@ function SitesSheet({ schedule, onClose }: { schedule: Schedule; onClose: () => 
                 )}
                 {f.site && (
                   <a href={f.site.url} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center gap-1 rounded-full bg-white px-3.5 text-sm font-medium ring-1 ring-stone-200 hover:bg-stone-100 dark:bg-stone-900 dark:ring-stone-700">
-                    사이트 첫 화면 <ArrowIcon />
+                    홈 <ArrowIcon />
                   </a>
                 )}
               </div>
@@ -717,7 +718,7 @@ function SitesSheet({ schedule, onClose }: { schedule: Schedule; onClose: () => 
           );
         })}
       </ul>
-      <p className="mt-4 text-xs text-stone-500 dark:text-stone-400">예약 페이지는 대부분 로그인이 필요합니다. 오픈 직전에 미리 로그인해 두세요.</p>
+      <p className="mt-4 text-xs text-stone-500 dark:text-stone-400">대부분 로그인이 필요해요. 오픈 전에 미리 로그인해 두세요.</p>
     </Sheet>
   );
 }
@@ -737,13 +738,13 @@ function Footer({ schedule }: { schedule: Schedule }) {
   return (
     <details className="group rounded-2xl px-1 text-xs text-stone-500 dark:text-stone-400">
       <summary className="flex cursor-pointer list-none items-center justify-between py-2">
-        <span>데이터 기준 {fmtDateTime(schedule.generatedAt)}</span>
-        <span className="underline-offset-2 group-open:hidden hover:underline">출처와 안내</span>
+        <span>업데이트 {fmtDateTime(schedule.generatedAt)}</span>
+        <span className="underline-offset-2 group-open:hidden hover:underline">출처</span>
       </summary>
       <p className="leading-relaxed">
-        서울시 공공서비스예약 데이터(출처: 서울특별시, 서울 열린데이터광장)와 송파구공공체육시설 통합사이트·대치유수지체육공원·올림픽테니스장·성남도시개발공사의
-        예약 안내로 만든 일정입니다. 날짜·시간대별 빈자리는 예약 사이트에서 확인하세요.
-        {schedule.source === "html" && " 지금은 Open API 대신 예약 사이트 목록을 사용했습니다."}
+        서울시 공공서비스예약 데이터(서울특별시, 서울 열린데이터광장)와 송파구공공체육시설 통합사이트·송파구체육회·대치유수지체육공원·올림픽테니스장·성남도시개발공사의
+        예약 안내로 만든 일정이에요. 예상 표시는 지난 공고를 보고 짐작한 날짜예요.
+        {schedule.source === "html" && " 지금은 Open API 대신 예약 사이트 목록을 썼어요."}
       </p>
     </details>
   );
@@ -753,11 +754,11 @@ function Footer({ schedule }: { schedule: Schedule }) {
 
 function rangeText(o: Opening): string {
   if (!o.useStart || !o.useEnd) return o.description ?? "";
-  if (o.useStart === o.useEnd) return `${fmtShortDate(o.useStart)} 이용`;
+  if (o.useStart === o.useEnd) return fmtShortDate(o.useStart);
   const [sy, sm] = o.useStart.split("-").map(Number);
   const wholeMonth = o.useStart.endsWith("-01") && o.useEnd === `${o.useStart.slice(0, 8)}${String(daysInMonth(sy, sm)).padStart(2, "0")}`;
-  if (wholeMonth) return `${sm}월 전체 이용`;
-  return `${fmtShortDate(o.useStart)}~${fmtShortDate(o.useEnd)} 이용`;
+  if (wholeMonth) return `${sm}월 전체`;
+  return `${fmtShortDate(o.useStart)}~${fmtShortDate(o.useEnd)}`;
 }
 
 function Card({ title, hint, children }: { title?: string; hint?: string; children: ReactNode }) {
@@ -781,12 +782,10 @@ function Dot({ facility, kind, small }: { facility?: Facility; kind?: Opening["k
   return <span aria-hidden className={`inline-block shrink-0 rounded-full ${size} ${kind === "inferred" ? `border-2 ${p.border}` : p.dot}`} />;
 }
 
-function Pill({ tone, children }: { tone: "good" | "info" | "muted" | "dark"; children: ReactNode }) {
+function Pill({ tone, children }: { tone: "good" | "info"; children: ReactNode }) {
   const styles = {
     good: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300",
     info: "bg-sky-500/12 text-sky-700 dark:text-sky-300",
-    muted: "bg-stone-500/12 text-stone-600 dark:text-stone-300",
-    dark: "bg-white/10 text-stone-200",
   }[tone];
   return <span className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ${styles}`}>{children}</span>;
 }
@@ -866,10 +865,9 @@ function dailyFacilities(schedule: Schedule): DailyItem[] {
 
 function DailyStrip({ items }: { items: DailyItem[] }) {
   return (
-    <section aria-label="매일 열리는 곳" className="rounded-3xl bg-white px-4 py-3.5 ring-1 ring-stone-200/70 sm:px-5 dark:bg-stone-900 dark:ring-stone-800">
+    <section aria-label="매일 오픈" className="rounded-3xl bg-white px-4 py-3.5 ring-1 ring-stone-200/70 sm:px-5 dark:bg-stone-900 dark:ring-stone-800">
       <div className="flex items-baseline justify-between gap-2">
-        <h2 className="text-sm font-bold tracking-tight">매일 열리는 곳</h2>
-        <span className="text-xs text-stone-500 dark:text-stone-400">날짜를 누르면 보여요</span>
+        <h2 className="text-sm font-bold tracking-tight">매일 오픈</h2>
       </div>
       <div className="no-scrollbar -mx-4 mt-2.5 flex gap-2 overflow-x-auto px-4 sm:-mx-5 sm:px-5">
         {items.map((d) => {
@@ -878,12 +876,12 @@ function DailyStrip({ items }: { items: DailyItem[] }) {
               <Dot facility={d.facility} small />
               <span className="font-semibold">{d.facility.short ?? d.facility.label}</span>
               <span className="font-bold tabular-nums">{String(d.hour).padStart(2, "0")}:00</span>
-              <span className="text-stone-500 dark:text-stone-400">· {d.daysBefore}일 뒤</span>
+              <span className="text-stone-500 dark:text-stone-400">→ {d.daysBefore}일 뒤 날짜</span>
             </>
           );
           const style = "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-stone-100 px-3.5 text-sm dark:bg-stone-800";
           return d.url ? (
-            <a key={d.facility.label} href={d.url} target="_blank" rel="noreferrer" aria-label={`${d.facility.label} 매일 ${d.hour}시, ${d.daysBefore}일 뒤 하루치. 예약 사이트`} className={`${style} transition hover:bg-stone-200 active:scale-95 dark:hover:bg-stone-700`}>
+            <a key={d.facility.label} href={d.url} target="_blank" rel="noreferrer" aria-label={`${d.facility.label} 매일 ${d.hour}시에 ${d.daysBefore}일 뒤 날짜 오픈. 예약 사이트`} className={`${style} transition hover:bg-stone-200 active:scale-95 dark:hover:bg-stone-700`}>
               {body}
               <ArrowIcon />
             </a>
@@ -938,5 +936,19 @@ function ChevronIcon({ up }: { up?: boolean }) {
     <svg aria-hidden viewBox="0 0 16 16" className={`h-4 w-4 transition-transform ${up ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="m4 6 4 4 4-4" />
     </svg>
+  );
+}
+
+/** 사이트가 정한 날이 아니라 지난 공고로 짐작한 오픈. 점선 테두리로 확정과 구분한다. */
+function Estimate({ onDark }: { onDark?: boolean }) {
+  return (
+    <span
+      title="지난 공고를 보고 짐작한 날짜"
+      className={`inline-flex shrink-0 items-center rounded-full border border-dashed px-1.5 text-[11px] leading-[18px] font-medium ${
+        onDark ? "border-white/40 text-stone-300" : "border-stone-400 text-stone-500 dark:border-stone-500 dark:text-stone-400"
+      }`}
+    >
+      예상
+    </span>
   );
 }
