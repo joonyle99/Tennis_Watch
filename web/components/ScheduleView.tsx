@@ -136,9 +136,12 @@ function Dashboard({ schedule }: { schedule: Schedule }) {
   const shown = (label: string) => picked.length === 0 || picked.includes(label);
 
   const openings = useMemo(() => schedule.openings.filter((o) => shown(o.facility)), [schedule.openings, picked]); // eslint-disable-line react-hooks/exhaustive-deps
-  const future = openings.filter((o) => o.opensAt >= now);
+  // 매일 열리는 곳(마루·올림픽·성남)은 달력과 목록에서 빼고 "매일" 카드에 한 줄로 모은다. 날짜 상세에는 그대로 나온다.
+  const monthly = openings.filter((o) => !isDaily(o, facilityByLabel));
+  const future = monthly.filter((o) => o.opensAt >= now);
   const next = future[0] ?? null;
   const simultaneous = next ? future.filter((o) => o.opensAt === next.opensAt && o.key !== next.key) : [];
+  const daily = dailyFacilities(schedule).filter((d) => shown(d.facility.label));
 
   const [sheetDay, setSheetDay] = useState<string | null>(null);
   const [sitesOpen, setSitesOpen] = useState(false);
@@ -156,31 +159,28 @@ function Dashboard({ schedule }: { schedule: Schedule }) {
         </button>
       }
     >
-      {schedule.warnings.length > 0 && (
-        <div className="mb-4 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
-          {schedule.warnings.map((w) => (
-            <p key={w}>{w}</p>
-          ))}
-        </div>
-      )}
+      {schedule.warnings.length > 0 && <Warnings warnings={schedule.warnings} />}
 
       {/* 격자 칸은 기본 최소 너비가 내용 너비라, 가로 스크롤 줄이 칸을 넓히지 않게 min-w-0을 준다. */}
       <div className="grid gap-4 lg:grid-cols-[1fr_1.15fr] lg:items-start">
         <div className="min-w-0 space-y-4">
           {next ? (
-            <NextOpening opening={next} also={simultaneous} facility={facilityByLabel.get(next.facility)} facilities={facilityByLabel} />
+            <NextOpening opening={next} also={simultaneous} facility={facilityByLabel.get(next.facility)} facilities={facilityByLabel} today={today} />
           ) : (
             <Card>
               <p className="text-sm text-stone-500">앞으로 예정된 오픈이 없습니다.</p>
             </Card>
           )}
+          {daily.length > 0 && <DailyStrip items={daily} />}
           <Finder schedule={schedule} facilities={facilityByLabel} shown={shown} now={now} today={today} />
         </div>
-        <div className="min-w-0 space-y-4">
-          <Upcoming openings={future.filter((o) => o.key !== next?.key)} facilities={facilityByLabel} now={now} today={today} onPickDay={setSheetDay} />
-          <MonthCalendar openings={openings} facilities={facilityByLabel} today={today} onPickDay={setSheetDay} />
-          <Footer schedule={schedule} />
+        <div className="min-w-0 space-y-4 lg:sticky lg:top-28">
+          <Upcoming openings={future.filter((o) => o.key !== next?.key)} facilities={facilityByLabel} today={today} onPickDay={setSheetDay} />
+          <MonthCalendar openings={monthly} facilities={facilityByLabel} today={today} onPickDay={setSheetDay} />
         </div>
+      </div>
+      <div className="mt-2">
+        <Footer schedule={schedule} />
       </div>
 
       {sitesOpen && <SitesSheet schedule={schedule} onClose={() => setSitesOpen(false)} />}
@@ -231,11 +231,12 @@ function FilterBar({ facilities, picked, onChange }: { facilities: Facility[]; p
 
 /* ------------------------------------------------------------------ 다음 오픈 */
 
-function NextOpening({ opening, also, facility, facilities }: { opening: Opening; also: Opening[]; facility?: Facility; facilities: Map<string, Facility> }) {
+function NextOpening({ opening, also, facility, facilities, today }: { opening: Opening; also: Opening[]; facility?: Facility; facilities: Map<string, Facility>; today: string }) {
   const now = useNow(1000);
   const left = opening.opensAt - now;
   const urgent = left < 3600000;
-  const single = opening.targets.length === 1 ? opening.targets[0] : null;
+  // 공고가 아직 없어 바로가기가 없으면 시설의 예약 사이트 첫 화면으로 보낸다.
+  const single = opening.targets.length === 1 ? opening.targets[0] : opening.targets.length === 0 && facility?.site ? { title: facility.site.name, url: facility.site.url } : null;
 
   return (
     <section
@@ -245,7 +246,10 @@ function NextOpening({ opening, also, facility, facilities }: { opening: Opening
       <div aria-hidden className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-lime-300/15 blur-2xl" />
       <div className="flex items-center justify-between gap-3">
         <span className="text-xs font-semibold tracking-wider text-lime-300 uppercase">다음 오픈</span>
-        {opening.kind === "inferred" && <Pill tone="dark">추정</Pill>}
+        <span className="flex items-center gap-1.5">
+          {opening.kind === "inferred" && <Pill tone="dark">추정</Pill>}
+          <DDay opensAt={opening.opensAt} today={today} onDark />
+        </span>
       </div>
       <div className="mt-3 flex items-center gap-2 text-[15px] font-semibold">
         <Dot facility={facility} kind={opening.kind} />
@@ -262,8 +266,8 @@ function NextOpening({ opening, also, facility, facilities }: { opening: Opening
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {single ? (
-          <a href={single.url} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-1.5 rounded-full bg-lime-300 px-5 text-sm font-semibold text-stone-900 hover:bg-lime-200">
-            예약하러 가기 <ArrowIcon />
+          <a href={single.url} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-1.5 rounded-full bg-lime-300 px-5 text-sm font-semibold text-stone-900 transition hover:bg-lime-200 active:scale-95">
+            {opening.targets.length === 0 ? "예약 사이트 열기" : "예약하러 가기"} <ArrowIcon />
           </a>
         ) : (
           opening.targets.map((t) => (
@@ -299,14 +303,20 @@ function upcomingWeekend(today: string, weekday: 5 | 6, weeksAhead = 0): string 
 function Finder({ schedule, facilities, shown, now, today }: {
   schedule: Schedule; facilities: Map<string, Facility>; shown: (label: string) => boolean; now: number; today: string;
 }) { // prettier-ignore
+  // 같은 날을 가리키는 버튼은 하나로 합친다(금요일의 "내일"과 "이번 토" 등).
   const presets = [
     { label: "오늘", day: today },
     { label: "내일", day: addDays(today, 1) },
     { label: "이번 토", day: upcomingWeekend(today, 5) },
     { label: "이번 일", day: upcomingWeekend(today, 6) },
     { label: "다음 토", day: upcomingWeekend(today, 5, 1) },
-  ];
-  const [day, setDay] = useState(presets[2].day);
+  ].reduce<{ label: string; day: string }[]>((list, p) => {
+    const same = list.find((q) => q.day === p.day);
+    if (same) same.label = `${same.label} · ${p.label}`;
+    else list.push({ ...p });
+    return list;
+  }, []);
+  const [day, setDay] = useState(upcomingWeekend(today, 5));
   const windows = bookingWindows(schedule, day)
     .filter((w) => shown(w.facility))
     .sort((a, b) => (a.opensAt ?? Infinity) - (b.opensAt ?? Infinity));
@@ -320,15 +330,15 @@ function Finder({ schedule, facilities, shown, now, today }: {
             type="button"
             aria-pressed={day === p.day}
             onClick={() => setDay(p.day)}
-            className={`flex h-10 shrink-0 flex-col items-center justify-center rounded-xl px-3 leading-tight ${
-              day === p.day ? "bg-lime-300 text-stone-900" : "bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300"
+            className={`flex h-11 shrink-0 flex-col items-center justify-center rounded-2xl px-3.5 leading-tight transition active:scale-95 ${
+              day === p.day ? "bg-stone-900 text-white dark:bg-lime-300 dark:text-stone-900" : "bg-stone-100 text-stone-700 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"
             }`}
           >
             <span className="text-[13px] font-semibold">{p.label}</span>
             <span className="text-[10px] opacity-70 tabular-nums">{fmtShortDate(p.day)}</span>
           </button>
         ))}
-        <label className="relative flex h-10 shrink-0 items-center rounded-xl bg-stone-100 px-3 text-[13px] font-semibold text-stone-700 dark:bg-stone-800 dark:text-stone-300">
+        <label className="relative flex h-11 shrink-0 items-center rounded-2xl bg-stone-100 px-3.5 text-[13px] font-semibold text-stone-700 dark:bg-stone-800 dark:text-stone-300">
           <span>{presets.some((p) => p.day === day) ? "날짜 선택" : fmtShortDate(day)}</span>
           <input
             type="date"
@@ -344,135 +354,139 @@ function Finder({ schedule, facilities, shown, now, today }: {
       <p className="mt-4 text-lg font-bold tracking-tight">{dateTitle(day)}</p>
       <ul className="mt-2 space-y-2">
         {windows.map((w, i) => (
-          <WindowRow key={`${w.facility}-${i}`} window={w} facility={facilities.get(w.facility)} now={now} />
+          <WindowRow key={`${w.facility}-${i}`} window={w} facility={facilities.get(w.facility)} now={now} today={today} />
         ))}
       </ul>
-      <p className="mt-3 text-xs text-stone-500 dark:text-stone-400">공휴일은 구분하지 못합니다. 빈자리는 예약 사이트에서 확인하세요.</p>
+      <p className="mt-3 text-xs text-stone-500 dark:text-stone-400">빈자리는 예약 사이트에서 확인하세요.</p>
     </Card>
   );
 }
 
-function WindowRow({ window: w, facility, now }: { window: BookingWindow; facility?: Facility; now: number }) {
+function WindowRow({ window: w, facility, now, today }: { window: BookingWindow; facility?: Facility; now: number; today: string }) {
   const [open, setOpen] = useState(false);
   const chips = (facility?.note ?? "").split(" · ").filter(Boolean);
   const links = w.targets;
   const opened = w.opensAt !== null && w.opensAt <= now;
+  const hasDetail = chips.length > 0 || !!w.description || links.length > 1;
 
   return (
     <li className="rounded-2xl bg-stone-50 p-3 dark:bg-stone-800/50">
-      <div className="flex items-start gap-3">
-        <span className="mt-1.5">
-          <Dot facility={facility} kind={w.kind === "none" ? undefined : w.kind} />
-        </span>
+      <div className="flex items-center gap-3">
+        <Dot facility={facility} kind={w.kind === "none" ? undefined : w.kind} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span className="font-semibold">{facility?.short ?? w.facility}</span>
             {w.opensAt === null ? (
               <span className="text-sm text-stone-500">공고 없음</span>
             ) : opened ? (
-              <Pill tone="good">예약 열림</Pill>
+              <Pill tone="good">
+                <span aria-hidden className="mr-1 h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                지금 예약 가능
+              </Pill>
             ) : (
-              <Pill tone="info">{fmtRelative(w.opensAt, now)} 오픈</Pill>
+              <DDay opensAt={w.opensAt} today={today} />
             )}
             {w.kind === "inferred" && <Pill tone="muted">추정</Pill>}
           </div>
-          {w.opensAt !== null && <p className="mt-0.5 text-sm text-stone-600 tabular-nums dark:text-stone-300">{fmtDateTime(w.opensAt)}</p>}
-          {(chips.length > 0 || w.description || links.length > 1) && (
-            <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="mt-1 text-xs font-medium text-stone-500 underline-offset-2 hover:underline dark:text-stone-400">
-              {open ? "접기" : "자세히"}
-            </button>
+          {w.opensAt !== null &&
+            (opened ? (
+              <p className="mt-0.5 text-xs text-stone-500 tabular-nums dark:text-stone-400">{fmtShortDate(kstDateKey(w.opensAt))} {kstHourMinute(w.opensAt)}에 열림</p>
+            ) : (
+              <p className="mt-0.5 text-sm font-medium text-stone-800 tabular-nums dark:text-stone-100">
+                {fmtShortDate(kstDateKey(w.opensAt))} {kstHourMinute(w.opensAt)} 오픈
+              </p>
+            ))}
+        </div>
+        {hasDetail && (
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-label={open ? `${w.facility} 접기` : `${w.facility} 자세히`}
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-stone-500 transition hover:bg-stone-200/70 active:scale-95 dark:text-stone-400 dark:hover:bg-stone-700"
+          >
+            <ChevronIcon up={open} />
+          </button>
+        )}
+        {links.length === 1 ? <LinkButton href={links[0].url} label={`${w.facility} 예약 사이트`} /> : <span aria-hidden className="w-10 shrink-0" />}
+      </div>
+      {open && (
+        <div className="mt-2 space-y-2 pl-[1.375rem]">
+          {w.description && <p className="text-xs text-stone-500 dark:text-stone-400">{w.description}{w.kind === "inferred" && " · 아직 공고가 없어 지난 회차로 추정"}</p>}
+          {chips.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {chips.map((c) => (
+                <span key={c} className="rounded-md bg-white px-2 py-0.5 text-xs text-stone-600 ring-1 ring-stone-200 dark:bg-stone-900 dark:text-stone-300 dark:ring-stone-700">{c}</span>
+              ))}
+            </div>
           )}
-          {open && (
-            <div className="mt-2 space-y-2">
-              {w.description && <p className="text-xs text-stone-500 dark:text-stone-400">{w.description}{w.kind === "inferred" && " · 아직 공고가 없어 지난 회차로 추정"}</p>}
-              {chips.length > 0 && (
-                <div className="flex flex-wrap gap-1.5">
-                  {chips.map((c) => (
-                    <span key={c} className="rounded-md bg-white px-2 py-0.5 text-xs text-stone-600 ring-1 ring-stone-200 dark:bg-stone-900 dark:text-stone-300 dark:ring-stone-700">{c}</span>
-                  ))}
-                </div>
-              )}
-              {links.length > 1 && (
-                <ul className="space-y-1">
-                  {links.map((t) => (
-                    <li key={t.url} className="flex items-center gap-2 text-sm">
-                      <a href={t.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-medium hover:underline">
-                        {t.title} <ArrowIcon />
-                      </a>
-                      {t.rawStatus && <span className="text-xs text-stone-500">{t.rawStatus}</span>}
-                    </li>
-                  ))}
-                </ul>
-              )}
+          {links.length > 1 && (
+            <div className="flex flex-wrap gap-1.5">
+              {links.map((t) => (
+                <a key={t.url} href={t.url} target="_blank" rel="noreferrer" className="inline-flex h-8 max-w-full items-center gap-1 rounded-full bg-stone-900 px-3 text-xs font-medium text-white transition hover:bg-stone-700 active:scale-95 dark:bg-stone-100 dark:text-stone-900">
+                  <span className="truncate">{shortTitle(t.title, w.facility)}</span>
+                  {t.rawStatus && <span className="opacity-60">· {t.rawStatus}</span>}
+                  <ArrowIcon />
+                </a>
+              ))}
             </div>
           )}
         </div>
-        {links.length === 1 && <LinkButton href={links[0].url} label={`${w.facility} 예약 사이트`} />}
-      </div>
+      )}
     </li>
   );
 }
 
 /* ------------------------------------------------------------------ 다가오는 오픈 */
 
-function Upcoming({ openings, facilities, now, today, onPickDay }: {
-  openings: Opening[]; facilities: Map<string, Facility>; now: number; today: string; onPickDay: (day: string) => void;
+function Upcoming({ openings, facilities, today, onPickDay }: {
+  openings: Opening[]; facilities: Map<string, Facility>; today: string; onPickDay: (day: string) => void;
 }) { // prettier-ignore
   const [expanded, setExpanded] = useState(false);
-  const groups = useMemo(() => {
-    const map = new Map<string, Opening[]>();
-    for (const o of openings.filter((o) => o.opensAt < now + 7 * DAY)) {
-      const key = kstDateKey(o.opensAt);
-      map.set(key, [...(map.get(key) ?? []), o]);
-    }
-    return [...map.entries()];
-  }, [openings, now]);
-  const visible = expanded ? groups : groups.slice(0, 3);
-
-  const dayLabel = (day: string) => (day === today ? "오늘" : day === addDays(today, 1) ? "내일" : dateTitle(day));
+  const LIMIT = 4;
+  const visible = expanded ? openings : openings.slice(0, LIMIT);
 
   return (
-    <Card title="다가오는 오픈" hint="앞으로 7일">
-      {groups.length === 0 ? (
-        <p className="text-sm text-stone-500">7일 안에 예정된 오픈이 없습니다.</p>
+    <Card title="다가오는 오픈" hint="매일 열리는 곳 제외">
+      {openings.length === 0 ? (
+        <p className="text-sm text-stone-500">예정된 오픈이 없습니다.</p>
       ) : (
-        <div className="space-y-4">
-          {visible.map(([day, list]) => (
-            <div key={day}>
-              <h3 className="mb-1 flex items-baseline gap-2 text-sm font-semibold">
-                {dayLabel(day)}
-                {(day === today || day === addDays(today, 1)) && <span className="text-xs font-normal text-stone-500">{fmtShortDate(day)}</span>}
-              </h3>
-              <ul className="divide-y divide-stone-100 dark:divide-stone-800">
-                {list.map((o) => {
-                  const facility = facilities.get(o.facility);
-                  return (
-                    <li key={o.key} className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => onPickDay(day)}
-                        className="flex min-h-12 min-w-0 flex-1 items-center gap-3 py-2 text-left"
-                        aria-label={`${fmtDateTime(o.opensAt)} ${o.facility} ${rangeText(o)} 자세히`}
-                      >
-                        <span className="w-12 shrink-0 text-[15px] font-bold tabular-nums">{kstHourMinute(o.opensAt)}</span>
-                        <Dot facility={facility} kind={o.kind} />
-                        <span className="shrink-0 font-medium">{facility?.short ?? o.facility}</span>
-                        <span className="min-w-0 truncate text-sm text-stone-500 dark:text-stone-400">→ {rangeText(o)}</span>
+        <>
+          <ul className="divide-y divide-stone-100 dark:divide-stone-800">
+            {visible.map((o) => {
+              const facility = facilities.get(o.facility);
+              const day = kstDateKey(o.opensAt);
+              return (
+                <li key={o.key} className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onPickDay(day)}
+                    className="flex min-h-14 min-w-0 flex-1 items-center gap-3 rounded-xl py-2 text-left transition active:scale-[0.98]"
+                    aria-label={`${fmtDateTime(o.opensAt)} ${o.facility} ${rangeText(o)} 자세히`}
+                  >
+                    <DDay opensAt={o.opensAt} today={today} fixed />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5">
+                        <Dot facility={facility} kind={o.kind} small />
+                        <span className="truncate font-semibold">{facility?.short ?? o.facility}</span>
                         {o.kind === "inferred" && <Pill tone="muted">추정</Pill>}
-                      </button>
-                      {o.targets.length === 1 && <LinkButton href={o.targets[0].url} label={`${o.facility} 예약 사이트`} subtle />}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-          {groups.length > 3 && (
-            <button type="button" onClick={() => setExpanded(!expanded)} className="h-10 w-full rounded-xl bg-stone-100 text-sm font-medium text-stone-700 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700">
-              {expanded ? "접기" : `${groups.length - 3}일 더 보기`}
+                      </div>
+                      <p className="truncate text-xs text-stone-500 tabular-nums dark:text-stone-400">
+                        {fmtShortDate(day)} {kstHourMinute(o.opensAt)} · {rangeText(o)}
+                      </p>
+                    </div>
+                  </button>
+                  {o.targets.length === 1 && <LinkButton href={o.targets[0].url} label={`${o.facility} 예약 사이트`} subtle />}
+                </li>
+              );
+            })}
+          </ul>
+          {openings.length > LIMIT && (
+            <button type="button" onClick={() => setExpanded(!expanded)} className="mt-2 h-10 w-full rounded-xl bg-stone-100 text-sm font-medium text-stone-700 transition hover:bg-stone-200 active:scale-[0.99] dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700">
+              {expanded ? "접기" : `${openings.length - LIMIT}개 더 보기`}
             </button>
           )}
-        </div>
+        </>
       )}
     </Card>
   );
@@ -534,7 +548,7 @@ function MonthCalendar({ openings, facilities, today, onPickDay }: {
               type="button"
               onClick={() => onPickDay(day)}
               aria-label={`${dateTitle(day)}${list.length ? `, ${bars.map((b) => b.facility).join(", ")} 오픈` : ""}`}
-              className={`flex aspect-[1/1.15] flex-col items-center rounded-xl pt-1.5 transition-colors lg:aspect-auto lg:h-16 hover:bg-stone-100 dark:hover:bg-stone-800 ${day < today ? "opacity-40" : ""}`}
+              className={`flex aspect-[1/1.15] flex-col items-center rounded-xl pt-1.5 transition active:scale-95 lg:aspect-auto lg:h-14 hover:bg-stone-100 dark:hover:bg-stone-800 ${day < today ? "opacity-40" : ""}`}
             >
               <span
                 className={`flex h-7 w-7 items-center justify-center rounded-full text-sm tabular-nums ${
@@ -553,7 +567,7 @@ function MonthCalendar({ openings, facilities, today, onPickDay }: {
           );
         })}
       </div>
-      <p className="mt-3 text-xs text-stone-500 dark:text-stone-400">막대 색은 시설, 테두리만 있는 막대는 추정입니다. 빨간 날짜는 일요일·공휴일입니다. 날짜를 누르면 자세히 봅니다.</p>
+      <p className="mt-3 text-xs text-stone-500 dark:text-stone-400">막대는 그날 열리는 예약(매일 열리는 곳 제외), 테두리만 있는 막대는 추정입니다. 빨간 날짜는 일요일·공휴일입니다. 날짜를 누르면 자세히 봅니다.</p>
       {!holidayDataCovers(`${month}-01`) && (
         <p className="mt-1 text-xs text-amber-700 dark:text-amber-400">{HOLIDAY_DATA_UNTIL + 1}년 공휴일 정보가 아직 없어 공휴일을 표시하지 않습니다.</p>
       )}
@@ -610,7 +624,7 @@ function DaySheet({ day, onClose, openings, windows, facilities, now }: {
         <h3 className="mt-6 mb-2 text-sm font-semibold text-stone-500 dark:text-stone-400">이 날 치려면</h3>
         <ul className="space-y-2">
           {sorted.map((w, i) => (
-            <WindowRow key={`${w.facility}-${i}`} window={w} facility={facilities.get(w.facility)} now={now} />
+            <WindowRow key={`${w.facility}-${i}`} window={w} facility={facilities.get(w.facility)} now={now} today={kstDateKey(now)} />
           ))}
         </ul>
     </Sheet>
@@ -801,7 +815,7 @@ function LinkButton({ href, label, subtle }: { href: string; label: string; subt
       target="_blank"
       rel="noreferrer"
       aria-label={label}
-      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
+      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition active:scale-90 ${
         subtle ? "text-stone-400 hover:bg-stone-100 hover:text-stone-900 dark:hover:bg-stone-800 dark:hover:text-stone-100" : "bg-stone-900 text-white hover:bg-stone-700 dark:bg-stone-100 dark:text-stone-900"
       }`}
     >
@@ -822,4 +836,107 @@ function IconButton({ label, onClick, children }: { label: string; onClick: () =
 function dateTitle(day: string): string {
   const names = holidayNames(day);
   return names ? `${fmtDate(day)} · ${names.join(", ")}` : fmtDate(day);
+}
+
+/* ------------------------------------------------------------------ 매일 열리는 곳 */
+
+interface DailyItem {
+  facility: Facility;
+  hour: number;
+  daysBefore: number;
+  url?: string;
+}
+
+/** 매일 열리는 오픈인지. 공고의 롤링 규칙(마루)이나 시설의 롤링 규칙(올림픽·성남) */
+function isDaily(o: Opening, facilities: Map<string, Facility>): boolean {
+  return o.kind === "rolling" || !!facilities.get(o.facility)?.rolling;
+}
+
+function dailyFacilities(schedule: Schedule): DailyItem[] {
+  const items: DailyItem[] = [];
+  for (const f of schedule.facilities) {
+    const notices = schedule.notices.filter((n) => n.facility === f.label && n.rolling);
+    const rolling = f.rolling ?? notices[0]?.rolling;
+    if (!rolling) continue;
+    const url = f.links.length === 1 ? f.links[0].url : undefined;
+    items.push({ facility: f, hour: rolling.hour, daysBefore: rolling.daysBefore, url });
+  }
+  return items.sort((a, b) => a.hour - b.hour);
+}
+
+function DailyStrip({ items }: { items: DailyItem[] }) {
+  return (
+    <section aria-label="매일 열리는 곳" className="rounded-3xl bg-white px-4 py-3.5 ring-1 ring-stone-200/70 sm:px-5 dark:bg-stone-900 dark:ring-stone-800">
+      <div className="flex items-baseline justify-between gap-2">
+        <h2 className="text-sm font-bold tracking-tight">매일 열리는 곳</h2>
+        <span className="text-xs text-stone-500 dark:text-stone-400">날짜를 누르면 보여요</span>
+      </div>
+      <div className="no-scrollbar -mx-4 mt-2.5 flex gap-2 overflow-x-auto px-4 sm:-mx-5 sm:px-5">
+        {items.map((d) => {
+          const body = (
+            <>
+              <Dot facility={d.facility} small />
+              <span className="font-semibold">{d.facility.short ?? d.facility.label}</span>
+              <span className="font-bold tabular-nums">{String(d.hour).padStart(2, "0")}:00</span>
+              <span className="text-stone-500 dark:text-stone-400">· {d.daysBefore}일 뒤</span>
+            </>
+          );
+          const style = "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-stone-100 px-3.5 text-sm dark:bg-stone-800";
+          return d.url ? (
+            <a key={d.facility.label} href={d.url} target="_blank" rel="noreferrer" aria-label={`${d.facility.label} 매일 ${d.hour}시, ${d.daysBefore}일 뒤 하루치. 예약 사이트`} className={`${style} transition hover:bg-stone-200 active:scale-95 dark:hover:bg-stone-700`}>
+              {body}
+              <ArrowIcon />
+            </a>
+          ) : (
+            <span key={d.facility.label} className={style}>
+              {body}
+            </span>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ D-day, 경고 */
+
+/** 오픈일까지 남은 날. 오늘이면 D-DAY */
+function DDay({ opensAt, today, onDark, fixed }: { opensAt: number; today: string; onDark?: boolean; fixed?: boolean }) {
+  const days = Math.round((Date.parse(kstDateKey(opensAt)) - Date.parse(today)) / DAY);
+  const label = days <= 0 ? "D-DAY" : `D-${days}`;
+  const hot = days <= 1;
+  const tone = onDark
+    ? hot ? "bg-lime-300 text-stone-900" : "bg-white/10 text-stone-100"
+    : hot ? "bg-lime-300 text-stone-900" : "bg-stone-900/[0.06] text-stone-700 dark:bg-white/10 dark:text-stone-200"; // prettier-ignore
+  return (
+    <span className={`inline-flex shrink-0 items-center justify-center rounded-full px-2 py-0.5 text-xs font-bold tabular-nums ${fixed ? "w-[3.75rem]" : ""} ${tone}`}>
+      {label}
+    </span>
+  );
+}
+
+function Warnings({ warnings }: { warnings: string[] }) {
+  return (
+    <details className="group mb-4 rounded-2xl bg-amber-50 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
+      <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-2.5">
+        <span aria-hidden>⚠</span>
+        <span className="flex-1 font-medium">일부 정보를 불러오지 못했어요</span>
+        <span className="text-xs opacity-70 group-open:hidden">자세히</span>
+        <span className="hidden text-xs opacity-70 group-open:inline">접기</span>
+      </summary>
+      <ul className="space-y-1 px-4 pb-3 text-xs leading-relaxed opacity-90">
+        {warnings.map((w) => (
+          <li key={w}>· {w}</li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+function ChevronIcon({ up }: { up?: boolean }) {
+  return (
+    <svg aria-hidden viewBox="0 0 16 16" className={`h-4 w-4 transition-transform ${up ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="m4 6 4 4 4-4" />
+    </svg>
+  );
 }
