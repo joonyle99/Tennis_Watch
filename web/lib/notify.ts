@@ -18,11 +18,13 @@ function useRange(o: Opening): string {
  * now가 속한 날(KST)에 열리는 예약을 모아 텔레그램 HTML 메시지로 만든다. 없으면 null.
  * 매일 0시 무렵에 불린다. 보내는 시각에 이미 지난 오픈(예: 0시 정각)에는 "이미 열림"을 붙인다.
  */
-export function todayMessage(schedule: Schedule, now: number, siteUrl?: string): string | null {
+export function todayMessage(schedule: Schedule, now: number, options: { siteUrl?: string; only?: string[] } = {}): string | null {
+  const { siteUrl, only } = options;
   const today = kstDateKey(now);
   const from = kstToMs(today);
   const to = kstToMs(addDays(today, 1));
-  const openings = schedule.openings.filter((o) => o.opensAt >= from && o.opensAt < to);
+  const wanted = only ? notifyLabels(schedule, only) : null;
+  const openings = schedule.openings.filter((o) => o.opensAt >= from && o.opensAt < to && (!wanted || wanted.has(o.facility)));
   if (openings.length === 0) return null;
 
   const lines = [`🎾 <b>오늘 ${fmtShortDate(today)} 예약 오픈</b>`, ""];
@@ -35,6 +37,12 @@ export function todayMessage(schedule: Schedule, now: number, siteUrl?: string):
   if (openings.some((o) => o.kind === "inferred")) lines.push("", "(추정)은 지난 공고로 짐작한 시각입니다.");
   if (siteUrl) lines.push("", `<a href="${escapeHtml(siteUrl)}">Tennis Watch에서 보기</a>`);
   return lines.join("\n");
+}
+
+/** 알림 받을 시설의 이름(short 또는 label)을 시설 label로 바꾼다. */
+export function notifyLabels(schedule: Schedule, names: string[]): Set<string> {
+  const keys = new Set(names.map((n) => n.trim()).filter(Boolean));
+  return new Set(schedule.facilities.filter((f) => keys.has(f.label) || (f.short && keys.has(f.short))).map((f) => f.label));
 }
 
 /** 텔레그램으로 보낸다. 오류 메시지에 토큰이 들어가지 않게 한다. */

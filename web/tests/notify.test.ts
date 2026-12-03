@@ -44,3 +44,33 @@ describe("todayMessage", () => {
     expect(text).not.toContain("이미 열림");
   });
 });
+
+describe("알림 시설 고르기", () => {
+  const s: Schedule = {
+    ...schedule([
+      opening("동부도로사업소", kstToMs("2026-12-03", 0), "inferred", "2026-12-16", "2026-12-31"),
+      opening("마루공원", kstToMs("2026-12-03", 14), "rolling", "2026-12-17", "2026-12-17"),
+      opening("올림픽테니스장", kstToMs("2026-12-03", 9), "rule", "2026-12-09", "2026-12-09"),
+    ]),
+    facilities: [
+      { label: "마루공원", short: "마루", place: "마루공원", rules: [], ruleKind: "inferred", links: [] },
+      { label: "동부도로사업소", short: "동부", place: "동부도로사업소", rules: [], ruleKind: "inferred", links: [] },
+      { label: "올림픽테니스장", short: "올림픽", place: null, rules: [], ruleKind: "rule", links: [] },
+    ],
+  };
+
+  it("고른 시설만 보낸다", () => {
+    const text = todayMessage(s, NOW, { only: ["동부", "송파"] })!;
+    expect(text).toContain("동부도로사업소");
+    expect(text).not.toContain("마루");
+    expect(text).not.toContain("올림픽");
+  });
+
+  it("고른 시설이 오늘 열리지 않으면 null", () => {
+    expect(todayMessage(s, NOW, { only: ["송파"] })).toBeNull();
+  });
+
+  it("전체 이름과 공백도 받는다", () => {
+    expect(todayMessage(s, NOW, { only: [" 올림픽테니스장 "] })).toContain("올림픽테니스장");
+  });
+});
