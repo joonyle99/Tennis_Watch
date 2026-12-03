@@ -95,22 +95,22 @@ export function parseOpenApi(text: string): Notice[] {
   if (body.startsWith("<")) {
     const code = body.match(/<CODE>([^<]+)<\/CODE>/)?.[1];
     if (code === "INFO-200") return [];
-    throw new SiteError(code === "INFO-100" ? "Open API 인증키가 유효하지 않습니다 (INFO-100)" : `Open API 오류 ${code ?? "알 수 없음"}`);
+    throw new SiteError(code === "INFO-100" ? "Open API 인증키가 유효하지 않음 (INFO-100)" : `Open API 오류 ${code ?? "알 수 없음"}`);
   }
   let payload: Record<string, unknown>;
   try {
     payload = JSON.parse(body);
   } catch {
-    throw new SiteError("Open API 응답이 JSON이 아닙니다");
+    throw new SiteError("Open API 응답이 JSON이 아님");
   }
   const service = payload[OPENAPI_SERVICE] as { RESULT?: { CODE?: string }; row?: Record<string, unknown>[] } | undefined;
   const code = service?.RESULT?.CODE ?? (payload.RESULT as { CODE?: string } | undefined)?.CODE;
   if (code === "INFO-200") return [];
-  if (!service || code !== "INFO-000") throw new SiteError(`Open API 오류 ${code ?? "응답 형식이 다릅니다"}`);
+  if (!service || code !== "INFO-000") throw new SiteError(`Open API 오류 ${code ?? "응답 형식이 다름"}`);
 
   return (service.row ?? []).map((row) => {
     const id = clean(row.SVCID);
-    if (!id) throw new SiteError("Open API 행에 SVCID가 없습니다");
+    if (!id) throw new SiteError("Open API 행에 SVCID 없음");
     const rawStatus = clean(row.SVCSTATNM);
     return {
       id,
@@ -141,7 +141,7 @@ export function parseListHtml(html: string): { notices: Notice[]; total: number;
     const a = $(el);
     const id = a.attr("onclick")?.match(/fnDetailPage\('([^']+)'/)?.[1];
     const title = clean(a.find(".tit1").text());
-    if (!id || !title) throw new SiteError("목록 항목의 구조가 예상과 다릅니다");
+    if (!id || !title) throw new SiteError("목록 항목의 구조가 달라짐");
 
     let place = clean(a.find(".ib_attr .sch-rslt").first().text());
     let area: string | null = null;
@@ -160,7 +160,7 @@ export function parseListHtml(html: string): { notices: Notice[]; total: number;
       receptionStart: null, receptionEnd: null, useStart, useEnd, url: noticeUrl(id),
     }); // prettier-ignore
   });
-  if (total > 0 && notices.length === 0) throw new SiteError("총 건수는 있는데 목록 항목을 찾지 못했습니다");
+  if (total > 0 && notices.length === 0) throw new SiteError("총 건수는 있는데 목록 항목을 찾지 못함");
 
   const pages = [...($(".paging").html() ?? "").matchAll(/fnGoPage\('(\d+)'\)/g)].map((m) => Number(m[1]));
   return { notices, total, lastPage: Math.max(1, ...pages) };
@@ -173,7 +173,7 @@ export function parseDetailHtml(html: string, id: string): NoticeDetail {
   // 2026년 11월 개편 전에는 .dt_top_box 안에 제목(.tit)과 상태가 있었고, 개편 후에는 .reserve_title로 옮겨졌다.
   // 정보 목록(.dt_top_list)과 숨은 입력값(#aform)은 두 구조에 모두 있다.
   const list = $(".dt_top_list").first();
-  if (!list.length) throw new SiteError("상세 페이지 구조가 예상과 다릅니다");
+  if (!list.length) throw new SiteError("상세 페이지 구조가 달라짐");
 
   const rows: Record<string, string> = {};
   list.find("li").each((_, el) => {
@@ -187,11 +187,11 @@ export function parseDetailHtml(html: string, id: string): NoticeDetail {
   $("#aform input[name]").each((_, el) => {
     form[$(el).attr("name")!] = $(el).attr("value") ?? "";
   });
-  if (form.rsv_svc_id && form.rsv_svc_id !== id) throw new SiteError(`요청한 공고(${id})와 다른 공고의 페이지입니다`);
+  if (form.rsv_svc_id && form.rsv_svc_id !== id) throw new SiteError(`요청한 공고(${id})와 다른 공고의 페이지`);
 
   const reception = rows["접수기간"]?.match(/(\d{4}\.\d{2}\.\d{2} \d{2}:\d{2})\s*~\s*(\d{4}\.\d{2}\.\d{2} \d{2}:\d{2})/);
   const use = rows["이용기간"]?.match(/(\d{4}\.\d{2}\.\d{2})\s*~\s*(\d{4}\.\d{2}\.\d{2})/);
-  if (!reception || !use) throw new SiteError("상세 페이지에서 접수기간 또는 이용기간을 찾지 못했습니다");
+  if (!reception || !use) throw new SiteError("상세 페이지에서 접수기간 또는 이용기간을 찾지 못함");
 
   const rawStatus = clean($(".reserve_title .common-badge").first().text()) ?? clean($(".dt_top_box .bd_label[class*=status]").first().text());
   return {

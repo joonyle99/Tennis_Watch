@@ -26,9 +26,10 @@ describe("todayMessage", () => {
       NOW,
     )!;
     expect(text).toContain("오늘 12/3(목) 예약 오픈");
-    expect(text).toContain("• <b>00:00</b> 동부도로사업소 — 12/16(수)~12/31(목) (예상) · 이미 열림");
-    expect(text).toContain('• <b>14:00</b> <a href="https://x/a?b=1&amp;c=2">마루공원</a> — 12/17(목)\n');
+    expect(text).toContain("• <b>00:00</b> 동부도로사업소 — 12/16(수)~12/31(목) · 이미 열림");
+    expect(text).toContain('• <b>14:00</b> <a href="https://x/a?b=1&amp;c=2">마루공원</a> — 12/17(목)');
     expect(text).not.toContain("— 12/16(수)\n");
+    expect(text).not.toContain("예상");
     expect(text).not.toContain("송파");
     expect(text.indexOf("동부")).toBeLessThan(text.indexOf("마루"));
   });

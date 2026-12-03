@@ -11,12 +11,12 @@ import { NOTIFY_FACILITIES } from "@/watch.config";
 export async function GET(request: Request) {
   await connection();
   const secret = process.env.CRON_SECRET;
-  if (!secret) return json({ error: "CRON_SECRET이 설정되지 않았습니다" }, 500);
+  if (!secret) return json({ error: "CRON_SECRET이 설정되지 않음" }, 500);
   if (request.headers.get("authorization") !== `Bearer ${secret}`) return json({ error: "권한 없음" }, 401);
 
   const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
   const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
-  if (!token || !chatId) return json({ error: "TELEGRAM_BOT_TOKEN 또는 TELEGRAM_CHAT_ID가 없습니다" }, 500);
+  if (!token || !chatId) return json({ error: "TELEGRAM_BOT_TOKEN 또는 TELEGRAM_CHAT_ID 없음" }, 500);
 
   try {
     const now = Date.now();

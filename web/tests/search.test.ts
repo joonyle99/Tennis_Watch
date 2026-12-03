@@ -76,15 +76,15 @@ describe("예약 사이트 검색 경로", () => {
     stubSite([listPage([], 0, 1), listPage([], 0, 1), listPage([], 0, 1), listPage([], 0, 1)]);
     const schedule = await fetchSchedule(Date.UTC(2026, 10, 29));
 
-    expect(schedule.warnings).toContain('"마루공원" 검색 결과가 없습니다. watch.config.ts의 searchText를 확인하세요.');
-    expect(schedule.warnings).toContain("마루공원의 공고를 찾지 못했습니다. watch.config.ts의 장소명을 확인하세요.");
+    expect(schedule.warnings).toContain('"마루공원" 검색 결과 없음 · watch.config.ts의 searchText 확인 필요');
+    expect(schedule.warnings).toContain("마루공원의 공고를 찾지 못함 · watch.config.ts의 장소명 확인 필요");
   });
 
   it("끝까지 모자라면 경고를 남긴다", async () => {
     stubSite([listPage(["M1"], 2, 2), listPage(["M1"], 2, 2), listPage(["M1"], 2, 2), listPage(["M1"], 2, 2)]);
     const schedule = await fetchSchedule(Date.UTC(2026, 10, 29));
 
-    expect(schedule.warnings).toContain('"마루공원" 검색 결과 2건 중 1건만 받았습니다. 일부 공고가 빠졌을 수 있습니다.');
+    expect(schedule.warnings).toContain('"마루공원" 검색 결과 2건 중 1건만 받음 · 일부 공고가 빠졌을 수 있음');
   });
 
   it("Open API가 실패하면 검색 경로로 넘어가고 그 사실을 알린다", async () => {
@@ -93,7 +93,7 @@ describe("예약 사이트 검색 경로", () => {
     const schedule = await fetchSchedule(Date.UTC(2026, 10, 29));
 
     expect(schedule.source).toBe("html");
-    expect(schedule.warnings[0]).toMatch(/Open API를 쓰지 못해.*INFO-100/);
+    expect(schedule.warnings[0]).toMatch(/Open API 대신 예약 사이트 목록 사용.*INFO-100/);
     expect(JSON.stringify(schedule)).not.toContain("secret-key");
   });
 });
@@ -105,6 +105,6 @@ describe("장소명이 맞지 않을 때", () => {
     vi.stubGlobal("fetch", async () => new Response(JSON.stringify({ ListPublicReservationSport: { RESULT: { CODE: "INFO-000" }, row: [row] } })));
     const schedule = await fetchSchedule(Date.UTC(2026, 10, 29));
     expect(schedule.source).toBe("openapi");
-    expect(schedule.warnings).toContain("마루공원의 공고를 찾지 못했습니다. watch.config.ts의 장소명을 확인하세요. 비슷한 장소명: 마루공원 테니스장");
+    expect(schedule.warnings).toContain("마루공원의 공고를 찾지 못함 · watch.config.ts의 장소명 확인 필요 비슷한 장소명: 마루공원 테니스장");
   });
 });

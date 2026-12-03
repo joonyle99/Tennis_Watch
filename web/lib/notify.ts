@@ -2,7 +2,6 @@
 import type { Opening, Schedule } from "./schedule";
 import { addDays, fmtShortDate, kstDateKey, kstHourMinute, kstToMs } from "./time";
 
-const KIND_NOTE: Record<Opening["kind"], string> = { notice: "", rolling: "", rule: "", inferred: " (예상)" };
 
 function escapeHtml(text: string): string {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -32,9 +31,8 @@ export function todayMessage(schedule: Schedule, now: number, options: { siteUrl
     const range = useRange(o);
     const link = o.targets[0]?.url;
     const name = link ? `<a href="${escapeHtml(link)}">${escapeHtml(o.facility)}</a>` : escapeHtml(o.facility);
-    lines.push(`• <b>${kstHourMinute(o.opensAt)}</b> ${name}${range ? ` — ${range}` : ""}${KIND_NOTE[o.kind]}${o.opensAt <= now ? " · 이미 열림" : ""}`);
+    lines.push(`• <b>${kstHourMinute(o.opensAt)}</b> ${name}${range ? ` — ${range}` : ""}${o.opensAt <= now ? " · 이미 열림" : ""}`);
   }
-  if (openings.some((o) => o.kind === "inferred")) lines.push("", "(예상): 지난 공고를 보고 짐작한 날짜");
   if (siteUrl) lines.push("", `<a href="${escapeHtml(siteUrl)}">Tennis Watch에서 보기</a>`);
   return lines.join("\n");
 }

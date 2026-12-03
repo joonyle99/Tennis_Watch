@@ -30,7 +30,7 @@ async function get(url: string, revalidate: number): Promise<string> {
     }
   }
   if ((response.headers.get("location") ?? "").includes("/management/ipRedirect.do")) {
-    throw new SiteError("사이트가 비정상 접근으로 판단해 차단했습니다");
+    throw new SiteError("사이트가 비정상 접근으로 판단해 차단함");
   }
   if (response.status !== 200) throw new SiteError(`HTTP ${response.status}`);
   return response.text();
@@ -56,7 +56,7 @@ async function searchFromHtml(text: string, warnings: string[]): Promise<Notice[
       if (notices !== null) return notices;
     }
   }
-  warnings.push(`"${text}" 검색 결과가 없습니다. watch.config.ts의 searchText를 확인하세요.`);
+  warnings.push(`"${text}" 검색 결과 없음 · watch.config.ts의 searchText 확인 필요`);
   return [];
 }
 
@@ -80,7 +80,7 @@ async function searchPages(text: string, order: string | null, warnings: string[
     if (total === 0) return null;
     if (found.size >= total) break;
   }
-  if (found.size < total) warnings.push(`"${text}" 검색 결과 ${total}건 중 ${found.size}건만 받았습니다. 일부 공고가 빠졌을 수 있습니다.`);
+  if (found.size < total) warnings.push(`"${text}" 검색 결과 ${total}건 중 ${found.size}건만 받음 · 일부 공고가 빠졌을 수 있음`);
   return [...found.values()];
 }
 
@@ -95,7 +95,7 @@ export async function fetchSchedule(now: number): Promise<Schedule> {
     try {
       list = await listFromOpenApi(key);
     } catch (error) {
-      warnings.push(`Open API를 쓰지 못해 예약 사이트 목록으로 대신했습니다: ${(error as Error).message}`);
+      warnings.push(`Open API 대신 예약 사이트 목록 사용: ${(error as Error).message}`);
     }
   }
   if (list === null) {
@@ -105,14 +105,14 @@ export async function fetchSchedule(now: number): Promise<Schedule> {
   }
 
   const targets = list.filter((n) => n.place && watched.has(n.place));
-  if (source === "openapi" && list.length >= 1000) warnings.push("Open API 결과가 1000건 한도에 닿아 일부 공고가 빠졌을 수 있습니다.");
+  if (source === "openapi" && list.length >= 1000) warnings.push("Open API 결과가 1000건 한도에 닿아 일부 공고가 빠졌을 수 있음");
   for (const place of WATCHED_PLACES) {
     if (targets.some((n) => n.place === place.place)) continue;
     // 장소명이 바뀌었을 때 고치기 쉽도록, 검색어가 제목이나 장소명에 든 공고의 장소명을 함께 알려 준다.
     const word = place.searchText ?? place.place;
     const similar = [...new Set(list.filter((n) => n.place?.includes(word) || n.title.includes(word)).map((n) => n.place ?? "(장소명 없음)"))].slice(0, 3);
     warnings.push(
-      `${place.label}의 공고를 찾지 못했습니다. watch.config.ts의 장소명을 확인하세요.` + (similar.length ? ` 비슷한 장소명: ${similar.join(", ")}` : ""),
+      `${place.label}의 공고를 찾지 못함 · watch.config.ts의 장소명 확인 필요` + (similar.length ? ` 비슷한 장소명: ${similar.join(", ")}` : ""),
     );
   }
 
@@ -123,7 +123,7 @@ export async function fetchSchedule(now: number): Promise<Schedule> {
       details.set(notice.id, parseDetailHtml(await get(`${SITE_BASE}${DETAIL_PATH}?rsv_svc_id=${notice.id}`, DETAIL_TTL), notice.id));
     } catch (error) {
       if (error instanceof SiteError && error.message.includes("차단")) throw error;
-      warnings.push(`${notice.title}: 상세 정보를 가져오지 못했습니다 (${(error as Error).message})`);
+      warnings.push(`${notice.title}: 상세 정보를 가져오지 못함 (${(error as Error).message})`);
     }
   }
 

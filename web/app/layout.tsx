@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Tennis Watch",
-  description: "테니스 코트 예약이 언제 열리는지 달력으로 봅니다",
+  description: "테니스 코트 예약이 언제 열리는지 달력으로 확인",
   appleWebApp: { capable: true, title: "Tennis Watch", statusBarStyle: "default" },
 };
 
