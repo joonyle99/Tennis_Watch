@@ -1,0 +1,6219 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+	<head>
+		
+
+		
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0">
+<meta name="description" content="한번에 쉽게 간편하게 서울특별시 공공서비스예약">
+<meta name="color-scheme" content="only light">
+<meta property="og:title" content="서울특별시 공공서비스예약">
+<meta property="og:description" content="한번에 쉽게 간편하게 서울특별시 공공서비스예약">
+<meta property="og:type" content="website">
+<meta property="Keywords" content="yeyak, seoul yeyak, 서울공공서비스예약, 서울시공공서비스예약, 서울 공공서비스예약, 서울시 공공서비스예약, 공공서비스예약, 서울시 공공서비스예약 시스템, 서울시 서비스 예약, 서울 예약">
+<meta property="og:url" content="https://yeyak.seoul.go.kr/web/main.do">
+
+<link rel="icon" type="image/png" href="/common/images/seoul_favicon-32.png">
+<link rel="apple-touch-icon" href="/common/images/seoul_favicon-114.png">
+<link rel="stylesheet" href="/common/css/reset.css">
+<link rel="stylesheet" href="/common/css/slick.css">
+<link rel="stylesheet" href="/common/css/theme.css">
+<link rel="stylesheet" href="/common/css/font.css">
+<link rel="stylesheet" href="/common/css/default.css">
+<link rel="stylesheet" href="/assets/css/ui/calendar.css;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F" />
+        
+<link rel="stylesheet" href="/assets/css/ui/button.css;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F" />
+        
+<link rel="stylesheet" href="/assets/css/ui/badge.css;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F" />
+        
+<link rel="stylesheet" href="/assets/css/ui/select.css;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F" />
+        
+<link rel="stylesheet" href="/assets/css/ui/card.css;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F" />
+        
+<link rel="stylesheet" href="/assets/css/ui/image.css;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F" />
+        
+<link rel="stylesheet" href="/assets/css/ui/slider.css;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F" />
+        
+<link rel="stylesheet" href="/assets/css/ui/textarea.css;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F" />
+        
+<link rel="stylesheet" href="/assets/css/ui/tab.css;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F" />
+        
+<link rel="stylesheet" href="/assets/css/ui/accordion.css;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F" />
+        
+<link rel="stylesheet" href="/assets/css/ui/datepicker.css;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F" />
+        
+<link rel="stylesheet" href="/assets/css/ui/modal.css;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F" />
+        
+<link rel="stylesheet" href="/assets/css/ui/dropdown.css;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F" />
+        
+<link rel="stylesheet" href="/assets/css/ui/carousel.css;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F" />
+        
+<link rel="stylesheet" href="/assets/css/ui/components.css;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F" />
+        
+<link rel="stylesheet" href="/webjars/jquery-ui/1.12.1/jquery-ui.css" />
+
+
+    <script type="text/javascript" src="https://www.seoul.go.kr/seoulgnb/gnb.js"></script>
+
+<script type="text/javascript" src="/webjars/jquery/3.4.1/jquery.min.js"></script>
+<script type="text/javascript" src="/webjars/jquery-ui/1.12.1/jquery-ui.js"></script>
+<script type="text/javascript" src="/webjars/momentjs/2.10.3/min/moment-with-locales.min.js"></script>
+<script src="/common/js/slick.js"></script>
+<script src="/common/js/publish.js?v=20261028"></script>
+<script src="/common/js/common.js"></script>
+<script src="/assets/js/ui/modal.js;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F"></script>
+        
+<script src="/assets/js/ui/dropdown.js;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F"></script>
+        
+<script src="/assets/js/ui/carousel.js;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F"></script>
+        
+<script src="/assets/js/ui/components.js;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F"></script>
+        
+<script src="/assets/js/ui/datepicker.js;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F" defer="defer"></script>
+        
+
+<script src="/common/js/dynapath/dp.helper.js"></script>
+<script src="/dynaPath.jsp"></script>
+<!-- 20250320 dynapath 적용 -->
+<script>
+	var dpCnf = {
+		d: function() { return "/management/ipRedirect.do?threatGb=DNP_D&threatTt=비정상 접근으로 인한 차단 알림&threatCn=비정상 접근으로 파악되어 서비스가 제한되었습니다. 현재 탭을 닫고 다시 접속 바랍니다."; },
+		x: [
+            { u: "/web/reservation/selectListReservCalAjax.do" },
+			{ u: "/web/reservation/selectAllTimeCheckAjax.do" },
+			{ u: "/web/reservation/selectListReservCalUnitAjax.do" }
+		]
+	};
+</script>
+<!-- 20260423 dynapath 정상적인 요청에도 직접요청으로 차단되는 오류 수정 -->
+<title>서울특별시 공공서비스예약</title>
+
+<script type="text/javascript">
+	$(function(){
+	
+		var myCss = {
+			root: {},
+			holder: {maxWidth: '1180px'},
+			menu: {}
+		};
+		Yjs.Gnb.init('G108', 'seoul', myCss);
+		$('#seoul').show();
+	
+		// title 설정
+		var title = $('title').text();
+		// 1depth 메뉴 존재시
+		var $1dm = $('.lnb .container ul').children('li').eq(0);
+		if($1dm.length == 1){
+			// 메뉴존재시
+			if($1dm.children('a').length === 1){
+				title = $1dm.children('a').text() + ' | ' + title;
+			}
+			// 단순 콘텐츠시
+			else {
+				title = $1dm.children('span').text() + ' | ' + title;
+			}
+		}
+		// 2depth 메뉴 존재시
+		var $2dm = $('.lnb .container ul').children('li').eq(1);
+		if($2dm.length === 1){
+			title = $2dm.children('a').text() + ' | ' + title;
+		}
+		$('title').text(title);
+		// meta 태그 셋팅
+		// 서비스 상세 화면인경우(.dt_top_box .tit 값 존재)
+		if($('.dt_top_box .tit').length > 0){
+			// 서비스명 셋팅
+			$('meta[property=og\\:title]').attr('content', $('.dt_top_box .tit').text().replace(/"/gi, ''));
+			// 서비스 URL 셋팅
+			var url = location.href.split('?')[0] + '?rsv_svc_id=' + $('[name=rsv_svc_id]').val();
+			$('meta[property=og\\:url]').attr('content', url);
+		}
+	});
+</script>
+
+	</head>
+	<body class="ko">
+
+		<div id="wrapper">
+			
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript">
+
+//<![CDATA[
+	$(function(){
+
+		// 언어 변경
+		$('.language a').click(function(e){
+			e.preventDefault();
+			location.href = '/web/chagneLang.do?locale=' + $(this).data('lang');
+		});
+		function setLanguageMenu($language, expanded){
+			$language.toggleClass('active', expanded);
+			$language.find('.lang_tit').attr('aria-expanded', String(expanded));
+			$language.find('ul').attr('aria-hidden', String(!expanded));
+		}
+		$('.language .lang_tit').on('click', function(){
+			var $language = $(this).closest('.language');
+			setLanguageMenu($language, $(this).attr('aria-expanded') !== 'true');
+		}).on('keydown', function(e){
+			if(e.key === 'ArrowDown' || e.keyCode === 40){
+				e.preventDefault();
+				var $language = $(this).closest('.language');
+				setLanguageMenu($language, true);
+				$language.find('a').first().focus();
+			}
+		});
+		$('.language').on('keydown', function(e){
+			var $links = $(this).find('a');
+			var index = $links.index(document.activeElement);
+			if(e.key === 'Escape' || e.keyCode === 27){
+				e.preventDefault();
+				setLanguageMenu($(this), false);
+				$(this).find('.lang_tit').focus();
+			}else if(index >= 0 && (e.key === 'ArrowDown' || e.keyCode === 40 || e.key === 'ArrowUp' || e.keyCode === 38)){
+				e.preventDefault();
+				$links.eq((index + (e.key === 'ArrowUp' || e.keyCode === 38 ? -1 : 1) + $links.length) % $links.length).focus();
+			}
+		}).on('focusout', function(){
+			var language = this;
+			setTimeout(function(){
+				if(!$.contains(language, document.activeElement)){
+					setLanguageMenu($(language), false);
+				}
+			}, 0);
+		});
+
+		$('.t_close, #btn_sibanner_close').click(function(e){
+			e.stopPropagation();
+		});
+
+		$('.top_banner').click(function(e){
+			location.href = '';
+		});
+
+		// 검색어 없는 경우 enter 막음
+		$('[name=h_search1]').on({
+			'keyup' : function(e){
+				if(e.which == 13){
+					fnTotSearch();
+				}
+			},
+			'keydown' : function(e){
+				if(e.which == 13){
+					e.preventDefault();
+				}
+			},
+		});
+	});
+
+	//탑배너 - 오늘 하루 보지 않기
+	function fnHide(){
+		if($("#notoday1").is(":checked") === true){
+			fnSetCookie("todayCookie","done");
+			$(".top_banner").hide();
+		}else{
+			$(".top_banner").hide();
+		}
+	}
+
+	function fnSetCookie(nm,val){
+		var todayDate = new Date();
+		todayDate.setDate(todayDate.getDate()+1);
+		document.cookie = nm + "=" +escape(val)+"; path=/; expires="+todayDate.toGMTString() + ";";
+	}
+
+
+	//헤더 통합검색
+	function fnTotSearch(){
+		if($('[name=h_search1]').val().trim() != ""){
+				fnSaveSchList($('[name=h_search1]').val());		//내가 찾은 검색어 저장
+				$("#search").attr({action:"/web/search/selectPageListTotalSearch.do", method:'post'}).submit();
+		}else{
+			alert("검색어를 입력해주세요.");
+			return;
+		}
+	}
+
+	function fnSaveSchList(val){
+		//내가 찾은 검색어가 10개 이상일 경우 가장 오래된 검색어를 지운다.
+		var valData = localStorage.getItem("s_txt");
+		var valDataArray;
+		var addStr = "";
+
+		if(valData != null && valData !="null"){
+			valDataArray = valData.split("^");
+			if(valDataArray.indexOf(val)>=0){
+				var strArr = valData.split('^').reverse();
+				var index = strArr.indexOf(val);
+
+				strArr.splice(index,1);
+				strArr = strArr.reverse();
+				strArr = strArr.join("^");
+				localStorage.setItem("s_txt", strArr);
+
+				valDataArray = strArr.split("^");
+				valData = localStorage.getItem("s_txt");
+			}
+
+			addStr = "";
+			if(valDataArray.length < 10){
+				for(i = 0; i < valDataArray.length; i++){
+					if(i > 0){
+						addStr += "^";
+					}
+					addStr += valDataArray[i];
+				}
+				addStr += "^"+val;
+			}
+			else{
+				for(i = 1; i < 10; i++){
+					if(i > 1){
+						addStr += "^";
+					}
+					addStr += valDataArray[i];
+				}
+				addStr += "^"+val;
+			}
+			localStorage.setItem("s_txt", addStr);
+		}
+		else{
+			valData = val;
+			localStorage.setItem("s_txt", val);
+		}
+	}
+
+	function fnLogout(){
+		$('#search').attr({action:"/web/logout.do", method:'post'}).submit();
+	}
+//]]>
+</script>
+
+<div class="page_load" style="display:none;">
+	<div class="img"><img src="/common/img/loading.gif" alt="페이지 로딩중"></div>
+</div>
+
+<dl class="skip_navi">
+	<dt class="hide"><strong>바로가기 메뉴</strong></dt>
+	<dd><a href="#contents">본문 바로가기</a></dd>
+	<dd><a href="#gnb">주메뉴 바로가기</a></dd>
+</dl>
+
+
+
+
+<div id="seoul">&nbsp;</div>
+
+<header id="header">
+	<div class="container">
+	<span class="i-seoul-u">
+	<!-- 	<a href="//www.seoul.go.kr" target="_blank"> -->
+	<img src="/common/img/ko/iseoulu.png" alt="삶의질 특별시 서울"></span>
+		<a href="#" class="m_menu"><span class="hide">전체메뉴열기</span></a>
+		<h1 class="logo"><a href="/web/main.do"><span class="hide">서울특별시 공공서비스예약</span></a></h1>
+		<!--<a href="#" class="m_search"><span class="hide">검색창열기</span></a>--><!--클릭시 active cnrk-->
+		<div class="m_search_open">
+		 <!-- 201118 검색창 제거 -->
+			<div class="state">
+				
+				
+				<a href="/web/loginForm.do">로그인</a>
+				
+				<div class="language">
+					<button type="button" class="lang_tit" aria-expanded="false" aria-controls="language-list-desktop">KOR</button>
+					<ul id="language-list-desktop" aria-hidden="true">
+						<li class="kor  active "><a href="#" data-lang="ko" aria-current="true">KOR</a></li>
+						<li class="eng "><a href="#" data-lang="en">ENG</a></li>
+					</ul>
+				</div>
+			</div>
+			<div class="search_top">
+				<a href="#" class="m_search"><span class="hide search_top_txt">검색창 열기</span></a>
+				<form name="search" id="search" method="post" action="/web/search/selectPageListTotalSearch.do">
+					<fieldset>
+						<legend class="hide">통합검색</legend>
+						<div class="form_inp">
+							<input type="text" name="h_search1" maxlength="50" value="" title="통합 검색어 입력" placeholder="어떤 서비스를 찾고 계신가요?" style="ime-mode:active;">
+							<button type="button" onclick="fnTotSearch(); return false;"><span class="hide">검색</span></button>
+						</div>
+					</fieldset>
+				</form>
+			</div>
+		</div>
+	</div>
+<div class="m_menu_open">
+	<h2 class="m_logo"><span class="hide">서울특별시 공공서비스예약</span></h2>
+	<div class="state">
+		
+		
+		<a href="/web/loginForm.do">로그인</a>
+		
+		<div class="language">
+			<button type="button" class="lang_tit" aria-expanded="false" aria-controls="language-list-mobile">KOR</button>
+			<ul id="language-list-mobile" aria-hidden="true">
+				<li class="kor  active "><a href="#" data-lang="ko" aria-current="true">KOR</a></li>
+				<li class="eng "><a href="#" data-lang="en">ENG</a></li>
+			</ul>
+		</div>
+	</div>
+	
+	<ul class="m_quick ko m_quick_guest">
+	
+		<li class="btn_seoul_map" title="새 창으로 열기"><a href="#"><img src="/common/img/ko/quick_01.png" alt="시설 한눈에보기">시설 한 눈에 보기</a></li>
+	
+		<li><a href="http://pf.kakao.com/_xemMXj/chat" target="_blank"><img src="/common/img/ko/quick_02.png" alt="챗봇 서울톡">챗봇 서울톡</a></li>
+		<li><a href="/web/reservation/selectPageListReserveStatus.do"><img src="/common/img/ko/quick_03.png" alt="나의 예약내역">나의 예약내역</a></li>
+	
+		<li><a href="/web/cntnts/selectContents.do?cntnts_id=A1000004"><img src="/common/img/ko/quick_04.png" alt="이용 안내">이용 안내</a></li>
+	
+	
+		<li><a href="https://mail.relaycall.or.kr/user/main" target="_blank" title="새창열기"><img src="/common/img/ko/quick_05.png" alt="120 외국어 상담 바로가기">120 수어 상담 바로가기</a></li>
+	</ul>
+	<div  id="gnb" style="width:100%;">
+	<nav class="gnb">
+		<div class="ul-wrap">
+		  <ul>
+			
+			
+				
+				<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100"><span class="active">체육시설</span></a>
+					<div>
+						<h2>체육시설<span>다양한 체육시설 서비스를 제공합니다.</span></h2>
+						<ol>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T107" class="">축구장</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T109" class="">풋살장</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T106" class="">족구장</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T105" class="">야구장</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T108" class="active">테니스장</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T101" class="">농구장</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T103" class="">배구장</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T102" class="">다목적경기장</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T125" class="">운동장</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T126" class="">체육관</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T104" class="">배드민턴장</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T127" class="">탁구장</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T116" class="">교육시설</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T117" class="">수영장</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T115" class="">파크골프장</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T118" class="">피클볼장</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T129" class="">서울어울림체육센터</a></li>
+						
+						</ol>
+					</div>
+				</li>
+				
+			
+			
+				
+				<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T500"><span class="">공간시설</span></a>
+					<div>
+						<h2>공간시설<span>다양한 공간시설 서비스를 제공합니다.</span></h2>
+						<ol>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T500&dCode=T502" class="">캠핑장</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T500&dCode=T506" class="">다목적실</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T500&dCode=T505" class="">강의실</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T500&dCode=T509" class="">회의실</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T500&dCode=T504" class="">강당</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T500&dCode=T508" class="">주민공유공간</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T500&dCode=T511" class="">공연장</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T500&dCode=T501" class="">녹화장소</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T500&dCode=T507" class="">전시실</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T500&dCode=T513" class="">광장</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T500&dCode=T514" class="">청년공간</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T500&dCode=T510" class="">민원 등 기타</a></li>
+						
+						</ol>
+					</div>
+				</li>
+				
+			
+			
+				
+				<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T200"><span class="">문화체험</span></a>
+					<div>
+						<h2>문화체험<span>다양한 문화체험 서비스를 제공합니다.</span></h2>
+						<ol>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T200&dCode=T205" class="">교육체험</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T200&dCode=T206" class="">농장체험</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T200&dCode=T204" class="">문화행사</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T200&dCode=T203" class="">전시/관람</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T200&dCode=T202" class="">단체봉사</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T200&dCode=T207" class="">공원탐방</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T200&dCode=T208" class="">서울형키즈카페</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T200&dCode=T209" class="">산림여가</a></li>
+						
+						</ol>
+					</div>
+				</li>
+				
+			
+			
+				
+				<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T000"><span class="">교육강좌</span></a>
+					<div>
+						<h2>교육강좌<span>다양한 교육강좌 서비스를 제공합니다.</span></h2>
+						<ol>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T000&dCode=T014" class="">스포츠</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T000&dCode=T025" class="">공예/취미</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T000&dCode=T021" class="">자연/과학</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T000&dCode=T019" class="">역사</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T000&dCode=T015" class="">교양/어학</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T000&dCode=T017" class="">미술제작</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T000&dCode=T016" class="">교육도구</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T000&dCode=T023" class="">정보통신</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T000&dCode=T022" class="">전문/자격증</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T000&dCode=T027" class="">도시농업</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T000&dCode=T028" class="">청년정보</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T000&dCode=T026" class="">기타</a></li>
+						
+						</ol>
+					</div>
+				</li>
+				
+			
+			
+				
+				<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T400"><span class="">진료복지</span></a>
+					<div>
+						<h2>진료복지<span>다양한 진료복지 서비스를 제공합니다.</span></h2>
+						<ol>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T400&dCode=T404" class="">보건소</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T400&dCode=T405" class="">장애인버스</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T400&dCode=T406" class="">가족안심숙소</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T400&dCode=T401" class="">은평병원</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T400&dCode=T403" class="">서북병원</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T400&dCode=T402" class="">어린이병원</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T400&amp;dCode=T407" class="">산후조리원</a></li>
+						
+							<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T400&dCode=T408" class="">어울림플라자</a></li>
+						
+						</ol>
+					</div>
+				</li>
+				
+			
+			
+				
+				<li><a href="/web/bbs/selectPageListBbs.do?bbs_code=A1002"><span class="">이용안내</span></a>
+					<div>
+						<h2>이용안내<span>다양한 이용안내 서비스를 제공합니다.</span></h2>
+						<ol>
+						
+							<li><a href="/web/bbs/selectPageListBbs.do?bbs_code=A1002" class="">공지사항</a></li>
+						
+							<li><a href="/web/cntnts/selectContents.do?cntnts_id=A1000004" class="">도움말</a></li>
+						
+							<li><a href="/web/bbs/selectPageListBbs.do?bbs_code=A1001" class="">자주묻는질문</a></li>
+						
+							<li><a href="/web/reservation/selectPageListFacilitySvc.do" class="">시설별 연락처</a></li>
+						
+						</ol>
+					</div>
+				</li>
+				
+			
+			
+				
+			
+			</ul>
+		</div>
+	</nav>
+	</div>
+	<a href="#" class="m_btn_close"><span class="hide">전체메뉴닫기</span></a>
+</div>
+</header>
+
+			<div id="sub_contents">
+				
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript">
+//<![CDATA[
+	$(function(){
+		// 비밀번호 변경 누를시
+		$('.site_map .pw_change, .lnb .pw_change').click(function(e){
+			window.open('https://www.seoul.go.kr/member/info/userPwdRenewal.do', 'pwdchange', 'resizable=yes,scrollbars=yes,toolbar=yes,alwaysRaised=no,location=no,status=yes,menubar=yes,width=1024,height=768,screenX=100,screenY=100', '');
+		});
+	});
+
+	// 비밀번호변경
+	function changePw() {
+		window.open("https://www.seoul.go.kr/member/info/userPwdRenewal.do","bankInfoPop","width=1000px,height=700px", "scrollbars=no");
+	}
+//]]>
+</script>
+
+<div class="lnb">
+	<div class="container">
+		<a href="/web/main.do" class="home"><span class="hide">홈으로 이동</span></a>
+			<ul>
+				
+					<li class="has-submenu"><a href="/web/search/selectPageListDetailSearchImg.do?code=T100" class="menu-toggle" aria-expanded="false" aria-controls="submenu_main" role="button">체육시설</a>
+						
+							<ol id="submenu_main" hidden>
+								
+									
+										<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100" class="active">체육시설</a></li>
+									
+								
+									
+										<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T500" class="">공간시설</a></li>
+									
+								
+									
+										<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T200" class="">문화체험</a></li>
+									
+								
+									
+										<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T000" class="">교육강좌</a></li>
+									
+								
+									
+										<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T400" class="">진료복지</a></li>
+									
+								
+									
+										<li><a href="/web/bbs/selectPageListBbs.do?bbs_code=A1002" class="">이용안내</a></li>
+									
+								
+									
+								
+							</ol>
+						
+					</li>
+				
+				
+					<li class="has-submenu"><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T108" class="menu-toggle" aria-expanded="false" aria-controls="submenu_depth4" role="button">테니스장</a>
+						<ol id="submenu_depth4" hidden>
+							
+								
+									
+										<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T107" class="">축구장</a></li>
+									
+									
+									
+								
+							
+								
+									
+										<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T109" class="">풋살장</a></li>
+									
+									
+									
+								
+							
+								
+									
+										<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T106" class="">족구장</a></li>
+									
+									
+									
+								
+							
+								
+									
+										<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T105" class="">야구장</a></li>
+									
+									
+									
+								
+							
+								
+									
+										<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T108" class="active">테니스장</a></li>
+									
+									
+									
+								
+							
+								
+									
+										<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T101" class="">농구장</a></li>
+									
+									
+									
+								
+							
+								
+									
+										<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T103" class="">배구장</a></li>
+									
+									
+									
+								
+							
+								
+									
+										<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T102" class="">다목적경기장</a></li>
+									
+									
+									
+								
+							
+								
+									
+										<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T125" class="">운동장</a></li>
+									
+									
+									
+								
+							
+								
+									
+										<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T126" class="">체육관</a></li>
+									
+									
+									
+								
+							
+								
+									
+										<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T104" class="">배드민턴장</a></li>
+									
+									
+									
+								
+							
+								
+									
+										<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T127" class="">탁구장</a></li>
+									
+									
+									
+								
+							
+								
+									
+										<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T116" class="">교육시설</a></li>
+									
+									
+									
+								
+							
+								
+									
+										<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T117" class="">수영장</a></li>
+									
+									
+									
+								
+							
+								
+									
+										<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T115" class="">파크골프장</a></li>
+									
+									
+									
+								
+							
+								
+									
+										<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T118" class="">피클볼장</a></li>
+									
+									
+									
+								
+							
+								
+									
+										<li><a href="/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T129" class="">서울어울림체육센터</a></li>
+									
+									
+									
+								
+							
+						</ol>
+					</li>
+				
+			</ul>
+	</div>
+</div>
+
+				<div class="container">
+					<div id="contents" style="height:100%;">
+						
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link type="text/css" rel="stylesheet" href="https://map.seoul.go.kr/smgis/apps/mapsvr.do?cmd=gisMapCss&version=3.0">
+<link type="text/css" rel="stylesheet" href="/assets/css/web/reservation/selectReservView/selectReservView.css">
+<link type="text/css" rel="stylesheet" href="/assets/css/web/reservation/selectReservView/selectReservView-popups.css">
+<link type="text/css" rel="stylesheet" href="/assets/css/web/reservation/selectReservView/selectReservView-skeleton.css">
+
+<script type="text/javascript" src="https://map.seoul.go.kr/smgis/apps/mapsvr.do?cmd=gisMapJs&key=4f9f99597fbc41ac9e26ec57d79379df&version=3.0"></script>
+<script src="/common/seoulmap/js/ctrl.js"></script>
+<script type="text/javascript" src="/common/js/evic.interaction.js"></script>
+<script type="text/javascript" src="/assets/js/web/reservation/selectReservView/selectReservView.js"></script>
+<script type="text/javascript" src="/assets/js/web/reservation/selectReservView/selectReservView.file.js"></script>
+<script type="text/javascript" src="/assets/js/web/reservation/selectReservView/selectReservView.share.js"></script>
+
+<div id="selectReservViewData" hidden
+     data-context-path=""
+     data-locale="ko"
+     data-language="KOR"
+     data-service-id="S260105164249482710"
+     data-selection-method="R001"
+     data-map-url="https://map.seoul.go.kr/smgis2/poiViewMap"
+     data-map-theme-id="11102658"
+     data-related-service-count="0"
+     data-map-place-name="잠실유수지체육시설"
+     data-host-ip=""
+     data-user-ip=""
+     data-site-domain="https://yeyak.seoul.go.kr"
+     data-reserv-badman-yn=""
+     data-charge-guidance-url=""></div>
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript">
+    var selectReservViewData = document.getElementById('selectReservViewData');
+    function selectReservViewDataValue(name) {
+        return selectReservViewData.getAttribute(name) || '';
+    }
+    window.selectReservViewConfig = {
+        contextPath: selectReservViewDataValue('data-context-path'),
+        locale: selectReservViewDataValue('data-locale'),
+        language: selectReservViewDataValue('data-language'),
+        serviceId: selectReservViewDataValue('data-service-id'),
+        selectionMethod: selectReservViewDataValue('data-selection-method'),
+        mapUrl: selectReservViewDataValue('data-map-url'),
+        mapThemeId: selectReservViewDataValue('data-map-theme-id'),
+        mapPlaceId: selectReservViewDataValue('data-service-id'),
+        mapPlaceName: selectReservViewDataValue('data-map-place-name'),
+        relatedServiceCount: Number(selectReservViewDataValue('data-related-service-count')) || 0,
+        hostIp: selectReservViewDataValue('data-host-ip'),
+        userIp: selectReservViewDataValue('data-user-ip'),
+        siteDomain: selectReservViewDataValue('data-site-domain'),
+        reservBadmanYn: selectReservViewDataValue('data-reserv-badman-yn'),
+        chargeGuidanceUrl: selectReservViewDataValue('data-charge-guidance-url'),
+        messages: {
+            reservationPossible: '예약가능',
+            noReservation: '예약불가',
+            loginRequired: '예약을 하기 위해서는 로그인이 필요합니다.',
+            reviewDeleteConfirm: '이용후기를 삭제하시겠습니까?',
+            reviewDeleteSuccess: '이용후기가 삭제되었습니다.',
+            reviewNoReviews: '이용후기가 없습니다.',
+            starText: '별점',
+            star: '별점',
+            starScore: '점',
+            star1: '별점1점',
+            star2: '별점2점',
+            star3: '별점3점',
+            star4: '별점4점',
+            star5: '별점5점',
+            selected: '선택됨',
+            deleteButton: '삭제',
+            modifyButton: '수정',
+            confirmButton: '확인',
+            cancelButton: '취소',
+            reviewEvaluation: '이용후기',
+            reviewAnswer: '답글',
+            reviewAnswerShow: '답변보기',
+            reviewAnswerHide: '답변보기 닫기',
+            minute: '분',
+            hour: '시간',
+            day: '일',
+            night: '박',
+            selectMinute: '회차선택은 원하는 분대를 선택하시면 됩니다.',
+            selectHour: '회차선택은 원하는 시간대를 선택하시면 됩니다.',
+            selectDay: '일자선택은 원하시는 일자대를 선택하시면 됩니다.',
+            selectNight: '숙박 선택은 원하시는  숙박일수를 선택하시면 됩니다.',
+            unit: '단위',
+            updateSuccess: '완료되었습니다.',
+            cancel: '취소하기',
+            apply: '신청하기',
+            pleaseEnterReview: '이용후기를 입력해주세요.',
+            emptyReview: '이용후기를 작성해주세요.',
+            privacyPrefix: '개인정보가(',
+            privacySuffix: ')가 포함되어 있어 등록이 불가능합니다.',
+            updateConfirm: '수정하시겠습니까?',
+            veryBad: '매우나쁨',
+            bad: '나쁨',
+            usually: '보통',
+            good: '좋음',
+            veryGood: '매우좋음',
+            checkLogin: '로그인 하시겠습니까?',
+            emptyScope: '별점을 입력해주세요.',
+            commentImpossible: '서비스를 이용한 사용자만 작성할 수 있습니다.',
+            reviewInsertSuccess: '이용후기가 작성되었습니다.',
+            reviewDetail: '공공시설을 직접 이용한 이용자들의 이용후기를 확인하세요.',
+            statusNew: '안내중',
+            statusOpen: '접수중',
+            statusSuspended: '예약 일시정지',
+            statusEnd: '접수종료',
+            statusClosed: '예약마감',
+            paid: '유료',
+            free: '무료',
+            photo: '사진',
+            firstCome: '선착순',
+            lottery: '추첨',
+            judge: '심사',
+            noRecentService: '최근 본 서비스가 없습니다.',
+            bookmarkCancelConfirm: '즐겨찾기를 취소하시겠습니까?',
+            addressCopy: 'URL 주소 복사가 완료되었습니다',
+            reservBadman: '회원님은 불량회원으로 지정되어 본 서비스에 대해 {0}까지 예약이 불가능합니다.',
+            schedule: '일정 선택',
+            noData: '해당 데이터가 없습니다.',
+            errorOccurred: '에러가 발생했습니다!',
+            reserved: '예약',
+            remaining: '잔여',
+            personSuffix: '명',
+            capacity: '정원',
+            reservationAvailable: '예약 가능',
+            waitAvailable: '대기 가능',
+            waitClosed: '예약 및 대기 마감',
+            currentWaiting: '현재 대기',
+            loading: '페이지 로딩중',
+            calendarPreviousMonth: '이전 달',
+            calendarNextMonth:     '다음 달',
+            calendarYearSuffix:    '년',
+            calendarMonthSuffix:   '월',
+            calendarCapacityLegend:'[모집정원 / 잔여정원]',
+            calendarToday: '오늘',
+            calendarUnavailable: '예약불가',
+            calendarCaption: '달력 - 일, 월, 화, 수, 목, 금, 토가 포함된 달력',
+            calendarWeekdays: [
+                '일',
+                '월',
+                '화',
+                '수',
+                '목',
+                '금',
+                '토'
+            ],
+            prevImage: '이전 이미지',
+            nextImage: '다음 이미지'
+        }
+    };
+</script>
+<script type="text/javascript" src="/assets/js/web/reservation/selectReservView/selectReservView.review.js"></script>
+<script type="text/javascript" src="/assets/js/web/reservation/selectReservView/selectReservView.init.js"></script>
+<script type="text/javascript" src="/assets/js/web/reservation/selectReservView/selectReservView.popup.js"></script>
+<script type="text/javascript" src="/assets/js/web/reservation/selectReservView/selectReservView.notice-popup.js"></script>
+<script type="text/javascript" src="/assets/js/web/reservation/selectReservView/selectReservView.calendar.js"></script>
+<script type="text/javascript" src="/assets/js/web/reservation/selectReservView/selectReservView.notification.js"></script>
+<script type="text/javascript" src="/assets/js/web/reservation/selectReservView/selectReservView.bookmark.js"></script>
+<script type="text/javascript" src="/assets/js/web/reservation/selectReservView/selectReservView.reservation.js"></script>
+<script type="text/javascript" src="/assets/js/web/reservation/selectReservView/selectReservView.review-actions.js"></script>
+<script type="text/javascript" src="/assets/js/web/reservation/selectReservView/selectReservView.navigation.js"></script>
+
+<div id="selectReservViewPage" class="select-reserv-view-page" >
+<form role="form" id="sform" method="get">
+    <input type="hidden" name="code" value="T100" />
+    <input type="hidden" name="dCode" value="" />
+    
+        
+        
+        
+            
+            
+        
+    
+</form>
+
+<form role="form" id="aform" method="post">
+    <input type="hidden" name="file_id" />
+    <input type="hidden" id="sysToday" name="sysToday" value="20261204">
+    <input type="hidden" id="rsv_svc_id" name="rsv_svc_id" value="S260105164249482710">
+    <input type="hidden" id="grp_code" name="grp_code" value="">
+    <input type="hidden" id="resve_unit_seq" name="resve_unit_seq" value="">
+    <input type="hidden" id="resve_unit_seq2" name="resve_unit_seq2" value="">
+    <input type="hidden" id="use_time_unit_code" name="use_time_unit_code" value="B402">
+    <input type="hidden" id="tme_ty_code" name="tme_ty_code" value="TM01">
+    <input type="hidden" id="wait_posbl_co" name="wait_posbl_co" value="">
+    <input type="hidden" id="use_stdr_rcept_daycnt" name="use_stdr_rcept_daycnt" value="">
+    <input type="hidden" id="use_stdr_rcept_time" name="use_stdr_rcept_time" value="">
+    <input type="hidden" id="rsvde_stdr_rcept_daycnt" name="rsvde_stdr_rcept_daycnt" value="">
+    <input type="hidden" id="rsvde_stdr_rcept_time" name="rsvde_stdr_rcept_time" value="">
+    <input type="hidden" id="sltYear" name="sltYear" value="2026">
+    <input type="hidden" id="sltMonth" name="sltMonth" value="12">
+    <input type="hidden" id="sltDay" name="sltDay" value="04">
+    <input type="hidden" id="yyyymm" name="yyyymm" value="202612">
+    <input type="hidden" id="yyyy" name="yyyy" value="2026">
+    <input type="hidden" id="mm" name="mm" value="12">
+    <input type="hidden" id="dd" name="dd" value="04">
+    <input type="hidden" id="useYear" name="useYear" value="">
+    <input type="hidden" id="useMonth" name="useMonth" value="">
+    <input type="hidden" id="useDay" name="useDay" value="">
+    <input type="hidden" id="useDe" name="useDe" value="">
+    <input type="hidden" id="calCheck" name="calCheck" value="N">
+    <input type="hidden" id="unitCheck" name="unitCheck" value="N">
+    <input type="hidden" id="count" name="count" value="0">
+    <input type="hidden" id="rsv_counts" name="rsv_counts" value="">
+    <input type="hidden" id="rsv_counte" name="rsv_counte" value="">
+    <input type="hidden" id="reqst_resve_unit_value" name="reqst_resve_unit_value" value="">
+    <input type="hidden" id="mumm_use_posbl_time" name="mumm_use_posbl_time" value="">
+    <input type="hidden" id="mxmm_use_posbl_time" name="mxmm_use_posbl_time" value="">
+    <input type="hidden" id="mode" name="mode" value="">
+    <input type="hidden" id="act" name="act" value="">
+    <input type="hidden" id="type" name="type" value="1">
+    <input type="hidden" id="cal_before" name="cal_before" value="">
+    <input type="hidden" id="cal_next" name="cal_next" value="">
+    <input type="hidden" id='mgis_ctype' value="1">
+    <input type="hidden" id='mgis_cdata' name='mgis_cdata' value="[127.07734,37.50385]">
+    <input type="hidden" id='mgis_buffer' name='mgis_buffer' value="100">
+    <input type="hidden" id="x" name="x" value="127.07734" />
+    <input type="hidden" id="y" name="y" value="37.50385" />
+    <input type="hidden" id="register_no" name="register_no" value="1888426">
+    <input type="hidden" id="reqst_rcept_ntcn_yn" name="reqst_rcept_ntcn_yn" value="">
+    <input type="hidden" id="reqst_clos_ntcn_yn" name="reqst_clos_ntcn_yn" value="">
+    <input type="hidden" id="notice_ntcn_yn" name="notice_ntcn_yn" value="">
+    <input type="hidden" id="type2" name="type2" value="">
+    <input type="hidden" id="MMBNO" name="MMBNO" value="">
+    <input type="hidden" id="logincheck" name="logincheck" value="N">
+    <input type="hidden" id="score" name="score" value="">
+    <input type="hidden" id="satisfyScore" name="satisfyScore" value="0">
+    <input type="hidden" id="reSvc" name="reSvc" value=""/>
+    <input type="hidden" id="replacedParams" name="replacedParams" value="" />
+    
+    <div class="select-reserv-view">
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        <header class='reserve_header'>
+            <div class='reserve_title'>
+                
+                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<span
+    class="common-badge common-badge--finish common-badge--md"
+    
+    
+
+>
+    서비스종료
+</span>
+
+                
+                <h3>(송파구민전용) 2월 잠실유수지 테니스장 평일야간,공휴일</h3>
+            </div>
+            <div class="share_box share_container select-reserv-view__share">
+                
+                
+                    
+                    
+                        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--icon common-button--md btn_favorites"
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            onclick="fnClickBookmark(1); return false;"
+        
+    
+
+    
+        
+        
+            aria-label="즐겨찾기 추가"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                <span class="hide">즐겨찾기 추가</span><span class="share_action_label" aria-hidden="true">즐겨찾기 추가</span>
+            
+        
+    </span>
+
+    
+    
+</button>
+
+                        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--icon common-button--md btn_favorites_pick"
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            onclick="fnClickBookmark(2); return false;"
+        
+    
+
+    
+        
+        
+            style="display:none;"
+        
+    
+
+    
+        
+        
+            aria-label="즐겨찾기 취소"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                <span class="hide">즐겨찾기 취소</span><span class="share_action_label" aria-hidden="true">즐겨찾기 취소</span>
+            
+        
+    </span>
+
+    
+    
+</button>
+
+                    
+                
+                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--icon common-button--md btn_share_toggle"
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            aria-label="공유하기 열기"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                <span class="hide">공유하기 열기</span><span class="share_action_label" aria-hidden="true">공유하기 열기</span>
+            
+        
+    </span>
+
+    
+    
+</button>
+
+                
+                <article class="share_list">
+                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/assets/css/ui/label.css;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F" />
+        <link rel="stylesheet" href="/assets/css/ui/input.css;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F" />
+        <script src="/assets/js/ui/label.js;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F" defer="defer"></script>
+        <script src="/assets/js/ui/input.js;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F" defer="defer"></script>
+        
+
+
+
+
+<input type="text"
+       class="common-input hide"
+       data-tag-component="input"
+       id="urlCopy"
+       
+       value=""
+       
+       
+       
+       
+       
+       
+    
+        
+        
+            tabindex="-1"
+        
+    
+
+
+/>
+
+                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--icon common-button--md btn_share link"
+    
+    
+    
+      title="URL복사"
+    
+    
+    
+    
+    
+        
+        
+            onclick="fnCopyLink(); return false;"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                <span class="hide">URL복사</span><span class="share_option_label" aria-hidden="true">URL복사</span>
+            
+        
+    </span>
+
+    
+    
+</button>
+
+                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--icon common-button--md btn_share twt"
+    
+    
+    
+      title="새창열기"
+    
+    
+    
+    
+    
+        
+        
+            onclick="fnTwtShare();"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                <span class="hide">트위터에 공유하기</span><span class="share_option_label" aria-hidden="true">트위터에 공유하기</span>
+            
+        
+    </span>
+
+    
+    
+</button>
+
+                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--icon common-button--md btn_share fb"
+         id="sharelink2"
+    
+    
+      title="새창열기"
+    
+    
+    
+    
+    
+        
+        
+            service="(송파구민전용) 2월 잠실유수지 테니스장 평일야간,공휴일"
+        
+    
+
+    
+        
+        
+            onclick="evic.Interaction.ShareLink(this)"
+        
+    
+
+    
+        
+        
+            sns="facebook"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                <span class="hide">페이스북에 공유하기</span><span class="share_option_label" aria-hidden="true">페이스북에 공유하기</span>
+            
+        
+    </span>
+
+    
+    
+</button>
+
+                </article>
+            </div>
+        </header>
+        <div class="select-reserv-view__layout">
+        <div class="left_box">
+            <div class="img_box">
+                
+                <div class="select-reserv-view__image-stage">
+                <section class="select-reserv-view__image-carousel" data-select-reserv-image-open role="region" aria-roledescription="carousel" aria-label="사진">
+                    
+                        <figure class="select-reserv-view__image-slide" role="group" aria-roledescription="slide" aria-label="사진 1 / 1">
+                            
+                            
+
+
+
+
+
+
+
+
+
+<script src="/assets/js/ui/image.js;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F" defer="defer"></script>
+        
+
+
+
+
+
+
+
+
+
+<img
+    src="/cmsdata/web_upload/svc/20260105/1767599008121N1TWCAP4WNSVBDF224WKU5NOQ.jpg"
+    alt="(송파구민전용) 2월 잠실유수지 테니스장 평일야간,공휴일"
+    class="common-image common-image--detail"
+    loading="lazy"
+    
+        data-image-fallback="/common/img/ko/no_img.png;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F"
+    
+    
+
+/>
+
+                        </figure>
+                    
+                </section>
+                
+                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--text common-button--md select-reserv-view__image-open"
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            data-select-reserv-image-open="true"
+        
+    
+
+    
+        
+        
+            aria-label="이미지 크게 보기"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                <span class="hide">이미지 크게 보기</span>
+            
+        
+    </span>
+
+    
+    
+</button>
+
+                
+                
+                <button type="button" class="rate_box" aria-label="별점 0 점">
+                    <span class="hide">별점0점</span>
+                    
+                        
+                        
+                            
+                                <span class="star" aria-hidden="true">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<img
+    src="/common/img/ko/star.png;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F"
+    alt=""
+    class="common-image common-image--icon"
+    loading="lazy"
+    
+    
+
+/>
+</span>
+                            
+                                <span class="star" aria-hidden="true">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<img
+    src="/common/img/ko/star.png;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F"
+    alt=""
+    class="common-image common-image--icon"
+    loading="lazy"
+    
+    
+
+/>
+</span>
+                            
+                                <span class="star" aria-hidden="true">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<img
+    src="/common/img/ko/star.png;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F"
+    alt=""
+    class="common-image common-image--icon"
+    loading="lazy"
+    
+    
+
+/>
+</span>
+                            
+                                <span class="star" aria-hidden="true">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<img
+    src="/common/img/ko/star.png;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F"
+    alt=""
+    class="common-image common-image--icon"
+    loading="lazy"
+    
+    
+
+/>
+</span>
+                            
+                                <span class="star" aria-hidden="true">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<img
+    src="/common/img/ko/star.png;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F"
+    alt=""
+    class="common-image common-image--icon"
+    loading="lazy"
+    
+    
+
+/>
+</span>
+                            
+                        
+                    
+                    <b class="txt">(<span class="fc_orange">0</span> 건)</b>
+                </button>
+                </div>
+                
+                
+            </div>
+            <article class="select-reserv-view__calendar">
+                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="/assets/js/ui/calendar.js;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F" defer="defer"></script>
+        
+
+<div
+    id="calendar"
+    class="common-calendar common-calendar--detail select-reserv-view__calendar-box noselect"
+    
+    
+    
+    data-calendar-name=""
+    data-calendar-value=""
+    data-min-date=""
+    data-max-date=""
+></div>
+
+            </article>
+        </div>
+        <div class="con_box">
+            <ul class="dt_top_list">
+                <li><b class="tit1">대상</b> 제한없음(송파구민&amp;amp;재직자만 가능)</li>
+                <li><b class="tit1">장소</b>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--text common-button--md btn_go_map"
+    
+    
+    
+    
+    
+    
+    
+    
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                잠실유수지체육시설 
+            
+        
+    </span>
+
+    
+    
+</button>
+</li>
+                <li><b class="tit1">이용기간</b>2026.02.02 ~ 2026.02.27</li>
+                <li>
+                    <b class="tit1">접수기간</b>
+                    <div class="select-reserv-view__receipt-period">
+                        2026.01.20 10:00 ~ 2026.02.26 00:00<br>
+                        
+                        
+                        
+                    </div>
+                </li>
+                <li><b class="tit1">선정방법</b>선착순</li>
+                <li>
+                    <b class="tit1">모집정원</b>
+                    
+                        
+                        
+                            
+                                
+                                    
+                                        1 팀
+                                    
+                                    
+                                
+                            
+                        
+                    
+                </li>
+                <li>
+                    <b class="tit1">신청제한</b>
+                    
+                        
+                        
+                            
+                                1회에 1팀 까지 신청가능
+                            
+                            
+                            
+                        
+                    
+                </li>
+                <li>
+                    <b class="tit1">취소기간</b>
+                    
+                        
+                            이용일
+                            
+                                
+                                
+                                     1일 전까지
+                                
+                            
+                        
+                        
+                    
+                </li>
+                <li>
+                    <b class="tit1">예약해제일</b>
+                    
+                        
+                            미적용
+                        
+                        
+                    
+                </li>
+                
+                    <li><b class="tit1">이용요금</b>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<span
+    class="common-badge common-badge--apay common-badge--md common-badge--payment-text"
+    
+    
+
+>
+    유료
+</span>
+</li>
+                
+                
+                
+                <li><b class="tit1">예약방법</b>인터넷</li>
+                <li class="fc_red"><b class="tit1">문의전화</b><span class="select-reserv-view__contact">송파구 / <a href="tel:02-402-5526 / 010-4784-1835">02-402-5526 / 010-4784-1835</a></span></li>
+                
+                    <li><b class="tit1">첨부파일</b>
+                        <ul class="bv_file_list2">
+                            
+                                <li>
+                                    
+                                    
+                                        
+                                        
+                                        
+                                        
+                                        
+                                    
+
+                                    <a href="#" class="a_file" data-file-action="download" data-file-id="1767599008283KGT9P2E5HV8XKJMZLYITHN1ST">
+                                        √ 테니스장 차량 사전등록 번호 .docx
+                                        
+                                            <span>(12.17) KB</span>
+                                        
+                                    </a>
+
+                                        <a href="#"
+                                           data-file-action="preview"
+                                           data-file-id="1767599008283KGT9P2E5HV8XKJMZLYITHN1ST"
+                                           data-file-name="√ 테니스장 차량 사전등록 번호 .docx"
+                                           title="바로보기 새창열기"
+                                           aria-label="√ 테니스장 차량 사전등록 번호 .docx 바로보기 새창열기">
+                                            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<img
+    src="https://viewstory.net/resources/preview/image/common/view_icon.png"
+    alt="√ 테니스장 차량 사전등록 번호 .docx 바로보기"
+    class="common-image common-image--icon"
+    loading="lazy"
+    
+    
+
+/>
+
+                                        </a>
+                                        <a href="#"
+                                           data-file-action="listen"
+                                           data-file-id="1767599008283KGT9P2E5HV8XKJMZLYITHN1ST"
+                                           data-file-name="√ 테니스장 차량 사전등록 번호 .docx"
+                                           title="바로듣기 새창열기"
+                                           aria-label="√ 테니스장 차량 사전등록 번호 .docx 바로듣기 새창열기">
+                                            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<img
+    src="https://viewstory.net/resources/preview/image/common/speaker_icon.png"
+    alt="√ 테니스장 차량 사전등록 번호 .docx 바로듣기"
+    class="common-image common-image--icon"
+    loading="lazy"
+    
+    
+
+/>
+
+                                        </a>
+
+                                </li>
+                            
+                                <li>
+                                    
+                                    
+                                        
+                                        
+                                        
+                                        
+                                            
+                                        
+                                        
+                                    
+
+                                    <a href="#" class="a_file hwp" data-file-action="download" data-file-id="1767599008381O6CI0H6KA2CUX4GQG9ZMX3IEK">
+                                        √ 테니스장 차량 사전등록 번호 .hwp
+                                        
+                                            <span>(36.864) KB</span>
+                                        
+                                    </a>
+
+                                        <a href="#"
+                                           data-file-action="preview"
+                                           data-file-id="1767599008381O6CI0H6KA2CUX4GQG9ZMX3IEK"
+                                           data-file-name="√ 테니스장 차량 사전등록 번호 .hwp"
+                                           title="바로보기 새창열기"
+                                           aria-label="√ 테니스장 차량 사전등록 번호 .hwp 바로보기 새창열기">
+                                            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<img
+    src="https://viewstory.net/resources/preview/image/common/view_icon.png"
+    alt="√ 테니스장 차량 사전등록 번호 .hwp 바로보기"
+    class="common-image common-image--icon"
+    loading="lazy"
+    
+    
+
+/>
+
+                                        </a>
+                                        <a href="#"
+                                           data-file-action="listen"
+                                           data-file-id="1767599008381O6CI0H6KA2CUX4GQG9ZMX3IEK"
+                                           data-file-name="√ 테니스장 차량 사전등록 번호 .hwp"
+                                           title="바로듣기 새창열기"
+                                           aria-label="√ 테니스장 차량 사전등록 번호 .hwp 바로듣기 새창열기">
+                                            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<img
+    src="https://viewstory.net/resources/preview/image/common/speaker_icon.png"
+    alt="√ 테니스장 차량 사전등록 번호 .hwp 바로듣기"
+    class="common-image common-image--icon"
+    loading="lazy"
+    
+    
+
+/>
+
+                                        </a>
+
+                                </li>
+                            
+                                <li>
+                                    
+                                    
+                                        
+                                        
+                                        
+                                        
+                                        
+                                    
+
+                                    <a href="#" class="a_file" data-file-action="download" data-file-id="1767599008457YRXJIB7LSV0CD98QFNNN708TA">
+                                        √ 테니스장 차량 사전등록 번호.jpg
+                                        
+                                            <span>(259.733) KB</span>
+                                        
+                                    </a>
+
+                                        <a href="#"
+                                           data-file-action="preview"
+                                           data-file-id="1767599008457YRXJIB7LSV0CD98QFNNN708TA"
+                                           data-file-name="√ 테니스장 차량 사전등록 번호.jpg"
+                                           title="바로보기 새창열기"
+                                           aria-label="√ 테니스장 차량 사전등록 번호.jpg 바로보기 새창열기">
+                                            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<img
+    src="https://viewstory.net/resources/preview/image/common/view_icon.png"
+    alt="√ 테니스장 차량 사전등록 번호.jpg 바로보기"
+    class="common-image common-image--icon"
+    loading="lazy"
+    
+    
+
+/>
+
+                                        </a>
+                                        <a href="#"
+                                           data-file-action="listen"
+                                           data-file-id="1767599008457YRXJIB7LSV0CD98QFNNN708TA"
+                                           data-file-name="√ 테니스장 차량 사전등록 번호.jpg"
+                                           title="바로듣기 새창열기"
+                                           aria-label="√ 테니스장 차량 사전등록 번호.jpg 바로듣기 새창열기">
+                                            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<img
+    src="https://viewstory.net/resources/preview/image/common/speaker_icon.png"
+    alt="√ 테니스장 차량 사전등록 번호.jpg 바로듣기"
+    class="common-image common-image--icon"
+    loading="lazy"
+    
+    
+
+/>
+
+                                        </a>
+
+                                </li>
+                            
+                        </ul>
+                    </li>
+                
+            </ul>
+            <div class="dt_con_each">
+                <div class="common_btn_box select-reserv-view__actions">
+                    
+                        
+                        
+                    
+                    
+                        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+<button
+    type="button"
+    class="common-button common-button--ghost common-button--sm common-button--full"
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            data-popopen="pop_board"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                공지사항
+            
+        
+    </span>
+
+    
+    
+</button>
+
+                    
+                    
+                    
+                        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+<button
+    type="button"
+    class="common-button common-button--ghost common-button--sm common-button--full"
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            onclick="fnServiceLogin();"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                문자알림
+            
+        
+    </span>
+
+    
+    
+</button>
+
+                    
+                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+<button
+    type="button"
+    class="common-button common-button--secondary common-button--sm common-button--full"
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            onclick="fnList(); return false;"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                목록
+            
+        
+    </span>
+
+    
+    
+</button>
+
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    <div class="dt_con_each">
+        
+
+
+
+
+
+
+
+
+<script src="/assets/js/ui/accordion.js;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F" defer="defer"></script>
+        
+
+
+
+
+    
+
+
+<section
+    class="common-accordion common-accordion--detail service-detail-accordion"
+    data-common-accordion
+    
+    
+    
+    
+    
+        
+        
+            aria-label="이용안내"
+        
+    
+
+
+>
+    
+        <details open>
+            <summary>이용안내</summary>
+            <div class="tab_con active">
+                <div class="sub_each">
+                    <h5 class="sub_tit1">필수 준수사항</h5>
+                    <p class="sub_txt1">
+                        ○모든 서비스의 이용은 담당 기관의 규정에 따릅니다. 각 시설의 규정 및 허가조건을 반드시 준수하여야 합니다.<br />
+                        ○각 관리기관의 시설물과 부대시설을 이용함에 있어 담당자들과 협의 후 사용합니다.<br />
+                        ○각 관리기관의 사고 발생시 서울시청에서는 어떠한 책임도 지지않습니다.<br />
+                        ○시설이용료 납부는 각 관리기관에서 규정에 준합니다.<br />
+                        ○본 사이트와 각 관리기관의 규정을 위반할 시에는 시설이용 취소 및 시설이용 불허의 조치를 취할 수 있습니다.<br />
+                        ○접수 시간을 기준으로 브라우저에서 새로고침을 하면 변경된 정보를 볼 수 있습니다.<br />
+                        ○이용자 선정방법(선착순/추첨/심사)결정은 담당기관에서 정하는 사항입니다.이의가 있으면 해당 기관으로 문의하시기 바랍니다.
+                    </p>
+                </div>
+                <div class="sub_each">
+                    <h5 class="sub_tit1">시설예약</h5>
+                    <p class="sub_txt1">
+                        ○ 최초 이용자는 서울시 통합회원에 가입해야 하며, 가입 시 ‘휴대폰 본인확인 서비스’로 본인인증을 해야합니다.
+                    </p>
+                </div>
+                <div class="sub_each">
+                    <h5 class="sub_tit1">상세내용</h5>
+                    <div class="sub_detail tableB js-accessibility-audit" data-fallback-alt="(송파구민전용) 2월 잠실유수지 테니스장 평일야간,공휴일 서비스 상세 안내 이미지">
+                        <p class="sub_txt1"><h5><span style="font-size:28px"><span style="color:#2980b9"><span style="font-family:맑은 고딕"></span></span></span></h5>
+
+<h2><span style="color:null;"><span style="font-size:12.0pt"><span style="font-weight:bold"><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold">잠실유수지체육시설 소프트테니스장은 </span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold">송파구립시설로 </span></span></span></span></span></span><span style="color:#27ae60;"><span style="font-size:12.0pt"><span style="font-weight:bold"><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold">송파구민 전용 구장</span></span></span></span></span></span><span style="color:null;"><span style="font-size:12.0pt"><span style="font-weight:bold"><br />
+<span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold">송파구민여부 확인(</span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold">신분증 필히 지참)</span></span></span></span></span></span><br />
+<span style="color:#e74c3c;"><span style="font-size:12.0pt"><span style="font-weight:bold"><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"> - 예약자는 </span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold">송파구민 & 재직자</span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"> 가능 (</span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold">재직증명서 지참) :  팀원은 무관</span></span></span></span></span></span><span style="color:null;"><span style="font-size:12.0pt"><span style="font-weight:bold"><br />
+<span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold">양도 절대 불가-</span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold">양도자</span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold">, </span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold">양수자 예약 불이익</span></span></span><br />
+<span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold">송파구민 외 예약자는 경고 없이 예약에서 불이익</span></span></span></span></span></span></h2>
+
+<hr />
+<h2><span style="line-height:185%"><span style="text-autospace:none"><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="background-color:#f1c40f;">◇ </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="background-color:#f1c40f;">접수안내 </span><span style="font-size: 12pt;"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="background-color:#f1c40f;">◇</span></span></span></span></span></span></span></span><br />
+<span lang="EN-US" style="font-size:12.0pt"><span style="background:#f1c40f"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="background-color:#ffffff;">-</span></span></span></span></span></span><span style="font-size:12.0pt"><span style="background:#f1c40f"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="background-color:#ffffff;">매월 </span></span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="background:#f1c40f"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="background-color:#ffffff;">20</span></span></span></span></span></span><span style="font-size:12.0pt"><span style="background:#f1c40f"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="background-color:#ffffff;">일 </span></span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="background:#f1c40f"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="background-color:#ffffff;">10</span></span></span></span></span></span><span style="font-size:12.0pt"><span style="background:#f1c40f"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="background-color:#ffffff;">시부터 선착순 접수</span> </span></span></span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">◇ </span></span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">1</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">개 </span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">ID</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">당 월 </span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">6</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">타임 신청 단</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">, </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">같은 날 중복 불가</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">.</span></span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">◇ </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">예약 변경은 불가하며 취소 후 재예약</span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">◇ </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">반복적인 예약 취소 시 추후 예약에 불이익<br />
+<span style="color:#e74c3c;"><strong>◇ 예약은 평일기준 09시~18시에 오픈되며, 18시~08:59, 주말, 공휴일에는 서비스가 오픈되지 않습니다.  (단 다음달 등록날인 20일이 주말일 경우 오픈)</strong></span></span></span></span></span></h2>
+
+<hr />
+<h5><span style="font-size: 12pt;"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="background-color:#f1c40f;">◇ </span></span></span></span></span><span style="font-size: 12pt;"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="background-color:#f1c40f;">주차관련 </span></span></span></span><span style="font-size: 12pt;"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="background-color:#f1c40f;">◇</span></span></span></span></span></h5>
+
+<h2><span style="line-height:185%"><span style="text-autospace:none"><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕">주차 사전등록제로 총 </span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">4</span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕">대까지 등록 가능 </span></span></span></span><br />
+<span style="line-height:185%"><span style="text-autospace:none"> <span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">└ </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">예약자는 취합하여 구장 </span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="color:#ff0000">사용 전 주 평일</span></span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="color:#ff0000">(</span></span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="color:#ff0000">월</span></span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="color:#ff0000">~</span></span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="color:#ff0000">금</span></span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="color:#ff0000">) 17</span></span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="color:#ff0000">시까지</span></span></span> <span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">&ldquo;</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">주차등록 차량번호</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">(</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">첨부파일</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">)&rdquo; </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">제출 </span></span></span></span><span style="line-height:185%"><span style="text-autospace:none"><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">spcosa7330@hanmail.net</span></span></span></span></span><br />
+<span style="line-height:185%"><span style="text-autospace:none"> <span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">└ </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#ff0000">추가 등록 불가</span></span></span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#ff0000">, </span></span></span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#ff0000">수정 등록 불가</span></span></span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#ff0000">, </span></span></span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#ff0000">유료체육시설 이용자 외 일절 주차이용 불가</span></span></span></span></span></span><br />
+<span style="line-height:185%"><span style="text-autospace:none"> <span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">└ </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">모든 차량은 당일 출차 원칙 </span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">(</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">사용 종류 후 </span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">15</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">분 이내)<br />
+<span style="line-height:185%"><span style="text-autospace:none"><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">└ 예약일이 1회 이상, 사용자+팀원 동일 시  한장에 날짜를 여러개 작성 후 이메일 제출 = 한번에 등록. (팀원이 동일하지 않다면 전 주 마다 전송)<br />
+<span style="line-height:185%"><span style="text-autospace:none"><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="line-height:185%"><span style="text-autospace:none"><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">└ 사용 해당일주에 예약시 예약 후 바로 차량 등록 필수</span></span></span></span></span></span></span></span></span></span></span></span></span></span><br />
+<span style="line-height:185%"><span style="text-autospace:none"><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="color:#ff0000;"><span style="font-size:12.0pt"><span style="font-family:맑은 고딕">미등록차량은 주차이용 절대불가</span></span></span></span></span></span></span></span></span><span style="line-height:185%"><span style="text-autospace:none"><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"></span></span></span></span><br />
+<span style="line-height:185%"><span style="text-autospace:none"><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#ff0000">시간당 </span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#ff0000">8mm</span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#ff0000">이상 </span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#ff0000">(</span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#ff0000">예보 및 우천</span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#ff0000">)</span></span></span></span></span> <span style="font-size:12.0pt"><span style="font-family:맑은 고딕">시 </span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#ff0000">호우관련 서울시 비상근무 발령 시</span></span></span></span> <span style="font-size:12.0pt"><span style="font-family:맑은 고딕">주차장은 </span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#ff0000">폐쇄</span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕">되며</span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">, </span></span></span></span></span><span style="line-height:185%"><span style="text-autospace:none"><span style="font-size:12.0pt"><span style="font-family:맑은 고딕">주차된 차도 바로 </span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold">출차</span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">.</span></span></span></span></span><br />
+<span style="line-height:185%"><span style="text-autospace:none"><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕">버스 주차 불가</span></span></span></span><br />
+<span style="line-height:185%"><span style="text-autospace:none"><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕">체육회와 치수과 조율하에 진행</span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">.</span></span></span><br />
+<span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕">수해 방지 목적이 우선순위인 시설이므로 양해 바랍니다. <br />
+<span style="line-height:185%"><span style="text-autospace:none"><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶축구, 야구, 풋살, 테니스, 파크골프장 주차파일을 취합하여 관리실에 전송 후 등록하는 시스템으로 누락자가 발생하지 않도록 하기 위함이며,<br />
+  주차이용구역이 협소하며, 주변 주택가와 사업장으로 인해 부득이 평일에 사전등록 하는 점 양해 바랍니다.</span></span></span></span></span></span></span></span></span></h2>
+
+<h2><span style="line-height:185%"><span style="text-autospace:none"><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"></span></span></span></span></h2>
+
+<h2><span style="line-height:185%"><span style="text-autospace:none"><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"></span></span></span></span></span><span style="line-height:185%"><span style="text-autospace:none"><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"></span></span></span></span></span></h2>
+
+<hr />
+<h2><span style="line-height:185%"><span style="text-autospace:none"><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#2980b9">▶ </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#2980b9">선착순 예약신청 후 카드 결제 원칙</span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#2980b9">.</span></span></span></span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">└ </span></span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">2</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">시간 내 미결제 시 자동 취소</span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">└ </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">선착순이기 때문에 원하고자 하는 시간에 보이지 않는다면 예약자가 있는 것</span></span><br />
+<span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#2980b9">▶ </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#2980b9">코트는 </span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#2980b9">2 </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#2980b9">코트</span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#2980b9">, </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#2980b9">선착순 사용</span></span></span></span><br />
+<span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#2980b9">▶ </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#2980b9">물청소 및 제설작업으로 인해 구장 사용이 불가한 경우 취소될 수 있음</span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#2980b9">.</span></span></span></span></span><br />
+<span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#2980b9">▶ </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#2980b9">일기예보로 임의대로 사용 안하신 경우 환불 불가</span></span></span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="color:#e74c3c">└ </span></span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="color:#e74c3c">잠실유수지구장 기준이므로 일기예보</span></span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="color:#e74c3c">, </span></span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="color:#e74c3c">사용자 동네기준으로는 환불 불가</span></span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="color:#e74c3c">.</span></span></span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="color:#e74c3c">└ </span></span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="color:#e74c3c">잠실유수지관리실</span></span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="color:#e74c3c">: <a href="tel:02-2202-7330">02-2202-7330</a>, </span></span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="color:#e74c3c">관리실에 확인 해 보시면 바로 유수지 상황 알 수 있음</span></span></span></span></span><br />
+<span style="line-height:185%"><span style="text-autospace:none"> <span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#27ae60">(</span></span></span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#27ae60">반장님 출근시간 </span></span></span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#27ae60">05:30)</span></span></span></span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="color:#e74c3c">└ </span></span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="color:#e74c3c">관리실 부재 시 담당자에게 연락</span></span></span><br />
+<span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#2980b9">▶ </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#2980b9">우천</span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#2980b9">/</span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#2980b9">설천으로 인해 사용 불가 시 담당자가 사이트에서 취소 </span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#2980b9">3~5</span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#2980b9">일 소요 </span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#2980b9">100% </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#2980b9">취소</span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#2980b9">.</span></span></span></span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="color:#e74c3c">└ </span></span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="color:#e74c3c">개인사정으로 취소 시 환불규정에 의거 차감 되어 자동카드 취소</span></span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="color:#e74c3c">(3~5</span></span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="color:#e74c3c">일 소요</span></span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="color:#e74c3c">)</span></span></span></span><br />
+<span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#2980b9">▶ </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#2980b9">음식물 취식 및 쓰레기 무단투기</span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#2980b9">, </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#2980b9">구장내 흡연 금지</span></span></span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">└ </span></span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">2</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">회 이상 위반 적발 시 해당구장을 </span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="color:#ff0000">영구적으로 사용이 불가능</span></span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">└ </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">유소년축구단사무실 뒤 분리수거장에 분리배출</span></span></span></span><br />
+<span style="line-height:185%"><span style="text-autospace:none"><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#2980b9">▶ </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#2980b9">레슨하는 경우</span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#2980b9">(</span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#2980b9">영리행위</span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#2980b9">)</span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#2980b9">는 절대 불가</span></span></span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">└ </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">이익을 취하는 레슨은 불가</span></span><br />
+<span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#2980b9">▶ </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#2980b9">공공서비스예약 홈페이지로 로그인</span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#2980b9">(</span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#2980b9">카카오톡</span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#2980b9">or</span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#2980b9">네이버로 로그인시 연동 해야함</span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#2980b9">) </span></span></span></span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">└ </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">아이디</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">, </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">주소가 보일 수 있도록 작성</span></span></span></span></h2>
+
+<hr />
+<h5><span style="line-height:185%"><span style="text-autospace:none"><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="background-color:#f1c40f;">◇ </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="background-color:#f1c40f;">환불규정 </span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="background-color:#f1c40f;">◇</span></span></span></span></span></span></span></h5>
+<span style="color:#2980b9;"><span style="line-height:185%"><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="line-height:185%"></span><span style="line-height:185%"><strong>-  3일전 취소 2회 취소 시 1달 예약 불가 / 3회 이상 취소 시 2달 예약 불가 (송파구체육회 내부 규정)</strong></span><span style="line-height:185%"><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"></span></span></span></span></span></span></span></span></span></span><br />
+<span style="font-size:12.0pt"><span style="line-height:185%"><span style="text-autospace:none"></span></span></span>
+
+<table style="border-collapse:collapse; table-layout:fixed; border-top:none; border-left:none; border-bottom:none; border-right:none; border:solid #000000 0.25pt">
+	<tbody>
+		<tr>
+			<td colspan="3" style="border-width: 0.25pt; border-style: solid; border-color: rgb(0, 0, 0); background: rgb(244, 221, 237); width: 410.03pt; height: 13.82pt; padding: 1.41pt 5.1pt; text-align: center;" valign="middle"><span style="word-break:keep-all"><span style="text-autospace:none"><span style="font-size:11.0pt"><span style="font-family:굴림"><span style="font-weight:bold">예약불이익기준</span></span></span></span></span></td>
+		</tr>
+		<tr>
+			<td rowspan="2" style="border-width: 0.25pt; border-style: solid; border-color: rgb(0, 0, 0); background: rgb(245, 220, 168); width: 139.77pt; height: 55.94pt; padding: 1.41pt 5.1pt; text-align: center;" valign="middle"><span style="word-break:keep-all"><span style="text-autospace:none"><span style="font-size:11.0pt"><span style="font-family:굴림"><span style="font-weight:bold">개시 3</span></span></span><span style="font-size:11.0pt"><span style="font-family:굴림"><span style="font-weight:bold">일 전 취소</span></span></span></span></span></td>
+			<td style="border-width: 0.25pt; border-style: solid; border-color: rgb(0, 0, 0); width: 139.77pt; height: 27.97pt; padding: 1.41pt 5.1pt; text-align: center;" valign="middle"><span style="word-break:keep-all"><span style="text-autospace:none"><span style="font-size:11.0pt"><span style="font-family:굴림"><span style="font-weight:bold">2회</span></span></span></span></span></td>
+			<td style="border-width: 0.25pt; border-style: solid; border-color: rgb(0, 0, 0); width: 130.49pt; height: 27.97pt; padding: 1.41pt 5.1pt; text-align: center;" valign="middle"><span style="word-break:keep-all"><span style="text-autospace:none"><span style="font-size:11.0pt"><span style="font-family:굴림"><span style="font-weight:bold">한 달 예약 불가</span></span></span></span></span></td>
+		</tr>
+		<tr>
+			<td style="border-width: 0.25pt; border-style: solid; border-color: rgb(0, 0, 0); width: 139.77pt; height: 27.97pt; padding: 1.41pt 5.1pt; text-align: center;" valign="middle"><span style="word-break:keep-all"><span style="text-autospace:none"><span style="font-size:11.0pt"><span style="font-family:굴림"><span style="font-weight:bold">3회 이상</span></span></span></span></span></td>
+			<td style="border-width: 0.25pt; border-style: solid; border-color: rgb(0, 0, 0); width: 130.49pt; height: 27.97pt; padding: 1.41pt 5.1pt; text-align: center;" valign="middle"><span style="word-break:keep-all"><span style="text-autospace:none"><span style="font-size:11.0pt"><span style="font-family:굴림"><span style="font-weight:bold">두 달 예약 불가</span></span></span></span></span></td>
+		</tr>
+		<tr>
+			<td colspan="2" style="border-width: 0.25pt; border-style: solid; border-color: rgb(0, 0, 0); background: rgb(244, 221, 237); width: 279.54pt; height: 13.82pt; padding: 1.41pt 5.1pt; text-align: center;" valign="middle"><span style="word-break:keep-all"><span style="text-autospace:none"><span style="font-size:11.0pt"><span style="font-family:굴림"><span style="font-weight:bold">환불기준</span></span></span></span></span></td>
+			<td style="border-width: 0.25pt; border-style: solid; border-color: rgb(0, 0, 0); background: rgb(244, 221, 237); width: 130.49pt; height: 13.82pt; padding: 1.41pt 5.1pt; text-align: center;" valign="middle"><span style="word-break:keep-all"><span style="text-autospace:none"><span style="font-size:11.0pt"><span style="font-family:굴림"><span style="font-weight:bold">비 고</span></span></span></span></span></td>
+		</tr>
+		<tr>
+			<td style="border-width: 0.25pt; border-style: solid; border-color: rgb(0, 0, 0); background: rgb(245, 220, 168); width: 139.77pt; height: 24.14pt; padding: 1.41pt 5.1pt; text-align: center;" valign="middle"><span style="word-break:keep-all"><span style="text-autospace:none"><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:굴림"><span style="letter-spacing:0pt"><span style="font-weight:bold">100%</span></span></span></span></span></span></td>
+			<td style="border-width: 0.25pt; border-style: solid; border-color: rgb(0, 0, 0); background: rgb(245, 220, 168); width: 139.77pt; height: 24.14pt; padding: 1.41pt 5.1pt; text-align: center;" valign="middle"><span style="word-break:keep-all"><span style="text-autospace:none"><span style="font-size:11.0pt"><span style="font-family:굴림"><span style="font-weight:bold">환불불가</span></span></span></span></span></td>
+			<td rowspan="2" style="border-width: 0.25pt; border-style: solid; border-color: rgb(0, 0, 0); background: rgb(244, 221, 237); width: 130.49pt; height: 58.39pt; padding: 1.41pt 5.1pt; text-align: center;" valign="middle"><span style="word-break:keep-all"><span style="text-autospace:none"><span style="font-family:굴림"><span style="letter-spacing:0pt">★카드취소 3~5일 소요</span></span></span></span></td>
+		</tr>
+		<tr>
+			<td style="border-width: 0.25pt; border-style: solid; border-color: rgb(0, 0, 0); width: 139.77pt; height: 34.25pt; padding: 1.41pt 5.1pt; text-align: center;" valign="middle"><span style="word-break:keep-all"><span style="text-autospace:none"><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold">개시 </span></span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:굴림"><span style="letter-spacing:0pt"><span style="font-weight:bold">1 </span></span></span></span><span style="font-size:11.0pt"><span style="font-family:굴림"><span style="font-weight:bold">일 전</span></span></span></span></span></td>
+			<td style="border-width: 0.25pt; border-style: solid; border-color: rgb(0, 0, 0); width: 139.77pt; height: 34.25pt; padding: 1.41pt 5.1pt; text-align: center;" valign="middle"><span style="word-break:keep-all"><span style="text-autospace:none"><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold">개시 후 </span></span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:굴림"><span style="letter-spacing:0pt"><span style="font-weight:bold">(</span></span></span></span><span style="font-size:11.0pt"><span style="font-family:굴림"><span style="font-weight:bold">당일</span></span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:굴림"><span style="letter-spacing:0pt"><span style="font-weight:bold">)</span></span></span></span></span></span></td>
+		</tr>
+	</tbody>
+</table>
+
+<div class="hwp_editor_board_content" id="hwpEditorBoardContent"></div>
+<span style="text-autospace:none"> </span><br />
+<span style="line-height:185%"><span style="text-autospace:none"><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="color:#ff0000">※ </span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="color:#ff0000">당일 환불 불가</span></span></span></span></span><br />
+<span style="line-height:185%"><span style="text-autospace:none"><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶ </span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕">환불규정에 의거 취소 기간별 차등 환불 진행 </span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">(</span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕">개인사유시</span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">, </span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕">기상청에 의한 미리 취소시</span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">) </span></span></span><br />
+<span style="font-size:12.0pt"><span style="font-family:맑은 고딕">모든 유수지 기준 </span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">(</span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕">이에 당일 취소 될 수 있음</span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">)</span></span></span></span></span><br />
+<span style="line-height:185%"><span style="text-autospace:none"><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#e74c3c">▶ </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#e74c3c">유수지 기준 </span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#e74c3c">"</span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#e74c3c">우천</span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#e74c3c">, </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#e74c3c">설천</span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#e74c3c">" </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#e74c3c">시 </span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#e74c3c">100% </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#e74c3c">환불 </span></span></span></span><br />
+<span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#e74c3c">▶ </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#e74c3c">폭염은 </span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#e74c3c">"</span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#e74c3c">경보</span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#e74c3c">" </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#e74c3c">시 </span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#e74c3c">100% </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#e74c3c">환불</span></span></span></span><br />
+<span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#e74c3c">▶ </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#e74c3c">황사는 </span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#e74c3c">"</span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#e74c3c">심각</span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#e74c3c">", </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#e74c3c">미세먼지는 </span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#e74c3c">"</span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#e74c3c">최악</span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#e74c3c">" </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#e74c3c">시 </span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#e74c3c">100% </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#e74c3c">환불</span></span></span></span><br />
+<span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#e74c3c">▶ </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#e74c3c">한파는 </span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#e74c3c">"</span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#e74c3c">네이버 기준 영하 </span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#e74c3c">10</span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#e74c3c">도</span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#e74c3c">" </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#e74c3c">시 </span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#e74c3c">100% </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#e74c3c">환불</span></span></span></span><br />
+<span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#008000">▶ </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#008000">네이버기준</span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#008000">, </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#008000">폭염은 낮 시간때인 </span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#008000">12</span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#008000">시</span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#008000">~18</span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#008000">시까지 해당</span></span></span></span></span></span><br />
+<span style="line-height:185%"><span style="text-autospace:none"><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#008000">▶ </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#008000">폭염</span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#008000">, </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#008000">한파 시 담당자와 연락 후에만 취소가능</span></span></span></span><span lang="EN-US" style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#008000">. </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#008000">미 연락 시 취소 불가</span></span></span></span><br />
+<span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="color:#16a085">▶ </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="color:#16a085">사용해도 무관함</span></span></span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">적용근거</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">: </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">서울특별시 체육시설 설치 및 운영에 관한 조례</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">, </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">송파구체육시설 설치 및 운영에 관한 조례</span></span></span></span>
+
+<hr /><span style="line-height:185%"><span style="text-autospace:none"><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="background-color:#f1c40f;">◇ </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="background-color:#f1c40f;">이용방법 </span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="background-color:#f1c40f;">◇</span></span></span></span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">체육시설은 설치 목적에 맞게 사용</span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">모든 시설물 이용예약은 인터넷 예약을 원칙</span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">예약시간</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">(</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">예약불가</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">, </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">예약가능</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">, </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">예약완료</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">)</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">과 </span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">「</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">안내센터 시설물 위치 안내</span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">」</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">를 확인 후 예약</span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">정상적으로 결제가 되지 않는 경우 확인</span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">시설물 사용 시에는 팀명이나</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">, </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">예약자명을 근무자가 확인 시 답변</span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">체육시설 이용 시 단순 운동이 아닌 기타 행사관련 문의는 </span></span><a href="tel:02-402-5526"><u style="text-underline:#0000ff single"><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="color:#0000ff">02-402-5526</span></span></span></span></u></a><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">로 연락</span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">양도</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">, </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">양수는 금하며 적발 시 이용 제한</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">. </span></span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">개인 간 양도 및 양수에 따른 손해 발생 책임은 전적으로 당사자에게 있으며 송파구체육회는 책임을 </span></span></span></span><span style="line-height:185%"><span style="text-autospace:none"><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">지지 않음</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">.</span></span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">올바른 체육시설 이용 문화 정착을 위하여 적극 협조 바람</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">.</span></span></span></span></span>
+
+<hr /><span style="line-height:185%"><span style="text-autospace:none"><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="background-color:#f1c40f;">◇ </span></span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold"><span style="background-color:#f1c40f;">주의사항 </span></span></span></span><span style="font-size:12.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt"><span style="font-weight:bold"><span style="background-color:#f1c40f;">◇</span></span></span></span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">사용자는 시설 사용 시 발생한 모든 사고는 사용자가 책임을 지며</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">, </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">송파구체육회는 무관</span></span></span></span><br />
+<span style="line-height:185%"><span style="text-autospace:none"> <span style="font-size:11.0pt"><span style="font-family:맑은 고딕">단</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">, </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">시설물에 의한 사고는 송파구체육회로 연락</span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">체육활동에 필요한 공</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">, </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">라켓</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">, </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">기타 소모품 등은 대여하지 않으니 직접 준비</span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">무단가설물 설치</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">, </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">각종 판매</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">, </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">광고</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">, </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">기부금품모집</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">, </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">확성기 등을 통한 소음발생</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">, </span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">취사 행위는 금지</span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold">발생하는 쓰레기는 유소년축구단사무실 뒤에 분리수거장이 있으니 분리 배출</span></span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">직원의 공원시설 관리를 위한 요구사항에는 반드시 동의해야 함</span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">효율적인 이용을 위하여 </span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">2</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">시간 단위로 예약</span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">축구대회 및 기타 행사로 인해 예약이 불가할 수 있음</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">.</span></span></span><br />
+<span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">▶</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="font-weight:bold">잠실유수지체육시설 내 금연구역으로 지정되어 흡연은 절대 불가</span></span></span><br />
+<span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">(</span></span></span><span style="font-size:11.0pt"><span style="font-family:맑은 고딕">적발시 다음달 사용 불가 및 불이익 발생</span></span><span lang="EN-US" style="font-size:11.0pt"><span style="font-family:맑은 고딕"><span style="letter-spacing:0pt">)</span></span></span></span></span>
+
+<div class="hwp_editor_board_content" id="hwpEditorBoardContent"></div>
+</p>
+                    </div>
+                </div>
+                <div class="sub_each">
+                    <h5 class="sub_tit1">주의사항</h5>
+                    <p class="sub_txt1 js-accessibility-audit" data-fallback-alt="(송파구민전용) 2월 잠실유수지 테니스장 평일야간,공휴일 서비스 주의사항 이미지">
+                        <span style="color: rgb(231, 76, 60);"></span>
+                    </p>
+                </div>
+            </div>
+        </details>
+        <details open>
+            <summary data-area="map">장소안내</summary>
+            <div class="tab_con">
+                <div class="sub_each">
+                    <h5 class="sub_tit1">지도</h5>
+                    <div id="svc_map_area" class="map_box" tabindex="-1">
+                    </div>
+                </div>
+                <div class="sub_each">
+                    <h5 class="sub_tit1">주소</h5>
+                    <p class="sub_txt1 js-accessibility-audit" data-fallback-alt="(송파구민전용) 2월 잠실유수지 테니스장 평일야간,공휴일 장소 안내 이미지">
+                        
+                            서울특별시 송파구 도곡로62길 10(잠실동)
+                        
+                        
+                    </p>
+                </div>
+                <div class="sub_each">
+                    <h5 class="sub_tit1">전화번호</h5>
+                    <p class="sub_txt1">
+                        02-402-5526 / 010-4784-1835
+                    </p>
+                </div>
+                <div class="sub_each">
+                    <h5 class="sub_tit1">오시는길</h5>
+                    <p class="sub_txt1">
+                        <b class="fw_bold">
+                            
+                                <span style="font-size:18px;"><strong>운동장사용 및 관리사무실</strong><br />
+&nbsp;= 잠실유수지체유시설(축구,야구,테니스,다목적구장)<br />
+&nbsp; : 서울특별시 송파구 도곡로 62길 10<br />
+<br />
+<span style="font-size:18px;">*지하철: 9호선 삼전역 4번출구에서 도보 약 15분<br />
+*버스: 340, 4318 (아주중학교 하차)</span><br />
+<br />
+<strong>축구장 등록팀 서류제출</strong><br />
+<span style="font-size:18px;">&nbsp;= 송파구청 6층 생활체육과<br />
+&nbsp;&nbsp;<br />
+<span style="font-size:18px;"><strong>담당자 사무실(연간서류 제출)</strong><br />
+<span style="font-size:18px;">&nbsp;= 송파구체육문화회관2층 대체육관내 송파구체육회<br />
+&nbsp; : 서울특별시 송파구 양산로15</span></span></span></span><br />
+<br />
+<br />
+<br />
+담당자 : 윤수지<br />
+<br />
+&nbsp;
+                            
+                            
+                        </b>
+                    </p>
+                </div>
+            </div>
+        </details>
+        <details open>
+            <summary name="review_tab">이용후기</summary>
+                <div class="tab_con">
+                    <div class="cmt_wrap">
+                        <div class="cmt_top">
+                            <b class="cmt_tit1">공공시설을 직접 이용한 이용자들의 이용후기를 확인하세요.</b>
+                        </div>
+                        <template id="review-item-template">
+    <li class="select-reserv-view__review-item">
+        <div class="review-item__rating" title="별점">
+            <span class="review-item__rating-label sr-only"></span>
+            
+                <span class="review-item__rating-star" data-score="1"></span>
+            
+                <span class="review-item__rating-star" data-score="2"></span>
+            
+                <span class="review-item__rating-star" data-score="3"></span>
+            
+                <span class="review-item__rating-star" data-score="4"></span>
+            
+                <span class="review-item__rating-star" data-score="5"></span>
+            
+            
+                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--text common-button--md review-item__rating-star"
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            style="display:none;"
+        
+    
+
+    
+        
+        
+            data-score="1"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                1
+            
+        
+    </span>
+
+    
+    
+</button>
+
+            
+                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--text common-button--md review-item__rating-star"
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            style="display:none;"
+        
+    
+
+    
+        
+        
+            data-score="2"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                2
+            
+        
+    </span>
+
+    
+    
+</button>
+
+            
+                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--text common-button--md review-item__rating-star"
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            style="display:none;"
+        
+    
+
+    
+        
+        
+            data-score="3"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                3
+            
+        
+    </span>
+
+    
+    
+</button>
+
+            
+                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--text common-button--md review-item__rating-star"
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            style="display:none;"
+        
+    
+
+    
+        
+        
+            data-score="4"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                4
+            
+        
+    </span>
+
+    
+    
+</button>
+
+            
+                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--text common-button--md review-item__rating-star"
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            style="display:none;"
+        
+    
+
+    
+        
+        
+            data-score="5"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                5
+            
+        
+    </span>
+
+    
+    
+</button>
+
+            
+        </div>
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--text common-button--sm review-delete-answered"
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            style="display:none;"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                삭제
+            
+        
+    </span>
+
+    
+    
+</button>
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--text common-button--sm review-edit"
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            style="display:none;"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                수정
+            
+        
+    </span>
+
+    
+    
+</button>
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--text common-button--sm review-delete-pending"
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            style="display:none;"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                삭제
+            
+        
+    </span>
+
+    
+    
+</button>
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--text common-button--sm review-confirm"
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            style="display:none;"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                확인
+            
+        
+    </span>
+
+    
+    
+</button>
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--text common-button--sm review-cancel"
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            style="display:none;"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                취소
+            
+        
+    </span>
+
+    
+    
+</button>
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<textarea
+        data-tag-component="textarea"
+        class="common-textarea common-textarea--default review-item__edit-input"
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    
+        
+        
+            style="display:none; ime-mode:active;"
+        
+    
+
+
+        ></textarea>
+
+        <p class="review-item__content" title="이용후기"></p>
+        <ul class="review-item__metadata" title="이용후기">
+            <li class="review-member"></li>
+            <li class="review-date"></li>
+            <li class="review-answer-state"></li>
+            <li class="review-answer-action" style="display:none;">
+                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--text common-button--sm review-answer-toggle"
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            aria-expanded="false"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                
+                    <span class="review-answer-toggle__icon" aria-hidden="true"></span><span class="review-answer-toggle__label">답변보기</span>
+                
+            
+        
+    </span>
+
+    
+    
+</button>
+
+            </li>
+        </ul>
+        <div class="review-item__answer" title="답글" hidden>
+            <strong class="review-item__answer-heading">답글</strong>
+            <p class="review-item__answer-content"></p>
+            <ul class="review-item__metadata">
+                <li><span class="review-answer-name"></span></li>
+                <li class="review-date review-answer-date"></li>
+            </ul>
+        </div>
+    </li>
+</template>
+<template id="review-answer-available-chip">
+
+
+
+
+
+
+
+
+<span
+    class="common-chip select-reserv-view__answer-status select-reserv-view__answer-status--available"
+    
+    data-ui-chip
+    
+
+>
+    <span>
+        답변 완료
+    </span>
+    
+</span>
+</template>
+<template id="review-answer-pending-chip">
+
+
+
+
+
+
+
+
+<span
+    class="common-chip select-reserv-view__answer-status select-reserv-view__answer-status--pending"
+    
+    data-ui-chip
+    
+
+>
+    <span>
+        답변 대기
+    </span>
+    
+</span>
+</template>
+<template id="review-empty-template"><li class="review-item__empty"><p>이용후기가 없습니다.</p></li></template>
+<template id="review-skeleton-template"><li class="select-reserv-view__review-skeleton" aria-hidden="true"><span class="select-reserv-view__skeleton-line select-reserv-view__skeleton-line--short"></span><span class="select-reserv-view__skeleton-line select-reserv-view__skeleton-line--wide"></span><span class="select-reserv-view__skeleton-line"></span></li></template>
+<template id="review-loading-template"><li class="review-item__loading" hidden>페이지 로딩중</li></template>
+
+                        <ul class="cmt_list"></ul>
+                        <div class="select-review-input">
+                            
+                            <div class="cmt_review_rating">
+                                <strong class="cmt_review_rating_label">별점</strong>
+                                <div class="rate_box">
+                                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--text common-button--md star"
+         id="1"
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            aria-pressed="false"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                별점 1점 주기
+            
+        
+    </span>
+
+    
+    
+</button>
+
+                                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--text common-button--md star"
+         id="2"
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            aria-pressed="false"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                별점 2점 주기
+            
+        
+    </span>
+
+    
+    
+</button>
+
+                                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--text common-button--md star"
+         id="3"
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            aria-pressed="false"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                별점 3점 주기
+            
+        
+    </span>
+
+    
+    
+</button>
+
+                                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--text common-button--md star"
+         id="4"
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            aria-pressed="false"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                별점 4점 주기
+            
+        
+    </span>
+
+    
+    
+</button>
+
+                                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--text common-button--md star"
+         id="5"
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            aria-pressed="false"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                별점 5점 주기
+            
+        
+    </span>
+
+    
+    
+</button>
+
+                                </div>
+                            </div>
+                            
+                            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<textarea
+        data-tag-component="textarea"
+        class="common-textarea common-textarea--default"
+        
+        
+         name="form_txt"
+         rows="10"
+        
+        
+         title="이용후기 입력"
+         placeholder="※ 이용후기가 아닌 해당 서비스 또는 시설물의 개선사항 관련 의견은 우측 상단의 &#039;응답소&#039;를 이용하시면 담당자가 확인하실 수 있습니다."
+        
+        
+        
+        
+
+        ></textarea>
+
+                            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--primary common-button--md common-button--full select-review-submit"
+    
+    
+    
+    
+    
+    
+    
+    
+    
+        
+        
+            onclick="fnReviewInsert();"
+        
+    
+
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                평가입력
+            
+        
+    </span>
+
+    
+    
+</button>
+
+                        </div>
+                    </div>
+                </div>
+        </details>
+        
+</section>
+            <div class="service-slider-row">
+                
+                
+                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="img_slide_wrap service-slider" data-slider-type="recent">
+    <div class="is_box service-slider__box">
+        <div class="service-slider__header">
+            <h4 class="tit1">최근 본 서비스</h4>
+            <div class="service-slider__controls">
+                <button type="button" class="is_prev"><span class="hide">이전 슬라이드로</span></button>
+                <div class="is_paging"></div>
+                <button type="button" class="is_next"><span class="hide">다음 슬라이드로</span></button>
+            </div>
+        </div>
+        <div class="service-slider__viewport">
+            <div class="img_slide service-slider__track"><div class="service-card-skeleton" aria-hidden="true">
+                            <div class="service-card-skeleton__image"></div>
+                            <div class="service-card-skeleton__body"><span></span><span></span><strong></strong></div>
+                        </div>
+                        <div class="service-card-skeleton" aria-hidden="true">
+                            <div class="service-card-skeleton__image"></div>
+                            <div class="service-card-skeleton__body"><span></span><span></span><strong></strong></div>
+                        </div></div>
+        </div>
+    </div>
+</div>
+
+
+
+
+                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="img_slide_wrap service-slider" data-slider-type="related">
+    <div class="is_box service-slider__box">
+        <div class="service-slider__header">
+            <h4 class="tit1">다른 이용자가 <span class="fc_green">함께 본 서비스</span></h4>
+            <div class="service-slider__controls">
+                <button type="button" class="is_prev"><span class="hide">이전 슬라이드로</span></button>
+                <div class="is_paging"></div>
+                <button type="button" class="is_next"><span class="hide">다음 슬라이드로</span></button>
+            </div>
+        </div>
+        <div class="service-slider__viewport">
+            <div class="img_slide service-slider__track"><div class="service-card-skeleton" aria-hidden="true">
+                            <div class="service-card-skeleton__image"></div>
+                            <div class="service-card-skeleton__body"><span></span><span></span><strong></strong></div>
+                        </div>
+                        <div class="service-card-skeleton" aria-hidden="true">
+                            <div class="service-card-skeleton__image"></div>
+                            <div class="service-card-skeleton__body"><span></span><span></span><strong></strong></div>
+                        </div></div>
+        </div>
+    </div>
+</div>
+
+
+
+
+            </div>
+</form>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<dialog
+    id="pop_board"
+    class="common-modal common-modal--reservation select-reserv-view__popup select-reserv-view__popup--notice select-reserv-view__notice-popup"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pop_board__title"
+    aria-hidden="true"
+    data-common-modal
+    data-dismissible="true"
+     hidden
+    
+    
+        
+        
+            data-first-focus=".notice-popup__carousel"
+        
+    
+
+    
+        
+        
+            data-pop="pop_board"
+        
+    
+
+
+>
+    
+        <div class="common-modal__backdrop common-modal__backdrop--dimmed" data-common-modal-close></div>
+    
+
+    <div class="common-modal__dialog common-modal__dialog--md" tabindex="-1">
+        <div class="common-modal__header">
+            <h2 id="pop_board__title" class="common-modal__title">공지사항</h2>
+
+            
+                <button
+                    type="button"
+                    class="common-modal__close"
+                    data-common-modal-close
+                    aria-label="닫기"
+                >
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            
+        </div>
+        <div class="common-modal__body">
+            
+    <div class="notice-popup__panel">
+        <div class="notice-popup__content">
+            <h2 class="notice-popup__title">공지사항</h2>
+            <div class="notice-popup__body">
+                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<section
+    id="select-reserv-view-notice-carousel"
+    class="common-carousel common-carousel--default notice-popup__carousel"
+    data-common-carousel
+    data-carousel-play-label="자동 재생 시작"
+    data-carousel-stop-label="자동 재생 정지"
+    data-carousel-slide-label="슬라이드로 이동"
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="공지사항"
+    
+
+>
+    
+    <div class="common-carousel__viewport" data-common-carousel-viewport>
+        <div class="common-carousel__track" data-common-carousel-track>
+            
+                            <div class="notice-popup__slide"
+                                 data-fallback-alt="(송파구민전용) 2월 잠실유수지 테니스장 평일야간,공휴일 ê³µì§ ì´ë¯¸ì§"><span style="font-size:16px;"><b>잠실유수지체육시설 소프트테니스장은 송파구립시설로 <span style="color:#27ae60;">송파구민 전용 구장<br />
+예약자=송파구민/재직자 (사용자는 무관)</span><br />
+양도 불가, 양도시 예약 불이익</b><br />
+<b>레슨 불가, 공 10개 이하, 바스켓 사용 금지, 레슨금지 (레슨으로 보이는 행위 불가)</b><br />
+<br />
+※ 예약 창 아래 <span style="color:#e74c3c;"><strong>이용안내 상세 내용 필히 확인</strong></span> 바랍니다.<br />
+▶예약 및 결제 방법 - 2시간내 카드결제<br />
+<br />
+<span style="color:#e74c3c;"></span></span><span style="font-size:20px;"><span style="color:#e74c3c;"><strong><span style="background-color:null;">▶</span></strong><strong><span style="background-color:null;">주차관련 안내 사항</span></strong><br />
+<strong><span style="background-color:#f1c40f;">  - 사전등록제로 사용 전 주 금요일 17시까지 첨부파일 이메일 전송 (예약팀당 4대)</span></strong></span></span><span style="font-size:16px;"><span style="color:#e74c3c;"><br />
+<strong>     : 등록되지 않은 차량은 주차이용불가(구장은 사용)<br />
+  - 차량번호 수정불가 및 추가불가 <br />
+  - 당일 출차<br />
+  ※ 시간당 8mm이상 (예보 및 우천) 시 주차장 폐쇄</strong></span><br />
+▶환불관련 - 환불규정<br />
+▶이용방법<br />
+▶주의사항<br />
+<br />
+■ 구장관리실 연락처 02-2202-7330<br />
+■ 예약사무실 연락처 02-402-5526<br />
+■ 예약,환불 담당자 연락처 010-4784-1835</span>
+<div class="hwp_editor_board_content" id="hwpEditorBoardContent">
+<div class="hwp_editor_board_content" id="hwpEditorBoardContent"></div>
+</div>
+<span style="color: rgb(231, 76, 60);"></span></div>
+                        
+        </div>
+    </div>
+
+    
+    <div class="common-carousel__controls" hidden>
+        <button
+            type="button"
+            class="common-carousel__btn common-carousel__btn--prev"
+            data-common-carousel-prev
+            aria-controls="select-reserv-view-notice-carousel"
+            aria-label="이전 슬라이드"
+        >
+            <span class="common-carousel__icon common-carousel__icon--prev" aria-hidden="true"></span>
+        </button>
+
+        <div class="common-carousel__pagination" data-common-carousel-pagination role="group" aria-label="슬라이드 페이지 선택">
+            
+        </div>
+
+        <button
+            type="button"
+            class="common-carousel__btn common-carousel__btn--next"
+            data-common-carousel-next
+            aria-controls="select-reserv-view-notice-carousel"
+            aria-label="다음 슬라이드"
+        >
+            <span class="common-carousel__icon common-carousel__icon--next" aria-hidden="true"></span>
+        </button>
+
+        
+    </div>
+</section>
+            </div>
+        </div>
+    </div>
+    <div class="notice-popup__footer">
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--ghost common-button--sm notice-popup__dismiss-day"
+    
+    
+    
+    
+    
+    
+    
+    
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                
+            오늘하루 보지않기
+        
+            
+        
+    </span>
+
+    
+    
+</button>
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--ghost common-button--sm notice-popup__close"
+    
+    
+    
+    
+    
+    
+    
+    
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                
+            <span class="notice-popup__close-icon">팝업닫기</span>
+        
+            
+        
+    </span>
+
+    
+    
+</button>
+
+    </div>
+
+        </div>
+    </div>
+</dialog>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<dialog
+    id="pop_sms"
+    class="common-modal common-modal--reservation select-reserv-view__popup select-reserv-view__popup--sms select-reserv-view__sms-popup"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pop_sms__title"
+    aria-hidden="true"
+    data-common-modal
+    data-dismissible="true"
+     hidden
+    
+    
+        
+        
+            data-first-focus=".sms-popup__title"
+        
+    
+
+    
+        
+        
+            data-pop="pop_sms"
+        
+    
+
+
+>
+    
+        <div class="common-modal__backdrop common-modal__backdrop--dimmed" data-common-modal-close></div>
+    
+
+    <div class="common-modal__dialog common-modal__dialog--lg" tabindex="-1">
+        <div class="common-modal__header">
+            <h2 id="pop_sms__title" class="common-modal__title">서비스 알림 설정</h2>
+
+            
+                <button
+                    type="button"
+                    class="common-modal__close"
+                    data-common-modal-close
+                    aria-label="닫기"
+                >
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            
+        </div>
+        <div class="common-modal__body">
+            
+    <div class="sms-popup__panel">
+        <div class="sms-popup__header">
+            <h2 class="sms-popup__title" tabindex="-1">서비스 알림 설정</h2>
+            <button type="button" class="sms-popup__close" aria-label="팝업닫기">
+                <span aria-hidden="true">X</span>
+            </button>
+        </div>
+        <div class="sms-popup__content">
+            <div class="sms-popup__body">
+                <div class="sms-popup__service-summary">
+                    <strong class="sms-popup__service-name">(송파구민전용) 2월 잠실유수지 테니스장 평일야간,공휴일</strong>
+                    <p class="sms-popup__service-place">잠실유수지체육시설 </p>
+                    <p class="sms-popup__service-period">접수기간 2026.01.20 10:00 ~ 2026.02.26 00:00</p>
+                </div>
+                <fieldset class="sms-popup__choices" disabled>
+                    <legend>받을 알림</legend>
+                    <label class="sms-popup__preference" for="chk_sms1">
+                        <input type="checkbox" name="chk_sms1" id="chk_sms1" value="N" aria-describedby="smsReceptionDescription"/>
+                        <span><strong>신청 접수일 사전 안내</strong><span id="smsReceptionDescription">접수 시작 2일 전에 알려드려요.</span></span>
+                    </label>
+                    <label class="sms-popup__preference" for="chk_sms2">
+                        <input type="checkbox" name="chk_sms2" id="chk_sms2" value="N" aria-describedby="smsDeadlineDescription"/>
+                        <span><strong>신청 마감일 안내</strong><span id="smsDeadlineDescription">접수 마감 2일 전에 알려드려요.</span></span>
+                    </label>
+                    <label class="sms-popup__preference" for="chk_sms3">
+                        <input type="checkbox" name="chk_sms3" id="chk_sms3" value="N" aria-describedby="smsNoticeDescription"/>
+                        <span><strong>공지사항 안내</strong><span id="smsNoticeDescription">새 공지사항이 등록되면 알려드려요.</span></span>
+                    </label>
+                    <p class="sms-popup__muted">모두 해제하고 저장하면 이 서비스의 알림을 받지 않습니다.</p>
+                </fieldset>
+                <div class="sms-popup__phone">
+                    <span class="sms-popup__phone-label">받는 번호</span>
+                    <div class="sms-popup__phone-numbers">
+                        
+                        
+                        <span class="sms-popup__muted">휴대전화번호를 확인할 수 없습니다. 회원정보를 확인해주세요.</span>
+                    </div>
+                    <a href="/web/mypage/selectPageListMemCheck.do" target="_blank" rel="noopener noreferrer"
+                       class="sms-popup__account-link" title="새 창으로 열기">회원정보 수정</a>
+                </div>
+                <p class="sms-popup__delivery">서비스알림은 카카오톡으로 발송되며, 카카오톡에 미등록시 문자로 전달됩니다.</p>
+                <details class="sms-popup__notice">
+                    <summary>이용 안내 보기</summary>
+                    <ul class="sms-popup__notice-list">
+                        <li>신청 접수일 및 마감일 2일전에 서비스알림내역을 발송해 드립니다.</li>
+                        <li>선택하신 특정서비스에 대해서만 알림서비스를 받으실수 있습니다</li>
+                        <li>서비스알림 신청 시 12개월간 유효합니다.</li>
+                        <li>서비스알림 서비스는 최대 20개까지 신청 가능합니다.</li>
+                        <li>서비스 관리자가 등록한 접수일, 마감일에 따라 서비스알림내역이 발송 됩니다.</li>
+                        <li>공지사항 안내 알림 신청 시 신규 공지사항이 등록될 때마다 문자를 발송해드립니다.</li>
+                        <li>신청한 서비스알림 내역은
+                            <a href="/web/mypage/selectPageListSms.do" target="_blank" rel="noopener noreferrer"
+                               class="sms-popup__account-link" title="새 창으로 열기">[마이페이지 > 서비스알림]</a>
+                            메뉴에서 확인하실 수 있습니다.
+                        </li>
+                        <li>서울시 통합회원 가입자의 휴대전화 수정을 원하시면
+                            <a href="/web/mypage/selectPageListMemCheck.do" target="_blank" rel="noopener noreferrer"
+                               class="sms-popup__account-link" title="새 창으로 열기">[마이페이지 > 회원정보변경]</a>
+                            메뉴에서 수정 후 신청해주시기 바랍니다.
+                        </li>
+                    </ul>
+                </details>
+            </div>
+        </div>
+        <div class="sms-popup__action-footer">
+            <p id="smsStatus" class="sms-popup__status" role="status" aria-live="polite" aria-atomic="true"
+               data-loading="알림 설정을 불러오고 있습니다."
+               data-saving="알림 설정을 저장하고 있습니다."
+               data-saved="알림 설정을 저장했습니다."
+               data-cleared="이 서비스의 알림을 해제했습니다."
+               data-loaderror="알림 설정을 불러오지 못했습니다. 현재 설정을 다시 조회해주세요."
+               data-saveerror="저장 결과를 확인할 수 없습니다. 현재 설정을 다시 조회한 뒤 확인해주세요.">알림 설정을 불러오고 있습니다.</p>
+            <button type="button" class="sms-popup__retry" hidden>현재 설정 다시 조회</button>
+            <div id="smsCheck" class="sms-popup__action-buttons">
+                <button type="button" class="sms-popup__cancel">취소하기</button>
+                <button type="button" class="sms-popup__submit" disabled onclick="fnUpdatPopup();">알림 설정 저장</button>
+            </div>
+        </div>
+    </div>
+
+        </div>
+    </div>
+</dialog>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<dialog
+    id="pop_img"
+    class="common-modal common-modal--default select-reserv-view__image-popup"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pop_img__title"
+    aria-hidden="true"
+    data-common-modal
+    data-dismissible="true"
+     hidden
+    
+    
+        
+        
+            data-first-focus=".image-popup__slider"
+        
+    
+
+    
+        
+        
+            data-pop="pop_img"
+        
+    
+
+
+>
+    
+        <div class="common-modal__backdrop common-modal__backdrop--dimmed" data-common-modal-close></div>
+    
+
+    <div class="common-modal__dialog common-modal__dialog--lg" tabindex="-1">
+        <div class="common-modal__header">
+            <h2 id="pop_img__title" class="common-modal__title">(송파구민전용) 2월 잠실유수지 테니스장 평일야간,공휴일</h2>
+
+            
+                <button
+                    type="button"
+                    class="common-modal__close"
+                    data-common-modal-close
+                    aria-label="닫기"
+                >
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            
+        </div>
+        <div class="common-modal__body">
+            
+    <div class="image-popup__panel">
+        <div class="image-popup__content">
+            <h2 class="image-popup__title">(송파구민전용) 2월 잠실유수지 테니스장 평일야간,공휴일</h2>
+            <div class="image-popup__body">
+                <div class="image-popup__carousel-frame">
+                    <div class="image-popup__viewport">
+                        <div class="image-popup__slider">
+                            
+                                <figure class="image-popup__slide">
+                                    
+                                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<img
+    src="/cmsdata/web_upload/svc/20260105/1767599008121N1TWCAP4WNSVBDF224WKU5NOQ.jpg"
+    alt="(송파구민전용) 2월 잠실유수지 테니스장 평일야간,공휴일"
+    class="common-image common-image--default select-reserv-view__image-popup-slide-image"
+    loading="eager"
+    
+        data-image-fallback="/common/img/ko/no_img.png;GONGYEYAK=799ECC9E12A0F4940A2A691CCB4FD43F"
+    
+    
+
+/>
+
+                                </figure>
+                            
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="image-popup__footer">
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+<button
+    type="button"
+    class="common-button common-button--primary common-button--lg image-popup__close"
+    
+    
+    
+    
+    
+    
+    
+    
+
+>
+    
+    
+
+    
+    
+
+    
+    <span class="common-button__content">
+        
+            
+            
+            
+            
+            
+            
+                
+            <span class="ico">팝업닫기</span>
+        
+            
+        
+    </span>
+
+    
+    
+</button>
+
+    </div>
+
+        </div>
+    </div>
+</dialog>
+
+
+</div>
+
+					</div>
+				</div>
+			</div>
+			
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript">
+	$(function(){
+		//  시설 한눈에 보기
+		$('.btn_seoul_map').click(function(e){
+			e.preventDefault();
+			window.open('https://map.seoul.go.kr/smgis2/yeyakMap/', 'seoulMap');
+		});
+		$(window).scroll(function(){
+			if($(this).scrollTop() == 0){
+				$('#w_top').addClass('a_hide');
+			} else {
+				$('#w_top').removeClass('a_hide');
+			}
+		});
+		// 챗봇 서울톡 클릭시
+		$('#chatbot-m button').click(function(e){
+			// 숨겨져 있을경우
+			if($('#chatbot-m a').hasClass('a_hide')){
+				$('#chatbot-m a').removeClass('a_hide');
+			} else {
+				$('#chatbot-m a').addClass('a_hide');
+			}
+		});
+		function popFocus() {
+			$(document).on('keydown', '[data-focus-prev], [data-focus-next]', function(e){
+				var next = $(e.target).attr('data-focus-next'),
+				prev = $(e.target).attr('data-focus-prev'),
+					target = next || prev || false;
+				if(!target || e.keyCode != 9) {
+					return;
+				}
+				if( (!e.shiftKey && !!next) || (e.shiftKey && !!prev) ) {
+					setTimeout(function(){
+						$('[data-focus="' + target + '"]').focus();
+					}, 1);
+				}
+			});
+		}
+		$(window).trigger('scroll');
+		});
+	$(document).ready(function () {
+	    // 팝업 하루동안 보지 않기 수정 20240823
+	    function setCookie(name, value, exDay ) {
+	     	 var todayDate = new Date();
+	     	 todayDate.setDate( todayDate.getDate() + exDay);
+	     	 document.cookie = name + "=" + escape( value ) + "; path=/; expires=" + todayDate.toGMTString() + ";"
+	     	}
+		var cookiedata = document.cookie;
+
+		if(cookiedata.indexOf("main_popup=done") < 0 ){
+			$("#pop_x2").parents(".pop_wrap").css("display","block");
+		}
+		else{
+			$("#pop_x2").parents(".pop_wrap").css("display","none");
+		}
+		$(document).on("click", "#pop_x2", function(){
+			setCookie("main_popup","done",1);
+			$(this).parents(".pop_wrap").css('display','none');
+		});
+	});
+</script>
+
+
+
+<div id="quick">
+	<button type="button" title="퀵 메뉴 감추기" class="btn_quick" aria-expanded="true" aria-controls="quick-panel"
+		data-label-show="퀵 메뉴 보이기" data-label-hide="퀵 메뉴 감추기"><span class="hide">퀵 메뉴 감추기</span></button>
+	<div id="quick-panel" aria-hidden="false">
+	<h3><span>즐겨찾는<br />서비스</span></h3>
+	<ul>
+ 		<li><a href="http://pf.kakao.com/_xemMXj/chat" target="_blank" title="새 창으로 열기"><img src="/common/img/ko/quick_02.png" alt="챗봇 '서울톡'">챗봇 '서울톡'</a></li>
+		<li><a href="/web/reservation/selectPageListReserveStatus.do"><img src="/common/img/ko/quick_03.png" alt="나의 예약내역">나의 예약내역</a></li>
+	
+		<li><a href="/web/cntnts/selectContents.do?cntnts_id=A1000004"><img src="/common/img/ko/quick_04.png" alt="도움말">도움말</a></li>
+		<li><a href="#" class="btn_seoul_map" title="새 창으로 열기"><img src="/common/img/ko/quick_01.png" alt="시설 한눈에보기">시설 한눈에보기</a></li>
+	
+	
+	</ul>
+	<div class="font_size">
+		<p class="font_size_title">글자크기조절</p>
+		<div>
+			<a href="#" class="font_up"><span class="hide">글자크기 확대</span></a>
+			<a href="#" class="font_down"><span class="hide">글자크기 축소</span></a>
+		</div>
+		<a href="#" class="font_default">원본보기</a>
+	</div>
+    
+	<a href="https://www.120dasan.or.kr/dsnc/main/contents.do?menuNo=200020" target="_blank" title="새창열기">
+	
+	
+    <img src="/common/img/ko/logo_center_sign.png" alt="120 외국어 상담 바로가기"></a>
+	<a href="https://www.120dasan.or.kr/dsnc/main/contents.do?menuNo=200018" target="_blank" title="새창열기">
+	<img src="/common/img/ko/logo_center_sign2.png" alt="120 수어 상담 바로가기"></a>
+	</div>
+</div>
+
+
+<footer id="footer">
+	<nav>
+		<ul class="container">
+		
+			<li><a class="text_blue" href="/web/cntnts/selectContents.do?cntnts_id=A1000005&title_key=txt.privatePolicy&type=content">개인정보처리방침</a></li>
+		
+		
+			<li><a href="https://www.seoul.go.kr/helper/email.do" target="_blank" title="새 창으로 열기" >이메일 무단수집거부</a></li>
+			<li class="m_none"><a href="https://www.seoul.go.kr/helper/view.do" target="_blank" title="새 창으로 열기" >뷰어프로그램 다운로드</a></li>
+			<li class="m_none"><a href="/web/siteMap.do">사이트맵</a></li>
+		</ul>
+	</nav>
+	<div class="container">
+		<address>
+		<div class="hide">I SEOUL U 너와 나의 서울</div>
+			<span>서울특별시청 04524 서울특별시 중구 세종대로 110</span>
+			<span>문의: <a href="tel:02-120">02) 120</a> (휴일, 야간)</span>
+ 			<span>장애신고: <a href="tel:02-2126-4647">02-2126-4647</a> (평일)</span>
+			<em>&copy; Seoul Metropolitan Government all rights reserved.</em>
+		</address>
+		<div class="ft_logo">
+			<span class="hide">I SEOUL U 너와 나의 서울</span>
+		</div>
+		<a href="http://webwatch.or.kr/Situation/WA_Situation.html?MenuCD=110" target="_blank" title="새 창으로 열기">
+			<div class="accessibility">
+				<span class="hide">웹접근성인증마크 - 과학기술정보통신부 WA Web Accessibility</span>
+			</div>
+		</a>
+	</div>
+</footer>
+<div class="m_ab_box">
+	<a href="#" id="w_top" class="top a_hide"><span class="hide">맨위로 이동하기</span></a>
+	<div id="chatbot-m">
+ 		<a href="http://pf.kakao.com/_xemMXj/chat" target="_blank" class="a_hide"><img src="/common/img/ko/icon_chat.png" alt="챗봇 '서울톡'"></a>
+		<button>챗봇 '서울톡'</button>
+	</div>
+</div>
+<!-- 서울시로그 스크립트 -->
+<script type="text/javascript" src="//weblog.eseoul.go.kr/wlo/js/install.js" ></script>
+
+
+
+		</div>
+		
+
+
+
+
+
+
+	</body>
+</html>

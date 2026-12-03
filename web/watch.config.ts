@@ -22,7 +22,7 @@ export interface MonthlyRule {
 export type InferredRule = MonthlyRule;
 
 /** 시설 색. 화면의 필터, 달력, 목록에서 같은 색으로 시설을 알아보게 한다. */
-export type FacilityColor = "green" | "blue" | "violet" | "orange" | "rose" | "teal";
+export type FacilityColor = "green" | "blue" | "violet" | "orange" | "rose" | "teal" | "indigo";
 
 export interface WatchedPlace {
   /** 서울시 공공서비스예약의 장소명(Open API의 PLACENM)과 같아야 한다. */
@@ -42,6 +42,10 @@ export interface WatchedPlace {
    * 실제 공고가 올라오면 공고의 접수 시작 일시가 우선한다.
    */
   inferredRules?: InferredRule[];
+  /** 사이트에 안내된 반복 규칙. 공고가 올라오기 전에 예정일을 보여 준다. 있으면 inferredRules 대신 쓴다. */
+  rules?: MonthlyRule[];
+  /** 이용 조건 등. " · "로 나눠 표시한다. */
+  note?: string;
 }
 
 export const WATCHED_PLACES: WatchedPlace[] = [
@@ -57,6 +61,14 @@ export const WATCHED_PLACES: WatchedPlace[] = [
       { dayOfMonth: 10, time: "00:00", covers: { monthOffset: 0, startDay: 16, endDay: 31 }, description: "그달 16일~말일 이용분" },
       { dayOfMonth: 25, time: "00:00", covers: { monthOffset: 1, startDay: 1, endDay: 15 }, description: "다음 달 1~15일 이용분" },
     ],
+  },
+  {
+    // 송파구체육회 운영, 서울시 공공서비스예약에서 예약. 공고 상세에 "매월 20일 10시부터 선착순 접수"(2026-12-03 확인).
+    place: "잠실유수지체육시설",
+    label: "잠실유수지", short: "잠실", color: "indigo",
+    searchText: "잠실유수지",
+    rules: [{ dayOfMonth: 20, time: "10:00", covers: { monthOffset: 1, startDay: 1, endDay: 31 }, description: "다음 달 이용분" }],
+    note: "송파구민·재직자 전용 · ID당 월 6타임 · 신청 후 2시간 안에 결제 · 주차 사전등록",
   },
 ];
 
@@ -150,4 +162,4 @@ export const RULE_FACILITIES: RuleFacility[] = [
  * 마루·올림픽·성남은 매일 열려 알림이 매일 오므로 뺐다(2026-12-03 사용자 요청).
  * Vercel 환경변수 NOTIFY_FACILITIES(쉼표로 구분, 예: "동부,송파")가 있으면 그 값을 쓴다.
  */
-export const NOTIFY_FACILITIES = ["동부", "송파", "대치"];
+export const NOTIFY_FACILITIES = ["동부", "송파", "대치", "잠실"];

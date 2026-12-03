@@ -70,6 +70,12 @@ describe("HTML 상세", () => {
     expect(detail.receptionStart).toBe(utc(2026, 11, 9, 15)); // 11월 10일 00:00 KST
   });
 
+  it("잠실유수지 월별 공고: 매월 20일 10:00에 다음 달분 접수", () => {
+    const detail = parseDetailHtml(fixture("seoul_detail_jamsil.html"), "S260105164249482710");
+    expect(detail).toMatchObject({ openDaysBefore: null, openHour: null, useStart: "2026-02-02", useEnd: "2026-02-27" });
+    expect(detail.receptionStart).toBe(utc(2026, 1, 20, 1)); // 1월 20일 10:00 KST
+  });
+
   it("다른 공고의 페이지나 바뀐 구조는 거절한다", () => {
     expect(() => parseDetailHtml(fixture("seoul_detail_notice.html"), "S0")).toThrow(/다른 공고/);
     expect(() => parseDetailHtml("<html></html>", "S1")).toThrow(SiteError);

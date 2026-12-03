@@ -121,7 +121,7 @@ export async function fetchSchedule(now: number): Promise<Schedule> {
   }
 
   const facilities: Facility[] = [
-    ...WATCHED_PLACES.map((p) => ({ label: p.label, short: p.short, color: p.color, place: p.place, rules: p.inferredRules ?? [], ruleKind: "inferred" as const, links: [],
+    ...WATCHED_PLACES.map((p) => ({ label: p.label, short: p.short, color: p.color, place: p.place, rules: p.rules ?? p.inferredRules ?? [], ruleKind: p.rules ? ("rule" as const) : ("inferred" as const), links: [], note: p.note,
       site: { name: "서울시 공공서비스예약", url: SITE_BASE } })),
     ...RULE_FACILITIES.map((f) => ({ label: f.label, short: f.short, color: f.color, place: null, rules: f.rules, rolling: f.rolling, ruleKind: "rule" as const, links: f.links, note: f.note,
       infoUrl: f.sourceUrl, site: f.site })),
