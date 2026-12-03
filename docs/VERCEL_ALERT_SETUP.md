@@ -51,7 +51,7 @@ openssl rand -hex 32
 | 텔레그램에 "🎾 오늘 … 예약 오픈" 도착 | 완료 |
 | `"reason":"오늘 열리는 예약 없음"` | 정상. 오늘 열리는 예약이 없어 보내지 않음 |
 | `CRON_SECRET이 설정되지 않았습니다` | 2단계의 `CRON_SECRET` 누락 또는 3단계 재배포 안 함 |
-| `TELEGRAM_BOT_TOKEN 또는 TELEGRAM_CHAT_ID가 없습니다` | 2단계 값 누락 또는 재배포 안 함 |
+| `TELEGRAM_BOT_TOKEN 또는 TELEGRAM_CHAT_ID 없음` | 2단계 값 누락 또는 재배포 안 함 |
 | `텔레그램 오류 HTTP 401` | 봇 토큰이 틀림 |
 | `텔레그램 오류 HTTP 400: chat not found` | 채팅 ID가 틀렸거나, 텔레그램에서 봇에게 먼저 말을 건 적이 없음 |
 
