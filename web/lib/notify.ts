@@ -1,4 +1,4 @@
-// 예약 오픈 전날 텔레그램 알림. 서버에서만 쓴다.
+// 예약 오픈 당일 0시 텔레그램 알림. 서버에서만 쓴다.
 import type { Opening, Schedule } from "./schedule";
 import { addDays, fmtShortDate, kstDateKey, kstHourMinute, kstToMs } from "./time";
 
@@ -14,20 +14,23 @@ function useRange(o: Opening): string {
   return `${fmtShortDate(o.useStart)}~${fmtShortDate(o.useEnd)}`;
 }
 
-/** now가 속한 날(KST)의 다음 날에 열리는 예약을 모아 텔레그램 HTML 메시지로 만든다. 없으면 null */
-export function tomorrowMessage(schedule: Schedule, now: number, siteUrl?: string): string | null {
-  const tomorrow = addDays(kstDateKey(now), 1);
-  const from = kstToMs(tomorrow);
-  const to = kstToMs(addDays(tomorrow, 1));
+/**
+ * now가 속한 날(KST)에 열리는 예약을 모아 텔레그램 HTML 메시지로 만든다. 없으면 null.
+ * 매일 0시 무렵에 불린다. 보내는 시각에 이미 지난 오픈(예: 0시 정각)에는 "이미 열림"을 붙인다.
+ */
+export function todayMessage(schedule: Schedule, now: number, siteUrl?: string): string | null {
+  const today = kstDateKey(now);
+  const from = kstToMs(today);
+  const to = kstToMs(addDays(today, 1));
   const openings = schedule.openings.filter((o) => o.opensAt >= from && o.opensAt < to);
   if (openings.length === 0) return null;
 
-  const lines = [`🎾 <b>내일 ${fmtShortDate(tomorrow)} 예약 오픈</b>`, ""];
+  const lines = [`🎾 <b>오늘 ${fmtShortDate(today)} 예약 오픈</b>`, ""];
   for (const o of openings) {
     const range = useRange(o);
     const link = o.targets[0]?.url;
     const name = link ? `<a href="${escapeHtml(link)}">${escapeHtml(o.facility)}</a>` : escapeHtml(o.facility);
-    lines.push(`• <b>${kstHourMinute(o.opensAt)}</b> ${name}${range ? ` — ${range}` : ""}${KIND_NOTE[o.kind]}`);
+    lines.push(`• <b>${kstHourMinute(o.opensAt)}</b> ${name}${range ? ` — ${range}` : ""}${KIND_NOTE[o.kind]}${o.opensAt <= now ? " · 이미 열림" : ""}`);
   }
   if (openings.some((o) => o.kind === "inferred")) lines.push("", "(추정)은 지난 공고로 짐작한 시각입니다.");
   if (siteUrl) lines.push("", `<a href="${escapeHtml(siteUrl)}">Tennis Watch에서 보기</a>`);

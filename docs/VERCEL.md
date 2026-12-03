@@ -39,9 +39,9 @@
 
 이후 GitHub에 올라가는 변경은 Vercel이 자동으로 다시 배포한다.
 
-## 텔레그램 전날 알림
+## 텔레그램 당일 알림
 
-매일 20:00 KST 무렵(Vercel 무료 요금제는 그 시각부터 1시간 안 어느 때) Vercel Cron이 `/api/notify`를 부른다. 내일(KST) 열리는 예약을 모아 텔레그램으로 한 번 보낸다. 내일 열리는 게 없으면 보내지 않는다. 일정은 화면과 같은 `buildOpenings` 결과를 쓴다.
+매일 00:00 KST(UTC 15:00) 무렵(Vercel 무료 요금제는 그 시각부터 1시간 안 어느 때) Vercel Cron이 `/api/notify`를 부른다. 그날(KST) 열리는 예약을 모아 텔레그램으로 한 번 보낸다. 없으면 보내지 않는다. 보내는 시각에 이미 지난 오픈(동부 0시 등)에는 "이미 열림"을 붙인다. 일정은 화면과 같은 `buildOpenings` 결과를 쓴다.
 
 따라 하기용 단계별 안내는 `docs/VERCEL_ALERT_SETUP.md`. Vercel 프로젝트 Settings → Environments → Production → Environment Variables에 셋을 넣고 다시 배포한다.
 

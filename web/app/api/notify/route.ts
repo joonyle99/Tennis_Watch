@@ -1,10 +1,10 @@
 import { connection } from "next/server";
 
 import { fetchSchedule } from "@/lib/fetch-schedule";
-import { sendTelegram, tomorrowMessage } from "@/lib/notify";
+import { sendTelegram, todayMessage } from "@/lib/notify";
 
 /**
- * 매일 저녁 Vercel Cron이 부른다(vercel.json). 내일 열리는 예약을 텔레그램으로 보낸다.
+ * 매일 0시(KST) 무렵 Vercel Cron이 부른다(vercel.json). 오늘 열리는 예약을 텔레그램으로 보낸다.
  * Vercel은 CRON_SECRET이 있으면 "Authorization: Bearer <CRON_SECRET>"을 붙여 부르므로, 그 값이 맞을 때만 실행한다.
  */
 export async function GET(request: Request) {
@@ -21,8 +21,8 @@ export async function GET(request: Request) {
     const now = Date.now();
     const schedule = await fetchSchedule(now);
     const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined;
-    const text = tomorrowMessage(schedule, now, siteUrl);
-    if (text === null) return json({ sent: false, reason: "내일 열리는 예약 없음" });
+    const text = todayMessage(schedule, now, siteUrl);
+    if (text === null) return json({ sent: false, reason: "오늘 열리는 예약 없음" });
     await sendTelegram(token, chatId, text);
     return json({ sent: true });
   } catch (error) {
