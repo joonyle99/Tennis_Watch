@@ -129,7 +129,10 @@ export function nthWeekDay(year: number, month: number, week: number, weekday: n
 export function ruleDay(rule: MonthlyRule, year: number, month: number): string | null {
   if (rule.weekOfMonth !== undefined && rule.weekday !== undefined) return nthWeekDay(year, month, rule.weekOfMonth, rule.weekday);
   if (rule.dayOfMonth === undefined || rule.dayOfMonth > daysInMonth(year, month)) return null;
-  return `${monthKey(year, month)}-${String(rule.dayOfMonth).padStart(2, "0")}`;
+  const day = `${monthKey(year, month)}-${String(rule.dayOfMonth).padStart(2, "0")}`;
+  if (!rule.weekendToNextWeekday) return day;
+  const weekday = weekdayOf(day); // 월 0 ~ 일 6
+  return weekday >= 5 ? addDays(day, 7 - weekday) : day;
 }
 
 function ruleOpensAt(rule: MonthlyRule, year: number, month: number): number | null {

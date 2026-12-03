@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import { RULE_FACILITIES, WATCHED_PLACES } from "../watch.config";
-import { bookingWindows, buildOpenings, mergeNotices, nthWeekDay, type Facility, type Schedule, type WatchedNotice } from "../lib/schedule";
+import { bookingWindows, buildOpenings, mergeNotices, nthWeekDay, ruleDay, type Facility, type Schedule, type WatchedNotice } from "../lib/schedule";
 import type { Notice, NoticeDetail } from "../lib/seoul";
 import { fmtDateTime, kstToMs } from "../lib/time";
 
 const FACILITIES: Facility[] = [
-  ...WATCHED_PLACES.map((p) => ({ label: p.label, place: p.place, rules: p.rules ?? p.inferredRules ?? [], ruleKind: p.rules ? ("rule" as const) : ("inferred" as const), links: [] })),
+  ...WATCHED_PLACES.map((p) => ({ label: p.label, place: p.place, rules: p.inferredRules ?? [], ruleKind: "inferred" as const, links: [] })),
   ...RULE_FACILITIES.map((f) => ({ label: f.label, place: null, rules: f.rules, rolling: f.rolling, ruleKind: "rule" as const, links: f.links })),
 ];
 const NOW = kstToMs("2026-11-14", 12); // 11월 14일(토) 12:00 KST
@@ -229,23 +229,22 @@ describe("성남 시립테니스장 (관외 주민: 이용일 2일 전 07:00)", 
   });
 });
 
-describe("잠실유수지 (서울시 공고 + 사이트 안내 규칙)", () => {
-  const jamsil = (useStart: string, useEnd: string, opens: number): WatchedNotice => ({
-    id: `J${useStart}`, facility: "잠실유수지", title: "(송파구민전용) 잠실유수지 테니스장 평일주간", url: `https://x/J${useStart}`, rawStatus: "접수중",
-    status: "AVAILABLE", dayType: "WEEKDAY", receptionStart: opens, receptionEnd: null, useStart, useEnd, rolling: null,
-  }); // prettier-ignore
+describe("잠실유수지 (매월 20일 10:00, 주말이면 다음 평일)", () => {
+  const jamsil = RULE_FACILITIES.find((f) => f.short === "잠실")!;
 
-  it("공고가 없으면 매월 20일 10:00 규칙으로 다음 달분을 보여 준다", () => {
+  it("평일인 20일은 그대로, 토·일이면 다음 월요일", () => {
+    const rule = jamsil.rules[0];
+    expect(ruleDay(rule, 2026, 11)).toBe("2026-11-20"); // 금
+    expect(ruleDay(rule, 2026, 12)).toBe("2026-12-21"); // 20일 일 → 21일 월
+    expect(ruleDay(rule, 2027, 2)).toBe("2027-02-22"); // 20일 토 → 22일 월
+    expect(ruleDay(rule, 2027, 1)).toBe("2027-01-20"); // 수
+  });
+
+  it("다음 달 전체 이용분으로 열린다", () => {
     const openings = buildOpenings([], FACILITIES, NOW, NOW, NOW + 45 * DAY).filter((o) => o.facility === "잠실유수지");
     expect(openings.map((o) => [fmtDateTime(o.opensAt), o.kind, o.useStart, o.useEnd])).toEqual([
       [fmtDateTime(kstToMs("2026-11-20", 10)), "rule", "2026-12-01", "2026-12-31"],
-      [fmtDateTime(kstToMs("2026-12-20", 10)), "rule", "2027-01-01", "2027-01-31"],
+      [fmtDateTime(kstToMs("2026-12-21", 10)), "rule", "2027-01-01", "2027-01-31"],
     ]);
-  });
-
-  it("공고가 올라온 달은 공고의 접수 시작을 쓰고 규칙은 숨긴다", () => {
-    const notice = jamsil("2026-12-01", "2026-12-31", kstToMs("2026-11-20", 10));
-    const openings = buildOpenings([notice], FACILITIES, NOW, NOW, NOW + 45 * DAY).filter((o) => o.facility === "잠실유수지");
-    expect(openings.map((o) => [o.kind, o.useStart])).toEqual([["notice", "2026-12-01"], ["rule", "2027-01-01"]]);
   });
 });

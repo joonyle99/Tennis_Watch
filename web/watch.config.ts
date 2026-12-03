@@ -15,6 +15,8 @@ export interface MonthlyRule {
   time: string;
   /** 이 오픈으로 열리는 이용일 범위. monthOffset 1은 다음 달이다. endDay 31은 그달 말일까지를 뜻한다. */
   covers: { monthOffset: 0 | 1; startDay: number; endDay: number };
+  /** 그날이 토·일이면 다음 월요일에 연다. 공휴일은 계산하지 않는다. */
+  weekendToNextWeekday?: boolean;
   description: string;
 }
 
@@ -42,10 +44,6 @@ export interface WatchedPlace {
    * 실제 공고가 올라오면 공고의 접수 시작 일시가 우선한다.
    */
   inferredRules?: InferredRule[];
-  /** 사이트에 안내된 반복 규칙. 공고가 올라오기 전에 예정일을 보여 준다. 있으면 inferredRules 대신 쓴다. */
-  rules?: MonthlyRule[];
-  /** 이용 조건 등. " · "로 나눠 표시한다. */
-  note?: string;
 }
 
 export const WATCHED_PLACES: WatchedPlace[] = [
@@ -61,14 +59,6 @@ export const WATCHED_PLACES: WatchedPlace[] = [
       { dayOfMonth: 10, time: "00:00", covers: { monthOffset: 0, startDay: 16, endDay: 31 }, description: "그달 16일~말일 이용분" },
       { dayOfMonth: 25, time: "00:00", covers: { monthOffset: 1, startDay: 1, endDay: 15 }, description: "다음 달 1~15일 이용분" },
     ],
-  },
-  {
-    // 송파구체육회 운영, 서울시 공공서비스예약에서 예약. 공고 상세에 "매월 20일 10시부터 선착순 접수"(2026-12-03 확인).
-    place: "잠실유수지체육시설",
-    label: "잠실유수지", short: "잠실", color: "indigo",
-    searchText: "잠실유수지",
-    rules: [{ dayOfMonth: 20, time: "10:00", covers: { monthOffset: 1, startDay: 1, endDay: 31 }, description: "다음 달 이용분" }],
-    note: "송파구민·재직자 전용 · ID당 월 6타임 · 신청 후 2시간 안에 결제 · 주차 사전등록",
   },
 ];
 
@@ -100,6 +90,7 @@ export interface RuleFacility {
 }
 
 const SONGPA = "https://spc.esongpa.or.kr";
+const SONGPA_CLUB = "https://club.esongpa.or.kr";
 const DAECHI = "https://www.xn--vk1b79znxd34c61h.kr"; // 대치유수지.kr
 
 /**
@@ -119,6 +110,17 @@ export const RULE_FACILITIES: RuleFacility[] = [
     sourceUrl: `${SONGPA}/page/rent/s04.info.php`,
     site: { name: "송파구공공체육시설 통합사이트", url: SONGPA },
     note: "송파구민 전용 · 당월 남은 코트는 언제든 예약 가능",
+  },
+  {
+    label: "잠실유수지", short: "잠실", color: "indigo",
+    // 송파구체육회 이용안내(2026-12-03 확인): "송파구민(재직자) 우선 접수: 매월 20일 10:00~18:00 선착순",
+    // "서울시민 누구나 접수: 매월 21일부터", "20일이 주말, 공휴일인 경우 다음 평일에 접수".
+    // 서울시 공공서비스예약의 잠실유수지 공고는 2026년 2월분이 마지막이라 이 사이트 기준으로 계산한다. 사이트에 접속하지 않는다.
+    rules: [{ dayOfMonth: 20, time: "10:00", covers: { monthOffset: 1, startDay: 1, endDay: 31 }, weekendToNextWeekday: true, description: "다음 달 이용분 (송파구민·재직자 우선, 다음 날부터 서울시민)" }],
+    links: [{ title: "잠실유수지 테니스장", url: `${SONGPA_CLUB}/page/rent/s07.od.list.php` }],
+    sourceUrl: `${SONGPA_CLUB}/page/rent/s07.info.php`,
+    site: { name: "송파구체육회", url: SONGPA_CLUB },
+    note: "2면 · 20일이 주말·공휴일이면 다음 평일 · 평일야간·주말·공휴일은 송파구민·재직자만 · ID당 월 8타임 · 신청 후 2시간 안에 결제 · 주차 사전등록",
   },
   {
     label: "대치유수지", short: "대치", color: "orange",
