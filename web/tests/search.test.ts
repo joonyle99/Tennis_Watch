@@ -96,3 +96,14 @@ describe("예약 사이트 검색 경로", () => {
     expect(JSON.stringify(schedule)).not.toContain("secret-key");
   });
 });
+
+describe("장소명이 맞지 않을 때", () => {
+  it("검색어가 든 공고의 장소명을 경고에 알려 준다", async () => {
+    process.env.SEOUL_OPENAPI_KEY = "test";
+    const row = { SVCID: "S1", SVCNM: "마루공원 테니스장 1면", PLACENM: "마루공원 테니스장", SVCSTATNM: "접수중", RCPTBGNDT: "", RCPTENDDT: "" };
+    vi.stubGlobal("fetch", async () => new Response(JSON.stringify({ ListPublicReservationSport: { RESULT: { CODE: "INFO-000" }, row: [row] } })));
+    const schedule = await fetchSchedule(Date.UTC(2026, 10, 29));
+    expect(schedule.source).toBe("openapi");
+    expect(schedule.warnings).toContain("마루공원의 공고를 찾지 못했습니다. watch.config.ts의 장소명을 확인하세요. 비슷한 장소명: 마루공원 테니스장");
+  });
+});

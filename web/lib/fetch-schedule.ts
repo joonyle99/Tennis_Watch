@@ -105,8 +105,15 @@ export async function fetchSchedule(now: number): Promise<Schedule> {
   }
 
   const targets = list.filter((n) => n.place && watched.has(n.place));
+  if (source === "openapi" && list.length >= 1000) warnings.push("Open API 결과가 1000건 한도에 닿아 일부 공고가 빠졌을 수 있습니다.");
   for (const place of WATCHED_PLACES) {
-    if (!targets.some((n) => n.place === place.place)) warnings.push(`${place.label}의 공고를 찾지 못했습니다. watch.config.ts의 장소명을 확인하세요.`);
+    if (targets.some((n) => n.place === place.place)) continue;
+    // 장소명이 바뀌었을 때 고치기 쉽도록, 검색어가 제목이나 장소명에 든 공고의 장소명을 함께 알려 준다.
+    const word = place.searchText ?? place.place;
+    const similar = [...new Set(list.filter((n) => n.place?.includes(word) || n.title.includes(word)).map((n) => n.place ?? "(장소명 없음)"))].slice(0, 3);
+    warnings.push(
+      `${place.label}의 공고를 찾지 못했습니다. watch.config.ts의 장소명을 확인하세요.` + (similar.length ? ` 비슷한 장소명: ${similar.join(", ")}` : ""),
+    );
   }
 
   // 상세는 한 건씩 차례로 가져온다. 캐시가 비어 있을 때 사이트에 요청이 한꺼번에 몰리지 않게 한다.
