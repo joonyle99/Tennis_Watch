@@ -12,7 +12,8 @@ import {
 const LIST_TTL = 3600;
 const DETAIL_TTL = 12 * 3600;
 const MAX_LIST_PAGES = 10;
-const HEADERS = { "user-agent": "TennisWatch/0.2 (personal reservation schedule viewer)" };
+// Node fetch는 기본으로 accept-language: * 를 보내는데, 이때 예약 사이트 검색이 0건을 준다(2026-12-04 확인).
+const HEADERS = { "user-agent": "TennisWatch/0.2 (personal reservation schedule viewer)", "accept-language": "ko-KR,ko;q=0.9" };
 
 async function get(url: string, revalidate: number): Promise<string> {
   let response: Response | null = null;

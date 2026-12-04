@@ -21,7 +21,9 @@ function listPage(ids: string[], total: number, lastPage: number) {
 
 function stubSite(lists: string[]) {
   const calls: string[] = [];
-  vi.stubGlobal("fetch", async (url: string) => {
+  vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+    // accept-language가 *이면 사이트가 검색 결과를 0건으로 준다
+    expect((init?.headers as Record<string, string>)["accept-language"]).toMatch(/^ko/);
     calls.push(url);
     // 상세 페이지는 이번 시험과 무관하므로 실패로 돌려준다(경고만 남는다).
     const body = url.includes("selectReservView") ? "" : lists.shift() ?? "";
